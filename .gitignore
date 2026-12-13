@@ -1,0 +1,15 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*secret*.json
+fleet-pilot.json
+*.jks
+*.keystore
+*.p12
+local.properties
+node_modules/
+.wrangler/
+.gradle/
+build/
+*.log

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガチャ在庫 API コンソール</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e5e7eb; --blue:#1f6feb; --ok:#0a7a3e; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 19px; margin: 4px 0 14px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background:var(--card); border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .label { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  .stock { font-size:44px; font-weight:700; line-height:1; }
+  .state { font-size:15px; margin-top:6px; }
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .led { font-family: "Courier New", monospace; font-weight:700; font-size:44px; letter-spacing:8px; background:#111; color:#ff3b30; border-radius:8px; padding:6px 14px; display:inline-block; min-width:160px; text-align:center; }
+  button { font: inherit; font-size:14px; padding:9px 12px; border-radius:8px; border:1px solid #cbd2dc; background:#fff; cursor:pointer; }
+  button:hover { background:#f3f4f6; }
+  button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button.key { min-width:70px; font-weight:600; }
+  button.red { border-color:#f2b8b5; } button.green { border-color:#b6e3c6; } button.bluek { border-color:#bcd3f7; } button.purple { border-color:#d9ccf5; }
+  input, select { font: inherit; font-size:14px; padding:8px; border-radius:8px; border:1px solid #cbd2dc; }
+  input.num { width:90px; } input.wide { flex:1; min-width:220px; }
+  .muted { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td { padding:4px 4px; border-bottom:1px solid #eef0f3; vertical-align:top; }
+  pre { margin:0; font-size:12px; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:8px; max-height:260px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+  .kv { display:grid; grid-template-columns: 110px 1fr; gap:3px 10px; font-size:13px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ガチャ在庫 API コンソール</h1>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="label">接続先（ETV の Android で動いている在庫アプリ）</div>
+    <div class="row">
+      <input id="host" class="wide" placeholder="Android LAN URL">
+      <input id="key" class="wide" placeholder="APIキー（アプリ画面に表示）" type="password">
+      <button class="primary" onclick="saveConn()">保存して接続</button>
+      <span id="conn" class="pill">未接続</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">在庫</div>
+      <div class="row" style="margin-top:0"><div class="stock" id="stock">-</div><div class="muted" id="sold"></div></div>
+      <div class="state" id="state">-</div>
+      <div class="muted" id="link"></div>
+      <div class="kv" style="margin-top:10px" id="detail"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">WEB100 の表示</div>
+      <div class="led" id="led">----</div>
+      <div class="muted" id="keysline" style="margin-top:6px"></div>
+      <div class="label" style="margin-top:12px">ボタン（ESP が押す）</div>
+      <div class="row">
+        <button class="key" onclick="press('ok')">OK</button>
+        <button class="key" onclick="press('minus')">－</button>
+        <button class="key" onclick="press('plus')">＋</button>
+        <button class="key" onclick="press('back')">BACK</button>
+        <span class="muted">押す時間</span><input id="pressMs" class="num" type="number" value="300" min="20" max="3000"><span class="muted">ms</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">ETV へのキー送信（ESP がキーボードとして打つ）</div>
+      <div class="row">
+        <button class="red" onclick="sendKey('1')">1 決済完了（赤）</button>
+        <button class="green" onclick="sendKey('2')">2 排出（緑）</button>
+        <button class="bluek" onclick="sendKey('3')">3 売り切れ（青）</button>
+        <button class="purple" onclick="sendKey('4')">4 予備（紫）</button>
+      </div>
+      <div class="row">
+        <button onclick="seq('2')">1 → 0.8秒後 2（決済→排出）</button>
+        <button onclick="seq('3')">1 → 0.8秒後 3（決済→売り切れ）</button>
+      </div>
+      <div class="muted" style="margin-top:6px">ETV V8.0.0.2 では、2〜4 は赤（約5秒）が映っている間に送る必要があります。</div>
+      <div class="row">
+        <span class="muted">自動送信（支払いで1、ハンドル回転で2）</span>
+        <button onclick="post('/hidauto',{enabled:true})">オン</button>
+        <button onclick="post('/hidauto',{enabled:false})">オフ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">在庫の操作</div>
+      <div class="row">
+        <input id="num" class="num" type="number" min="0" max="9999" value="10">
+        <button class="primary" onclick="stockSet()">在庫数をこの値に</button>
+        <button onclick="stockAdd()">補充（＋この数）</button>
+      </div>
+      <div class="row">
+        <button onclick="post('/pause',{paused:true})">受付を一時停止</button>
+        <button onclick="post('/pause',{paused:false})">受付を再開</button>
+      </div>
+      <div class="row">
+        <span class="muted">排出成功とみなす待ち時間</span>
+        <input id="done" class="num" type="number" min="5" max="600" value="60"><span class="muted">秒</span>
+        <button onclick="post('/command',{cmd:'DONE '+parseInt(document.getElementById('done').value,10)})">設定</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Webhook（出来事の送り先）</div>
+      <div class="row">
+        <input id="hook" class="wide" placeholder="http://... （空で停止）">
+        <button onclick="post('/config',{webhookUrl:document.getElementById('hook').value.trim()})">設定</button>
+      </div>
+      <div class="label" style="margin-top:14px">任意の命令（許可された命令だけ通ります）</div>
+      <div class="row">
+        <input id="raw" class="wide" placeholder="例: STATUS / DONE 50 / PRESS 3 300 / KEY 1">
+        <button onclick="post('/command',{cmd:document.getElementById('raw').value.trim()})">送信</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">送受信のログ（新しい順）</div>
+      <pre id="log"></pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="label">記録（ESP の出来事、新しい順）</div>
+    <table id="ev"></table>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const EV = { sale_started:'販売開始（コイン投入）', countdown_end:'ハンドル回転／カウント終了', dispensed:'排出成功（在庫−1）',
+  dispense_failed:'排出失敗（FFFE）', stock_set:'在庫を設定', display_normal:'表示が正常に戻った', key_sent:'ETVへキー送信',
+  drop_error:'在庫更新エラー', sale_error:'販売処理エラー' };
+const DETAIL = { turned:'途中で回した', timeout:'最後まで数えた', next_sale:'次の販売で確認', display:'FFFEなしで確定',
+  RECONCILE:'設定', ADD:'補充', COUNT:'棚卸し' };
+
+let host = '', apiKey = '';
+const served = location.protocol.startsWith('http') ? location.origin : '';
+try { host = served || localStorage.getItem('gacha.host') || ''; apiKey = localStorage.getItem('gacha.key') || ''; } catch (e) { host = served || ''; }
+$('host').value = host; $('key').value = apiKey;
+
+function saveConn() {
+  host = $('host').value.trim().replace(/\/+$/, '');
+  apiKey = $('key').value.trim();
+  try { localStorage.setItem('gacha.host', host); localStorage.setItem('gacha.key', apiKey); } catch (e) {}
+  refresh();
+}
+
+function log(line) {
+  const t = new Date().toTimeString().slice(0, 8);
+  const el = $('log');
+  el.textContent = t + ' ' + line + '\n' + el.textContent.slice(0, 6000);
+}
+
+async function api(method, path, body) {
+  const opt = { method, headers: { 'X-Api-Key': apiKey } };
+  if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  const res = await fetch(host + '/api/v1' + path, opt);
+  let j = null; try { j = await res.json(); } catch (e) {}
+  return { status: res.status, json: j };
+}
+
+async function post(path, body) {
+  try {
+    const r = await api('POST', path, body);
+    log('POST ' + path + ' ' + JSON.stringify(body) + ' → ' + r.status + ' ' + JSON.stringify(r.json));
+    setTimeout(refresh, 500);
+    return r;
+  } catch (e) { log('POST ' + path + ' 失敗: ' + e.message); }
+}
+
+function press(k) { post('/press', { key: k, ms: parseInt($('pressMs').value, 10) || 300 }); }
+function sendKey(k) { return post('/key', { key: k }); }
+async function seq(second) { await sendKey('1'); setTimeout(() => sendKey(second), 800); }
+function readNum() {
+  const n = parseInt($('num').value, 10);
+  if (isNaN(n) || n < 0 || n > 9999) { alert('0〜9999で入力してください'); return null; }
+  return n;
+}
+function stockSet() { const n = readNum(); if (n !== null && confirm('在庫数を ' + n + ' にします。よろしいですか？')) post('/stock', { set: n }); }
+function stockAdd() { const n = readNum(); if (n !== null) post('/stock', { add: n }); }
+
+function stateText(s) {
+  if (!s) return ['ESPの状態が届いていません', 'bad'];
+  if (!s.counted) return ['在庫が未設定です', 'warn'];
+  if (s.reconcile || s.audit) return ['要確認：在庫数を設定し直してください', 'bad'];
+  if (s.paused) return ['一時停止中', 'warn'];
+  if (s.sale === 'countdown') return ['販売中（カウントダウン）', 'ok'];
+  if (s.sale === 'waiting') return ['排出確認中' + (s.gate ? '（次のコイン受付可）' : ''), 'ok'];
+  if (s.sale === 'failed') return ['排出失敗（FFFE）', 'bad'];
+  if (s.stock === 0) return ['売り切れ（受付停止）', 'warn'];
+  return s.gate ? ['受付中', 'ok'] : ['受付停止', 'warn'];
+}
+function esc(x) { return String(x).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+function fmt(t) { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.toTimeString().slice(0, 8); }
+
+async function refresh() {
+  if (!host) return;
+  try {
+    const r = await api('GET', '/status');
+    if (r.status === 401) { $('conn').textContent = 'APIキーが違います'; $('conn').className = 'pill bad'; return; }
+    const snap = r.json || {};
+    const s = snap.status;
+    const fresh = s && snap.statusAgeMs >= 0 && snap.statusAgeMs < 5000;
+    $('conn').textContent = '接続OK'; $('conn').className = 'pill ok';
+    $('stock').textContent = s && s.counted ? s.stock : '-';
+    $('sold').textContent = s ? '販売 ' + s.sold + ' 回' : '';
+    const [t, c] = stateText(fresh ? s : null);
+    $('state').textContent = t + (fresh && s.hidAuto ? '　［ETV自動送信オン］' : ''); $('state').className = 'state ' + c;
+    $('link').textContent = 'ESP: ' + snap.link + (snap.usb ? '　/　USB ' + snap.usb : '');
+    $('led').textContent = fresh && s.valid === 15 ? s.ram : '----';
+    $('keysline').textContent = fresh ? 'ボタン線 ' + s.keys.split('').map((v, i) => ['OK','－','＋','BACK'][i] + '=' + (v === 'H' ? '離' : '押')).join('  ') : '';
+    $('detail').innerHTML = fresh ? [
+      ['ファーム', s.fw], ['ゲート', s.gate ? '開（受付）' : '閉'], ['販売の状態', s.sale], ['排出待ち時間', (s.doneMs / 1000) + ' 秒'],
+      ['ETV自動送信', s.hidAuto ? 'オン' : 'オフ'], ['送ったキー', s.keysSent + ' 回'], ['ESP起動から', s.uptime + ' 秒']
+    ].map(([k, v]) => '<div>' + esc(k) + '</div><div>' + esc(v) + '</div>').join('') : '';
+    const e = await api('GET', '/events?limit=50');
+    const ev = (e.json && e.json.events) || [];
+    $('ev').innerHTML = ev.map(x => {
+      let w;
+      if (x.t === 'ev') w = (EV[x.ev] || x.ev) + (x.detail ? '（' + (DETAIL[x.detail] || x.detail) + '）' : '') + '　在庫 ' + x.stock;
+      else if (x.t === 'res') w = '結果 ' + x.cmd + '：' + x.r;
+      else w = '操作 ' + x.cmd + '（' + x.from + '）';
+      return '<tr><td class="muted" style="width:120px">' + fmt(x.phone) + '</td><td>' + esc(w) + '</td></tr>';
+    }).join('');
+    $('hook').placeholder = 'http://... （空で停止）';
+  } catch (err) {
+    $('conn').textContent = 'つながりません'; $('conn').className = 'pill bad';
+  }
+}
+refresh();
+setInterval(refresh, 1000);
+</script>
+</body>
+</html>
