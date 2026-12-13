@@ -4,6 +4,7 @@
 
 - `worker/`: Worker、Durable Object、管理画面、ローカルの模擬テスト。
 - `android/`: GachaStock 試験版の Android ソース。
+- [`firmware/esp32/`](firmware/esp32/): ESP32-S3の制御ファームウェア、PlatformIO設定、ビルド手順。
 - `artifacts/GachaStock-0.7-fleet-pilot.apk`: 試験用 Android APK（debug 署名）。署名やバージョンが異なる既設アプリの上書きはできません。
 - `artifacts/SHA256SUMS.txt`: APK の SHA-256。
 
