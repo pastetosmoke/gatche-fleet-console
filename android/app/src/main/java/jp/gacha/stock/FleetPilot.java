@@ -112,6 +112,7 @@ final class FleetPilot {
         long age=s.optLong("statusAgeMs",-1);
         boolean valid=st!=null&&age>=0&&age<5000;
         out.put("connected",valid).put("age",age);
+        out.put("capabilities",new JSONObject().put("hidAuto",valid&&svc.fleetHidAutoCapable()));
         if(valid){
             JSONObject data=new JSONObject();
             for(String k:FIELDS)if(st.has(k))data.put(k,st.get(k));
@@ -151,6 +152,9 @@ final class FleetPilot {
                 if(bytes.length<45||bytes[0]!=(byte)137||!etvFront())return r.put("result","screen_failed");
                 return r.put("result","screen_captured").put("png",b64(bytes));
             }catch(Exception e){return r.put("result","screen_failed");}
+        }
+        if("hidauto".equals(kind)){
+            return r.put("result",svc.sendFleetHidAuto(c.opt("enabled"))?"usb_sent":"usb_failed");
         }
         String k=c.optString("key");String cmd=null;
         if("key".equals(kind)&&k.matches("[1-4]"))cmd="KEY "+k;

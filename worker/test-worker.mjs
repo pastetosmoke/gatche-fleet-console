@@ -23,8 +23,99 @@ function device(path,payload,key=privateKey,nonce=null){
 }
 const login=await req('/login',{method:'POST',headers:{Origin:origin},body:'password='+cfg.VIEW_SECRET});
 assert.equal(login.status,303);
+assert.equal(login.headers.get('Location'),'/console/home');
 const auth=login.headers.get('Set-Cookie').split(';')[0];
 const claim='/device/v1/claim',msg='/device/v1/messages';
+
+const authH={headers:{Cookie:auth}};
+const pages=['home','inventory','sales','reconciliation','devices','media','upload'];
+let assetReads=0;
+cfg.ASSETS={fetch:async req=>{
+ assert.match(new URL(req.url).pathname,/^\/__fleet_pages\/(home|inventory|sales|reconciliation|devices|media|upload)(\.mobile)?\.html$/);
+ assert.equal(req.headers.has('Cookie'),false);
+ assetReads++;
+ return new Response('<title>Fleet fixture only</title>');
+}};
+assert.equal((await req('/console')).status,303);
+assert.equal((await req('/console-view/home')).status,303);
+assert.equal((await req('/__fleet_pages/home.html')).status,404);
+assert.equal((await req('/__fleet_pages/home.html',authH)).status,404);
+assert.equal(assetReads,0);
+assert.equal((await req('/console',authH)).headers.get('Location'),'/console/home');
+assert.equal((await req('/console?view=mobile',authH)).headers.get('Location'),'/console/home?view=mobile');
+for(const name of pages){
+ const response=await req('/console/'+name,authH);
+ assert.equal(response.status,200);
+ const text=await response.text();
+ assert.equal((text.match(/<iframe\b/g)||[]).length,1);
+ assert.ok(text.includes('src="/console-view/'+name+'"'));
+ assert.ok(text.includes('href="/console/'+name+'" aria-current="page"'));
+ for(const link of pages)assert.ok(text.includes('href="/console/'+link+'"'));
+}
+const mobileShell=await req('/console/devices?view=mobile',authH);
+assert.match(await mobileShell.text(),/src="\/console-view\/devices\?view=mobile"/);
+for(const path of ['/console/typo','/console-view/typo','/console/upload?view=mobile','/console-view/upload?view=mobile','/console-view/home?view=mobile&more=1','/console-view/toString','/__fleet_pages/devices.mobile.html']){
+ assert.equal((await req(path,authH)).status,404,path);
+}
+const shell=await req('/console/home',authH);
+assert.equal(shell.status,200);
+assert.match(shell.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
+assert.doesNotMatch(shell.headers.get('Content-Security-Policy'),/unsafe-eval/);
+assert.match(shell.headers.get('Cache-Control'),/no-store/);
+const shellText=await shell.text();
+assert.match(shellText,/sandbox="allow-scripts"/);
+assert.doesNotMatch(shellText,/allow-same-origin/);
+assert.equal(assetReads,0);
+const view=await req('/console-view/home',authH);
+assert.equal(view.status,200);
+const vCsp=view.headers.get('Content-Security-Policy');
+assert.match(vCsp,/sandbox allow-scripts/);
+assert.match(vCsp,/frame-ancestors 'self'/);
+assert.match(vCsp,/connect-src blob:;/);
+assert.equal(view.headers.get('Cache-Control'),'private,no-store');
+assert.equal(await view.text(),'<title>Fleet fixture only</title>');
+assert.equal((await req('/console-view/devices?view=mobile',authH)).status,200);
+assert.equal((await req('/console-view/home?path=/private.html',authH)).status,404);
+assert.equal(assetReads,2);
+const oldExpiry=cfg.PILOT_EXPIRES;
+cfg.PILOT_EXPIRES=new Date(Date.now()-60e3).toISOString();
+for(const path of ['/console','/console-view','/__fleet_pages/home.html','/api/v1/status']){
+ assert.equal((await req(path,authH)).status,410);
+}
+cfg.PILOT_EXPIRES=oldExpiry;
+assert.equal(assetReads,2);
+
+const {runInNewContext}=await import('node:vm');
+let onMessage;
+let calls=[];
+let results=[];
+const source={postMessage:(m,target)=>results.push({m,target})};
+runInNewContext(shellText.match(/<script>([\s\S]*?)<\/script>/)[1],{
+ document:{getElementById:()=>({contentWindow:source})},
+ window:{addEventListener:(_,f)=>{onMessage=f}},
+ Set, Number, Object, JSON, AbortSignal,
+ fetch:async (url,init)=>{calls.push([url,init]);return {status:200,json:async()=>({status:{stock:10}})}}
+});
+const request=(part,s=source,o='null')=>onMessage({source:s,origin:o,data:{fleetTransport:'v1',type:'request',id:1,method:'GET',path:'/status',...part}});
+await request({},{});await request({},source,'https://test.example');
+assert.equal(calls.length,0);
+await request({path:'/stock',method:'POST',body:{set:30}});
+assert.equal(results.at(-1).m.http,404);assert.equal(calls.length,0);
+await request({path:'https://else.example'});
+assert.equal(results.at(-1).m.http,404);assert.equal(calls.length,0);
+await request({path:'/events?limit=30'});
+assert.equal(calls[0][0],'/api/v1/events?limit=30');
+assert.equal(calls[0][1].credentials,'same-origin');
+assert.equal(results.at(-1).m.data.status.stock,10);
+assert.equal(results.at(-1).target,'*');
+await request({path:'/press',method:'POST',body:{key:'back',ms:300}});
+assert.equal(calls[1][0],'/api/v1/press');
+assert.equal(calls[1][1].body,'{"key":"back","ms":300}');
+await request({path:'/press',method:'POST',body:{key:'back',ms:300,other:true}});
+assert.equal(results.at(-1).m.http,400);
+assert.equal(calls.length,2);
+console.log('PASS: secure shell and opaque sandbox, authenticated asset routing, no direct asset bypass, expiry, bridge source and path allowlists');
+
 assert.equal((await req('/api/v1/status')).status,401);
 assert.equal((await req('/api/v1/screen.png')).status,401);
 assert.equal((await device(claim,{pub})).status,200);
@@ -46,7 +137,7 @@ assert.equal(job.kind,'press');assert.equal(job.key,'back');
 assert.equal((await(await device(msg,{state})).json()).command,null);
 await device(msg,{state,result:{id:job.id,result:'usb_sent'}});
 const ev=(await(await req('/api/v1/events',{headers:{Cookie:auth}})).json()).events;
-assert.match(ev[0].r,/未確認/);
+assert.match(ev[0].r,/未確認/);assert.equal(ev[0].id,job.id);assert.equal(ev[1].id,job.id);
 let snapPromise=req('/api/v1/screen.png',{headers:{Cookie:auth,'Sec-Fetch-Site':'same-origin'}});
 await new Promise(r=>setTimeout(r,5));
 const capture=(await(await device(msg,{state})).json()).command;
@@ -57,3 +148,57 @@ const shot=await snapPromise;
 assert.equal(shot.status,200);assert.equal(shot.headers.get('Content-Type'),'image/png');
 console.log('PASS: signed enrollment, state, auth, origin, duplicate rejection, scoped one-shot commands, screenshot response');
 
+const hidPath='/api/v1/hidauto';
+const getStatus=async()=>(await req('/api/v1/status',authH)).json();
+const getEvents=async()=>(await req('/api/v1/events',authH)).json();
+const poll=async(state,result)=>(await device(msg,{state,result})).json();
+const agent={...state,capabilities:{hidAuto:true},status:{...state.status,sale:'idle',pending:false,credit:0,menu:false,hidAuto:false}};
+const change=(status)=>({...agent,status:{...agent.status,...status}});
+assert.equal((await getStatus()).hidAutoCapable,false);
+assert.equal((await post(hidPath,{enabled:true})).status,409);
+assert.equal((await post(hidPath,{enabled:'true'})).status,400);
+assert.equal((await post(hidPath,{enabled:true,extra:true})).status,400);
+assert.equal((await post(hidPath,{enabled:true},'https://else.example')).status,403);
+assert.equal((await req(hidPath,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"enabled":true}'})).status,401);
+assert.equal((await req(hidPath,authH)).status,404);
+assert.equal((await post(hidPath+'?extra=1',{enabled:true})).status,403);
+for(const reading of [change({sale:'waiting'}),change({pending:true}),change({credit:1}),change({menu:true}),change({ram:'A001'}),change({valid:0}),change({credit:null}),{...agent,age:5000},{...agent,capabilities:{hidAuto:1}}]){
+ assert.equal((await poll(reading)).command,null);
+ assert.equal((await getStatus()).hidAutoCapable,false);
+ assert.equal((await post(hidPath,{enabled:true})).status,409);
+}
+assert.equal((await poll(agent)).command,null);
+assert.equal((await getStatus()).hidAutoCapable,true);
+const abandoned=await post(hidPath,{enabled:true});
+assert.equal(abandoned.status,202);
+const abandonedId=(await abandoned.json()).id;
+assert.equal((await post(hidPath,{enabled:false})).status,429);
+assert.equal((await poll(change({menu:true}))).command,null);
+assert.equal((await poll(agent)).command,null);
+assert.equal((await getEvents()).events[0].id,abandonedId);
+assert.equal((await getEvents()).events[0].t,'res');
+for(const enabled of [true,false]){
+ const ack=await post(hidPath,{enabled});
+ assert.equal(ack.status,202);
+ const requested=(await ack.json()).id;
+ const dispatch=(await poll(agent)).command;
+ assert.deepEqual(Object.keys(dispatch).sort(),['enabled','expiresAt','id','kind']);
+ assert.equal(dispatch.kind,'hidauto');
+ assert.equal(dispatch.enabled,enabled);
+ assert.equal(dispatch.id,requested);
+ assert.ok(dispatch.expiresAt>Date.now()&&dispatch.expiresAt<=Date.now()+5000);
+ assert.equal((await poll(agent)).command,null);
+ assert.equal((await poll(agent,{id:requested,result:enabled?'usb_sent':'not_idle'})).command,null);
+ const audit=(await getEvents()).events;
+ assert.equal(audit[0].t,'res');
+ assert.equal(audit[0].id,requested);
+ assert.equal(audit[1].id,requested);
+}
+await request({path:'/hidauto',method:'POST',body:{enabled:false}});
+assert.equal(calls.at(-1)[0],'/api/v1/hidauto');
+assert.equal(calls.at(-1)[1].body,'{"enabled":false}');
+const numFetches=calls.length;
+await request({path:'/hidauto',method:'POST',body:{enabled:'true'}});
+assert.equal(calls.length,numFetches);
+assert.equal(results.at(-1).m.http,400);
+console.log('PASS: strict HIDAUTO permission, capability, live idle requirements, dispatch recheck, one-shot, correlated audit and view bridge');

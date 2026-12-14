@@ -4,6 +4,7 @@ const enc=new TextEncoder(), STATE='pilot-v1';
 const MAX_SNAP=2_000_000, MAX_BODY=2_700_000;
 const COOKIE='__Host-gacha_pilot';
 const tokenRE=/^[A-Za-z0-9_-]{32,96}$/;
+const HID_MAX_AGE=5000;
 const cmdRE=/^[0-9a-f-]{36}$/;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(c=>c.toString(16).padStart(2,'0')).join('');
@@ -36,19 +37,32 @@ function httpJSON(r){return (r.headers.get('Content-Type')||'').split(';')[0].tr
 function cleanCommand(kind,b){
  if(!b||typeof b!=='object')return null;
  if(kind==='press'&&Object.keys(b).length===2&&['ok','minus','plus','back'].includes(b.key)&&Number.isInteger(b.ms)&&b.ms>=20&&b.ms<=3000)return{kind,key:b.key,ms:b.ms};
+ if(kind==='hidauto'&&Object.keys(b).length===1&&typeof b.enabled==='boolean')return{kind,enabled:b.enabled};
  if(kind==='key'&&Object.keys(b).length===1&&['1','2','3','4'].includes(b.key))return{kind,key:b.key};
  return null;
 }
 function subset(o,keys){const v={};for(const k of keys)if(['string','number','boolean'].includes(typeof o?.[k])&&String(o[k]).length<=60)v[k]=o[k];return v}
 function snapshot(s){
  if(!s||typeof s!=='object')return null;
- const out={link:s.connected===true?'接続中':'未接続',status:null,statusAgeMs:-1};
+ const out={link:s.connected===true?'接続中':'未接続',status:null,statusAgeMs:-1,hidAutoCapability:false};
  if(s.connected!==true||!s.status||!Number.isInteger(s.age)||s.age<0||s.age>=5000)return out;
  const d=s.status;out.status=subset(d,['fw','ram','display','valid','sale','gate','boot','mono','keys','capture','stock','counted','ready','paused','pending','audit','reconcile','storage','sold','credit','keysSent','hidAuto','doneMs','menu','uptime']);
  if(!/^[0-9A-Z? _-]{4}$/.test(out.status.ram||'')){out.status.ram='????';out.status.valid=0}
  if(!/^[HL?]{4}$/.test(out.status.keys||''))out.status.keys='????';
  if(typeof d.led_diag==='object')out.status.led_diag=subset(d.led_diag,['rev','gaps','last_reason','last_full','last_full_ms']);
- out.statusAgeMs=s.age;return out;
+ out.statusAgeMs=s.age;
+ out.hidAutoCapability=s.capabilities?.hidAuto===true;
+ return out;
+}
+function hidAutoReady(s,n){
+ const snapshot=s.snapshot,st=snapshot?.status;
+ if(!snapshot?.hidAutoCapability||!st||n<s.received||n-s.received+snapshot.statusAgeMs>=HID_MAX_AGE||typeof st.hidAuto!=='boolean')return 'hidauto_unavailable';
+ if(st.sale!=='idle'||st.pending!==false||st.credit!==0||st.menu!==false||st.valid!==15||!/^\d{4}$/.test(st.ram))return 'hidauto_not_idle';
+ return null;
+}
+function commandName(a){
+ if(a.kind==='hidauto')return '自動送信 '+(a.enabled?'オン':'オフ');
+ return a.kind==='screen'?'筐体画面を撮る':(a.kind==='press'?'WEB100 ':'ETV ')+a.key;
 }
 function append(s,x){s.events=[{...x,phone:Date.now()},...(s.events||[])].slice(0,24)}
 function dataURL(bytes){return new Response(bytes,{headers:headers('image/png')})}
@@ -79,6 +93,78 @@ async function verify(req,pub,raw,n){
  return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,signed,enc.encode(msg))?nonce:null;
  }catch{return null}
 }
+
+const fleetPages = Object.freeze({home:'ホーム',inventory:'在庫・補充',sales:'売上',reconciliation:'照合',devices:'機体',media:'配信素材',upload:'アップロード'});
+const fleetViewPath='/console-view/';
+const fleetShellPath='/console/';
+const fleetHome=fleetShellPath+'home';
+function fleetPage(url,prefix){
+ if(!url.pathname.startsWith(prefix))return null;
+ const page=url.pathname.slice(prefix.length);
+ if(!Object.hasOwn(fleetPages,page))return null;
+ const mobile=url.search==='?view=mobile';
+ if(url.search&&(!mobile||page==='upload'))return null;
+ return {page,mobile};
+}
+const fleetShellPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src 'self'; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+const fleetViewPolicy="default-src 'none'; style-src 'unsafe-inline' blob:; script-src 'unsafe-inline' 'unsafe-eval' blob:; img-src data: blob:; font-src data: blob:; media-src data: blob:; frame-src about: blob:; connect-src blob:; form-action 'none'; frame-ancestors 'self'; base-uri 'none'; sandbox allow-scripts";
+function fleetBroker(){
+ const frame=document.getElementById('fleet-console-view');
+ const reads=new Set(['/status','/display','/events?limit=30']);
+ const posts=new Set(['/press','/key','/hidauto']);
+ const inflight=new Set();
+ let inflightPost=false;
+ const reply=(evt,id,http,data)=>{
+   if(frame.contentWindow===evt.source)evt.source.postMessage({fleetTransport:'v1',type:'response',id,http,data},'*');
+ };
+ window.addEventListener('message',async evt=>{
+   if(evt.source!==frame.contentWindow||evt.origin!=='null')return;
+   const a=evt.data;
+   if(!a||typeof a!=='object'||a.fleetTransport!=='v1'||a.type!=='request'||!Number.isSafeInteger(a.id)||a.id<1)return;
+   const id=a.id;
+   const isPost=a.method==='POST';
+   if(!(isPost?posts.has(a.path):a.method==='GET'&&reads.has(a.path))){
+     reply(evt,id,404,{ok:false,error:'not_available'});return;
+   }
+   if(inflight.has(id))return;
+   if(inflight.size>=8||isPost&&inflightPost){reply(evt,id,429,{ok:false,error:'previous_command_pending'});return}
+   const b=isPost?clean(a.path,a.body):null;
+   if(isPost&&!b){reply(evt,id,400,{ok:false,error:'invalid_command'});return}
+   inflight.add(id);if(isPost)inflightPost=true;
+   try {
+     const init={method:isPost?'POST':'GET',credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(17000)};
+     if(isPost){init.headers={'Content-Type':'application/json'};init.body=JSON.stringify(b);}
+     const r=await fetch('/api/v1'+a.path,init);
+     const data=await r.json();
+     reply(evt,id,r.status,data);
+   } catch {
+     reply(evt,id,0,{ok:false,error:isPost?'delivery_unknown':'network_error'});
+   } finally {
+     inflight.delete(id);if(isPost)inflightPost=false;
+   }
+ });
+ function clean(path,b){
+   if(!b||typeof b!=='object')return null;
+   if(path==='/press'&&Object.keys(b).length===2&&['ok','minus','plus','back'].includes(b.key)&&Number.isInteger(b.ms)&&b.ms>=20&&b.ms<=3000)return {key:b.key,ms:b.ms};
+   if(path==='/hidauto'&&Object.keys(b).length===1&&typeof b.enabled==='boolean')return {enabled:b.enabled};
+   if(path==='/key'&&Object.keys(b).length===1&&['1','2','3','4'].includes(b.key))return {key:b.key};
+   return null;
+ }
+}
+function fleetShell({page,mobile}){
+ const mode=mobile?'?view=mobile':'';
+ const nav=Object.entries(fleetPages).map(([key,label])=>'<a href="'+fleetShellPath+key+(key==='upload'?'':mode)+'"'+(key===page?' aria-current="page"':'')+'>'+label+'</a>').join('');
+ const chooser=page==='upload'?'':'<a href="'+fleetShellPath+page+(mobile?'':'?view=mobile')+'">'+(mobile?'PC表示':'スマホ表示')+'</a>';
+ const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav><iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')();</script></body></html>';
+ return new Response(text,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetShellPolicy})});
+}
+async function fleetView(req,env,{page,mobile}){
+ const u=new URL('/__fleet_pages/'+page+(mobile?'.mobile':'')+'.html',req.url);
+ const asset=await env.ASSETS.fetch(new Request(u,{method:'GET'}));
+ if(asset.status!==200)return error(503,'console_asset_missing');
+ return new Response(asset.body,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetViewPolicy})});
+}
+
 async function hasSecrets(env){return tokenRE.test(env.VIEW_SECRET||'')&&tokenRE.test(env.REG_CODE||'')&&!ct(env.VIEW_SECRET,env.REG_CODE)}
 export default {async fetch(req,env){
  if(!await hasSecrets(env))return error(503,'setup_required');
@@ -93,17 +179,33 @@ export default {async fetch(req,env){
   try{const pw=new URLSearchParams(await body(req,512)).get('password')||'';
   if(!tokenRE.test(pw)||!ct(pw,env.VIEW_SECRET))return html(bad,401);
   const exp=Math.floor(Date.now()/1000)+3600;
-  return redirect('/console',COOKIE+'='+exp+'.'+await tag(env.VIEW_SECRET,'gacha-session-v1.'+u.host+'.'+exp)+'; Path=/; Max-Age=3600; Secure; HttpOnly; SameSite=Strict');
+  return redirect(fleetHome,COOKIE+'='+exp+'.'+await tag(env.VIEW_SECRET,'gacha-session-v1.'+u.host+'.'+exp)+'; Path=/; Max-Age=3600; Secure; HttpOnly; SameSite=Strict');
   }catch{return error(400,'invalid_form')}
  }
  if(p==='/logout'&&g==='GET')return redirect('/login',COOKIE+'=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Strict');
- if((p==='/'||p==='/console')&&g==='GET')return await v()?html(consoleHTML):redirect('/login');
+ if(g==='GET'&&(p==='/'||p==='/console'||p==='/console/')){
+   if(!await v())return redirect('/login');
+   return redirect(fleetHome+(u.search==='?view=mobile'?'?view=mobile':''));
+ }
+ if(g==='GET'&&p.startsWith(fleetShellPath)){
+   const route=fleetPage(u,fleetShellPath);
+   if(!route)return error(404,'not_available');
+   if(!await v())return redirect('/login');
+   return env.ASSETS?fleetShell(route):html(consoleHTML);
+ }
+ if(g==='GET'&&p.startsWith(fleetViewPath)){
+   const route=fleetPage(u,fleetViewPath);
+   if(!route)return error(404,'not_available');
+   if(!await v())return redirect('/login');
+   if(!env.ASSETS)return error(404,'not_available');
+   return fleetView(req,env,route);
+ }
  if(g==='POST'&&['/device/v1/claim','/device/v1/messages'].includes(p)&&!u.search&&httpJSON(req)){
   if(p.endsWith('/claim')&&!ct(req.headers.get('X-Fleet-Registration')||'',env.REG_CODE))return error(401,'device_login_required');
   return env.PILOT.getByName('test-cabinet-1').fetch(req);
  }
  const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/screen.png'];
- const controls=['/api/v1/press','/api/v1/key'];
+ const controls=['/api/v1/press','/api/v1/key','/api/v1/hidauto'];
  if(g==='GET'&&readers.includes(p)||g==='POST'&&controls.includes(p)){
   if(!await v())return error(401,'login_required');
   if(g==='POST'&&(!origin()||u.search||!httpJSON(req)))return error(403,'origin_required');
@@ -142,18 +244,23 @@ export class PilotCabinet extends DurableObject {
     if(s.seen.some(x=>x[0]===nonce)||s.seen.length>=100)return{code:409};
     s.seen.push([nonce,n]);s.received=n;s.snapshot=snapshot(b.state);
     let screenId=null;
-    if(s.active&&b.result?.id===s.active.id&&['usb_sent','usb_failed','expired','screen_captured','screen_failed'].includes(b.result.result)){
+    if(s.active&&b.result?.id===s.active.id&&(['usb_sent','usb_failed','expired','screen_captured','screen_failed'].includes(b.result.result)||(s.active.kind==='hidauto'&&b.result.result==='not_idle'))){
      const a=s.active;
      const result=a.kind==='screen'?(shot?'screen_captured':'screen_failed'):b.result.result;
      if(a.kind==='screen')screenId=a.id;
-     append(s,{t:'res',cmd:a.kind==='screen'?'スクショ':a.kind==='press'?'WEB100 '+a.key:'ETV '+a.key,
-              r:({usb_sent:'USBへ送信（実機結果は未確認）',usb_failed:'ESP未接続または送信失敗',expired:'期限切れ',screen_failed:'撮影失敗',screen_captured:'撮影完了'})[result]||'不明'});
+     append(s,{t:'res',id:a.id,cmd:commandName(a),
+              r:({usb_sent:'USBへ送信（実機結果は未確認）',usb_failed:'ESP未接続または送信失敗',expired:'期限切れ',screen_failed:'撮影失敗',screen_captured:'撮影完了',not_idle:'待機状態でないため未送信'})[result]||'不明'});
      s.active=null;
     }
-    if(s.active&&n-s.active.sentAt>20000){append(s,{t:'res',cmd:s.active.kind,r:'結果不明。自動再送なし'});s.active=null}
+    if(s.active&&n-s.active.sentAt>20000){append(s,{t:'res',id:s.active.id,cmd:commandName(s.active),r:'結果不明。自動再送なし'});s.active=null}
     let cmd=null;
-    if(s.pending&&s.pending.expiresAt<=n){append(s,{t:'res',cmd:s.pending.kind,r:'期限切れ。実行なし'});s.pending=null}
-    if(!s.active&&s.pending){cmd=s.pending;s.pending=null;s.active={...cmd,sentAt:n}}
+    if(s.pending&&s.pending.expiresAt<=n){append(s,{t:'res',id:s.pending.id,cmd:commandName(s.pending),r:'期限切れ。実行なし'});s.pending=null}
+    if(!s.active&&s.pending){
+     const a=s.pending;
+     s.pending=null;
+     if(a.kind==='hidauto'&&hidAutoReady(s,n))append(s,{t:'res',id:a.id,cmd:commandName(a),r:'状態が変わったため未送信'});
+     else{cmd=a;s.active={...cmd,sentAt:n}}
+    }
     return {code:200,write:true,cmd,screenId};
    });
    if(r.screenId)this.waiters.get(r.screenId)?.(shot);
@@ -163,13 +270,13 @@ export class PilotCabinet extends DurableObject {
    const s=await this.ctx.storage.get(STATE)||{};
    if(p.endsWith('/events'))return json(200,{events:s.events||[]});
    const age=n-(s.received||0),st=s.snapshot?.status;
-   if(age>15000||!st)return json(200,{status:null,statusAgeMs:-1,link:age>15000?'オフライン':'ESP未接続'});
+   if(age>15000||!st)return json(200,{status:null,statusAgeMs:-1,hidAutoCapable:false,link:age>15000?'オフライン':'ESP未接続'});
    if(p.endsWith('/display'))return json(200,{ram:st.ram,valid:st.valid,display:st.display,ageMs:age+s.snapshot.statusAgeMs});
-   return json(200,{status:st,statusAgeMs:age+s.snapshot.statusAgeMs,link:s.snapshot.link});
+   return json(200,{status:st,statusAgeMs:age+s.snapshot.statusAgeMs,link:s.snapshot.link,hidAutoCapable:!hidAutoReady(s,n)});
   }
   const screen=p==='/api/v1/screen.png';let cmd;
   if(screen)cmd={kind:'screen'};
-  else try{cmd=cleanCommand(p.endsWith('/press')?'press':'key',JSON.parse(await body(req,512)))}catch{return error(400,'invalid_payload')}
+  else try{cmd=cleanCommand(p.endsWith('/hidauto')?'hidauto':p.endsWith('/press')?'press':'key',JSON.parse(await body(req,512)))}catch{return error(400,'invalid_payload')}
   if(!cmd)return error(400,'invalid_command');
   const id=crypto.randomUUID();
   let resolve;const wait=screen?new Promise(r=>{resolve=r}):null;
@@ -179,8 +286,12 @@ export class PilotCabinet extends DurableObject {
    const r=await this.tx(s=>{
     if(!s.pub||n-(s.received||0)>15000)return{code:409,reason:'cabinet_offline'};
     if((s.pending&&s.pending.expiresAt>n)||(s.active&&n-s.active.sentAt<=20000))return{code:429,reason:'previous_command_pending'};
-    s.pending={id,...cmd,expiresAt:n+(screen?9000:7000)};
-    append(s,{t:'cmd',cmd:screen?'筐体画面を撮る':(cmd.kind==='press'?'WEB100 ':'ETV ')+cmd.key,from:'Cloudflare'});
+    if(cmd.kind==='hidauto'){
+     const reason=hidAutoReady(s,n);
+     if(reason)return{code:409,reason};
+    }
+    s.pending={id,...cmd,expiresAt:n+(cmd.kind==='hidauto'?5000:screen?9000:7000)};
+    append(s,{t:'cmd',id,cmd:commandName(cmd),from:'Cloudflare'});
     return{code:202,write:true};
    });
    if(r.code!==202)return error(r.code,r.reason);

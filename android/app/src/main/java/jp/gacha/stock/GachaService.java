@@ -62,6 +62,7 @@ public class GachaService extends Service implements EspLink.Listener {
     private JSONObject lastStatus;
     private JSONObject lastHello;
     private long lastStatusAt;
+    private long fleetStatusElapsed = -1;
     private String linkState = "未接続";
     private final ArrayDeque<JSONObject> events = new ArrayDeque<>();
 
@@ -166,7 +167,10 @@ public class GachaService extends Service implements EspLink.Listener {
     private void ensureConnected() {
         UsbDevice d = EspLink.find(usb);
         if (d == null) {
-            if (link.isOpen()) link.close();
+            synchronized (lock) {
+                fleetStatusElapsed = -1;
+                if (link.isOpen()) link.close();
+            }
             setLinkState("ESPが見つかりません（USBを確認）");
             return;
         }
@@ -186,7 +190,11 @@ public class GachaService extends Service implements EspLink.Listener {
             }
             return;
         }
-        String err = link.open(d);
+        String err;
+        synchronized (lock) {
+            fleetStatusElapsed = -1;
+            err = link.open(d);
+        }
         if (err != null) setLinkState(err);
         else { setLinkState("接続中（応答待ち）"); link.send("STATUS"); link.send("HELLO"); }
     }
@@ -203,7 +211,7 @@ public class GachaService extends Service implements EspLink.Listener {
         String t = j.optString("t");
         long now = System.currentTimeMillis();
         if ("st".equals(t)) {
-            synchronized (lock) { lastStatus = j; lastStatusAt = now; }
+            synchronized (lock) { lastStatus = j; lastStatusAt = now; fleetStatusElapsed = android.os.SystemClock.elapsedRealtime(); }
             return;
         }
         if ("hello".equals(t)) { onHello(j, now); return; }
@@ -288,6 +296,31 @@ public class GachaService extends Service implements EspLink.Listener {
             addEvent(j);
         } catch (Exception ignored) { }
         return null;
+    }
+
+    boolean fleetHidAutoCapable() {
+        synchronized (lock) {
+            JSONObject st = lastStatus;
+            return st != null && HidAutoPolicy.capable(link.isOpen(), fleetStatusAge(),
+                st.opt("fw"), st.opt("hidAuto"), st.opt("sale"), st.opt("pending"),
+                st.opt("credit"), st.opt("menu"));
+        }
+    }
+
+    /** Only the explicit signed Cloudflare action can enter this path. */
+    boolean sendFleetHidAuto(Object enabled) {
+        synchronized (lock) {
+            JSONObject st = lastStatus;
+            if (st == null) return false;
+            String cmd = HidAutoPolicy.command(enabled, link.isOpen(), fleetStatusAge(),
+                st.opt("fw"), st.opt("hidAuto"), st.opt("sale"), st.opt("pending"),
+                st.opt("credit"), st.opt("menu"));
+            return cmd != null && sendCommand(cmd, "Cloudflare") == null;
+        }
+    }
+
+    private long fleetStatusAge() {
+        return fleetStatusElapsed < 0 ? -1 : android.os.SystemClock.elapsedRealtime() - fleetStatusElapsed;
     }
 
     // ---------------------------------------------------------------- state for UI / web
