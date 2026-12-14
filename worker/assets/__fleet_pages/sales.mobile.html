@@ -568,6 +568,29 @@ else init();
 &lt;/script&gt;&lt;script&gt;(()=&gt;{
  const f=k=&gt;Array.from(document.querySelectorAll(&#x27;[data-live=&quot;&#x27;+k+&#x27;&quot;]&#x27;));
  const value=(k,v)=&gt;f(k).forEach(el=&gt;{const x=v??(k===&#x27;led&#x27;?&#x27;————&#x27;:&#x27;—&#x27;);if(el.textContent!==String(x))el.textContent=x;});
+ const textNode=(tag,cls,text)=&gt;{const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;};
+ let attentionKey=&#x27;&#x27;;
+ function renderAttention(s,up){
+  const target=document.getElementById(&#x27;pilot-attention&#x27;);
+  if(!target)return;
+  const cards=[];
+  if(s?.status===&#x27;auth&#x27;)cards.push([&#x27;接続&#x27;,&#x27;link&#x27;,&#x27;M-01の認証が通っていません&#x27;,&#x27;管理画面へ入り直してください。&#x27;,&#x27;home&#x27;,&#x27;ホームへ&#x27;]);
+  if(s?.status===&#x27;offline&#x27;)cards.push([&#x27;接続&#x27;,&#x27;link&#x27;,&#x27;M-01の最新状態が届いていません&#x27;,&#x27;ETVの在庫アプリとESPのUSB接続を確認してください。&#x27;,&#x27;devices&#x27;,&#x27;機体へ&#x27;]);
+  if(up&amp;&amp;s.sale===&#x27;failed&#x27;)cards.push([&#x27;排出&#x27;,&#x27;fault&#x27;,&#x27;M-01で排出判定のエラー&#x27;,&#x27;販売完了かどうかは確定していません。機体と排出ログを確認してください。&#x27;,&#x27;devices&#x27;,&#x27;機体へ&#x27;]);
+  if(up&amp;&amp;(s.audit||s.reconcile))cards.push([&#x27;照合&#x27;,&#x27;fault&#x27;,&#x27;M-01の在庫に照合が必要&#x27;,&#x27;ESP管理在庫と実物を照合してください。&#x27;,&#x27;inventory&#x27;,&#x27;在庫・補充へ&#x27;]);
+  if(up&amp;&amp;s.counted===true&amp;&amp;s.stock===0)cards.push([&#x27;補充&#x27;,&#x27;&#x27;,&#x27;M-01 レーン1の管理在庫が0個&#x27;,&#x27;現場の在庫を確認し、補充した数を登録してください。&#x27;,&#x27;inventory&#x27;,&#x27;在庫・補充へ&#x27;]);
+  const key=JSON.stringify([up,s?.status,cards]);
+  if(key===attentionKey)return;
+  attentionKey=key;
+  if(!cards.length){target.replaceChildren(textNode(&#x27;p&#x27;,&#x27;fl-homenote&#x27;,up?&#x27;受信した機体状態に要対応項目はありません。&#x27;:&#x27;実機からの応答を待っています。&#x27;));return;}
+  const items=cards.map(([tag,cls,title,description,dest,link])=&gt;{
+   const card=textNode(&#x27;article&#x27;,&#x27;fl-alert&#x27;,&#x27;&#x27;),a=textNode(&#x27;a&#x27;,&#x27;fl-alert-link&#x27;,link);
+   a.href=&#x27;/console/&#x27;+dest;a.dataset.fleetNav=dest;
+   card.append(textNode(&#x27;span&#x27;,&#x27;fl-lane-tag fl-alert-label &#x27;+cls,tag),textNode(&#x27;h3&#x27;,&#x27;&#x27;,title),textNode(&#x27;p&#x27;,&#x27;&#x27;,description),a);
+   return card;
+  });
+  target.replaceChildren(textNode(&#x27;h3&#x27;,&#x27;disp fl-alert-title&#x27;,&#x27;対応が必要です&#x27;),...items);
+ }
  const clock=t=&gt;Number.isFinite(t)?new Intl.DateTimeFormat(&#x27;ja-JP&#x27;,{timeZone:&#x27;Asia/Tokyo&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;,second:&#x27;2-digit&#x27;,hour12:false}).format(t)+&#x27; JST&#x27;:null;
  function update(s){
   const up=s?.status===&#x27;online&#x27;,num=(n,u)=&gt;up&amp;&amp;Number.isInteger(n)?n+&#x27; &#x27;+u:null;
@@ -576,8 +599,11 @@ else init();
   value(&#x27;led&#x27;,led);value(&#x27;time&#x27;,up?clock(s.lastAt):null);value(&#x27;fw&#x27;,up?s.fw:null);
   value(&#x27;auto&#x27;,up&amp;&amp;typeof s.hidAuto===&#x27;boolean&#x27;?(s.hidAuto?&#x27;ON&#x27;:&#x27;OFF&#x27;):null);
   value(&#x27;counted&#x27;,up&amp;&amp;typeof s.counted===&#x27;boolean&#x27;?(s.counted?&#x27;確認済み&#x27;:&#x27;未確認&#x27;):null);
-  value(&#x27;status&#x27;,up?&#x27;接続中&#x27;:s?.status===&#x27;auth&#x27;?&#x27;認証エラー&#x27;:s?.status===&#x27;setup&#x27;?&#x27;接続設定が必要&#x27;:&#x27;オフライン&#x27;);
+  value(&#x27;status&#x27;,up?&#x27;接続中&#x27;:s?.status===&#x27;auth&#x27;?&#x27;認証エラー&#x27;:s?.status===&#x27;offline&#x27;?&#x27;オフライン&#x27;:&#x27;接続確認中&#x27;);
   value(&#x27;reason&#x27;,s?.reason||&#x27;実機データ待ち&#x27;);value(&#x27;review&#x27;,up?(s.audit||s.reconcile?&#x27;要照合&#x27;:&#x27;—&#x27;):null);
+  value(&#x27;paused&#x27;,up&amp;&amp;typeof s.paused===&#x27;boolean&#x27;?(s.paused?&#x27;停止中&#x27;:&#x27;停止なし&#x27;):null);
+  value(&#x27;refill-note&#x27;,!up?&#x27;新しい機体データを待っています。&#x27;:!s.relay?.stock?&#x27;Cloudflare経由の補充登録には対応APKが必要です。&#x27;:s.paused!==true||s.gate!==false?&#x27;補充登録の前に受付を停止し、ゲートが閉じていることを確認してください。&#x27;:&#x27;現場で補充した個数を入力して登録します。&#x27;);
+  renderAttention(s,up);
   const card=document.getElementById(&#x27;pilot-open&#x27;);
   if(card?.classList.contains(&#x27;mc&#x27;)){card.classList.toggle(&#x27;s-off&#x27;,!up);card.classList.toggle(&#x27;s-ok&#x27;,!!up);}
   const list=document.getElementById(&#x27;pilot-live-events&#x27;);
@@ -589,7 +615,16 @@ else init();
  }
  function init(){
   window.__fleetLive.subscribe(update);
-  document.getElementById(&#x27;pilot-open&#x27;)?.addEventListener(&#x27;click&#x27;,window.__fleetLive.open);
+  const refill=document.querySelector(&#x27;[data-open-trial=&quot;stock&quot;]&#x27;);
+  const pause=document.querySelector(&#x27;[data-open-trial=&quot;gate&quot;]&#x27;);
+  if(refill)refill.addEventListener(&#x27;click&#x27;,()=&gt;{window.__fleetLive.open();document.getElementById(&#x27;fleet-stock-value&#x27;)?.focus();});
+  else document.getElementById(&#x27;pilot-open&#x27;)?.addEventListener(&#x27;click&#x27;,window.__fleetLive.open);
+  pause?.addEventListener(&#x27;click&#x27;,()=&gt;{
+   window.__fleetLive.open();
+   const group=[&#x27;fleet-pause&#x27;,&#x27;fleet-resume&#x27;].map(id=&gt;document.getElementById(id)).find(el=&gt;el&amp;&amp;!el.disabled);
+   if(group)group.focus();
+   else document.getElementById(&#x27;fleet-relay-note&#x27;)?.scrollIntoView({block:&#x27;center&#x27;});
+  });
  }
  if(window.__fleetLive)init();else addEventListener(&#x27;fleet-live-ready&#x27;,init,{once:true});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><script>window.addEventListener('message',e=>{if(e.source!==document.getElementById('fleet-home')?.contentWindow||e.data?.type!=='fleet-ui-navigation')return;window.parent.postMessage({type:'fleet-ui-navigation',page:e.data.page},'*');});</script><script>(() => {

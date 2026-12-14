@@ -32,3 +32,18 @@ python3 worker/build-dashboard-worker.py worker worker/dashboard-build/worker.js
 node --test fleet-console/test-*.cjs worker/test-*.mjs
 ```
 Tests are isolated with fixture data and do not contact an ETV/ESP.
+
+## Operator layout
+
+- Inventory uses the original route/stop and horizontal lane-card pattern for
+  M-01. ESP quantity is live. Capacity, product name, and WEB100 A007 are
+  explicitly unknown until known; no fabricated lane, denominator, or capsule
+  fill is shown. The yellow refill control opens the established guarded input.
+- The ETV capture button is inside the M-01 machine card. The device selector
+  is explicit in the card action and modal. The pilot rejects screen requests
+  for any other device; more devices will require per-device routing, data,
+  authorization, and command delivery rather than a shared capture button.
+- Home labels healthy connectivity neutrally. Action cards appear only for
+  observed connectivity, dispense, inventory reconciliation or confirmed zero
+  stock conditions. They show a concrete next step. Design-reference demo
+  transactions and machine alerts are not included.

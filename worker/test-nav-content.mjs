@@ -38,26 +38,63 @@ for(const [page,[h1,h2]] of Object.entries(pages)){
   assert.match(inside,/Sim Game Edition/);
   assert.ok(inside.includes('>'+h1+'</h1>'),page);
   assert.ok(inside.includes('>'+h2+'</h2>'),page);
-  assert.match(inside,/class="pn fl-pilot-panel/);
+  if(page==='inventory'){
+   assert.match(inside,/class="fl-stock-lane"/);
+   assert.match(inside,/M-01 レーン1の管理在庫/);
+   assert.match(inside,/容量未設定/);
+   assert.match(inside,/補充を登録/);
+  }else assert.match(inside,/class="pn fl-pilot-panel/);
   assert.match(inside,/data:font\/woff2;base64,/);
   assert.match(inside,/data-fleet-nav="devices"/);
   assert.doesNotMatch(inside,/__FLEET_FONT_|\bM-(?!01)\d\d\b|<input[^>]+type="file"/);
   if(['home','devices'].includes(page)){
    for(const cls of ['mu','mu-led','mu-knob','awn'])assert.ok(inside.includes('class="'+cls+'"'),cls);
    assert.match(inside,/data-live="led"/);
+   if(page==='devices'){
+    assert.match(inside,/data-machine="M-01"[\s\S]+data-fleet-screen="M-01"/);
+    const relays=[];
+    const browser={addEventListener:(e,f)=>relays.push(f),parent:{postMessage:m=>ms.push(m)}};
+    const ms=[],cw={};
+    const doc={getElementById:id=>id==='fleet-home'?{contentWindow:cw}:null};
+    runInNewContext([...wrapper.matchAll(/<script>([\s\S]+?)<\/script>/g)][0][1],{window:browser,document:doc});
+    for(const [source,origin,device] of [[{},'null','M-01'],[cw,'https://unsafe.invalid','M-01'],[cw,'null','M-02'],[cw,'null','M-01']])
+     for(const fn of relays)fn({source,origin,data:{type:'fleet-screen-request-v1',device}});
+    assert.deepEqual(JSON.parse(JSON.stringify(ms)),[{type:'fleet-screen-request-v1',device:'M-01'}]);
+   }
+   if(page==='home')assert.doesNotMatch(inside,/<h[1-6][^>]*>対応が必要です<\/h[1-6]>/);
+
   }
   if(['reconciliation','media','upload'].includes(page)){
     assert.ok(!inside.includes('gacha-fleet-live-v1')&&!wrapper.includes('fleetTransport'),page);
     continue;
   }
-  if(!['inventory','sales','devices'].includes(page))continue;
+  if(!['home','inventory','sales','devices'].includes(page))continue;
   const holders=new Map([...inside.matchAll(/data-live="([a-z-]+)"/g)].map(m=>[m[1],[{textContent:''}]]));
   let update;
-  const d={querySelectorAll:s=>holders.get(s.match(/"([^"]+)"/)[1])||[],getElementById:()=>null};
+  const node=tag=>({tag,textContent:'',children:[],dataset:{},append(...xs){this.children.push(...xs);},replaceChildren(...xs){this.children=xs;}});
+  const attention=page==='home'?node('div'):null;
+  const d={querySelectorAll:s=>holders.get(s.match(/"([^"]+)"/)[1])||[],getElementById:id=>id==='pilot-attention'?attention:null,querySelector:()=>null,createElement:node};
   runInNewContext([...inside.matchAll(/<script>([\s\S]+?)<\/script>/g)].at(-1)[1],{
     document:d,window:{__fleetLive:{subscribe:f=>update=f}},Intl,Number
   });
   update(ready);
+  if(page==='home'){
+   assert.equal(attention.children.length,1);
+   assert.match(attention.children[0].textContent,/要対応項目はありません/);
+   update({...ready,audit:true,sale:'failed'});
+   assert.equal(attention.children[0].textContent,'対応が必要です');
+   assert.match(attention.children[1].children[1].textContent,/排出判定/);
+   assert.equal(attention.children[1].children[3].href,'/console/devices');
+   assert.equal(attention.children[2].children[3].href,'/console/inventory');
+   update({...ready,status:'offline'});
+   assert.equal(attention.children.length,2);
+   assert.match(attention.children[1].children[2].textContent,/USB接続/);
+   update({...ready,stock:0});
+   assert.match(attention.children[1].children[1].textContent,/0個/);
+   update({...ready,status:'setup'});
+   assert.match(attention.children[0].textContent,/応答を待っています/);
+   continue;
+  }
   const mv={sales:'sold',inventory:'stock',devices:'led'}[page];
   assert.equal(holders.get(mv)[0].textContent,{sales:'17 件',inventory:'12 個',devices:'A123'}[page]);
   if(page!=='devices')assert.equal(holders.has(page==='sales'?'stock':'sold'),false);

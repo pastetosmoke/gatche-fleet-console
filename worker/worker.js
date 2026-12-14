@@ -213,7 +213,7 @@ function fleetBroker(validateRelay){
 function fleetScreenCapture(){
  // This runs in the authenticated top-level shell, not in the opaque iframe.
  const el=id=>document.getElementById(id);
- const start=el('fleet-screen-start'),dialog=el('fleet-screen-dialog'),notice=el('fleet-screen-status');
+ const frame=el('fleet-console-view'),dialog=el('fleet-screen-dialog'),notice=el('fleet-screen-status');
  const preview=el('fleet-screen-image'),download=el('fleet-screen-download'),close=el('fleet-screen-close');
  let busy=false,previewURL=null;
  const clear=()=>{
@@ -228,9 +228,9 @@ function fleetScreenCapture(){
    test_window_closed:'試験公開の期限が切れています。',
    login_required:'ログインし直してください。'
  };
- start.addEventListener('click',async()=>{
-   if(busy)return;
-   busy=true;start.disabled=true;
+ window.addEventListener('message',async evt=>{
+   if(evt.source!==frame.contentWindow||evt.origin!=='null'||evt.data?.type!=='fleet-screen-request-v1'||evt.data.device!=='M-01'||busy||dialog.open)return;
+   busy=true;
    clear();notice.textContent='ETVのスクショを取得中…';
    dialog.showModal();
    try{
@@ -256,7 +256,7 @@ function fleetScreenCapture(){
      notice.textContent='ETVのスクショを取得しました。';
    }catch{
      notice.textContent='通信が完了しませんでした。自動で再撮影はしません。';
-   }finally{busy=false;start.disabled=false;}
+   }finally{busy=false;}
  });
  close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',clear);
@@ -266,9 +266,9 @@ function fleetShell({page,mobile}){
  const mode=mobile?'?view=mobile':'';
  const nav=Object.entries(fleetPages).map(([key,label])=>'<a href="'+fleetShellPath+key+(key==='upload'?'':mode)+'"'+(key===page?' aria-current="page"':'')+'>'+label+'</a>').join('');
  const chooser=page==='upload'?'':'<a href="'+fleetShellPath+page+(mobile?'':'?view=mobile')+'">'+(mobile?'PC表示':'スマホ表示')+'</a>';
- const screenControls=page==='devices'?'<section class="screen-tools" aria-label="M-01のETV画面"><button id="fleet-screen-start" type="button">ETVのスクショを撮る</button><dialog id="fleet-screen-dialog" aria-labelledby="fleet-screen-title"><div class="screen-head"><h2 id="fleet-screen-title">M-01のETV画面</h2><button id="fleet-screen-close" type="button">閉じる</button></div><p id="fleet-screen-status" role="status">—</p><img id="fleet-screen-image" alt="撮影したM-01のETV画面" hidden><a id="fleet-screen-download" download="M-01-ETV.png" hidden>PNGを保存</a></dialog></section>':'';
+ const screenControls=page==='devices'?'<div class="screen-tools"><dialog id="fleet-screen-dialog" aria-labelledby="fleet-screen-title"><div class="screen-head"><h2 id="fleet-screen-title">M-01のETV画面</h2><button id="fleet-screen-close" type="button" autofocus>閉じる</button></div><p id="fleet-screen-status" role="status">—</p><img id="fleet-screen-image" alt="撮影したM-01のETV画面" hidden><a id="fleet-screen-download" download="M-01-ETV.png" hidden>PNGを保存</a></dialog></div>':'';
  const screenScript=page==='devices'?'<script>('+fleetScreenCapture.toString()+')();</script>':'';
- const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}.screen-tools{padding:.3rem .6rem .55rem}.screen-tools button,.screen-tools a{font:inherit;color:inherit;border:1px solid #b7b5ab;border-radius:.35rem;background:#fffefa;padding:.35rem .55rem}.screen-tools button:disabled{opacity:.6}.screen-tools dialog{color:#1f1e1d;border:1px solid #b7b5ab;border-radius:.6rem;padding:.9rem;max-width:min(900px,90vw);max-height:90vh;background:#f5f4ef}.screen-tools dialog::backdrop{background:#191b17a0}.screen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.screen-head h2{font-size:1.1rem;margin:0}.screen-tools img:not([hidden]){display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:0 auto .8rem}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav>'+screenControls+'<iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')('+typedRelay.toString()+');</script>'+screenScript+'</body></html>';
+ const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}.screen-tools button,.screen-tools a{font:inherit;color:inherit;border:1px solid #b7b5ab;border-radius:.35rem;background:#fffefa;padding:.35rem .55rem}.screen-tools button:disabled{opacity:.6}.screen-tools dialog{color:#1f1e1d;border:1px solid #b7b5ab;border-radius:.6rem;padding:.9rem;max-width:min(900px,90vw);max-height:90vh;background:#f5f4ef}.screen-tools dialog::backdrop{background:#191b17a0}.screen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.screen-head h2{font-size:1.1rem;margin:0}.screen-tools img:not([hidden]){display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:0 auto .8rem}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav>'+screenControls+'<iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')('+typedRelay.toString()+');</script>'+screenScript+'</body></html>';
  return new Response(text,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetShellPolicy})});
 }
 async function fleetView(req,env,{page,mobile}){
