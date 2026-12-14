@@ -54,6 +54,6 @@ The pilot's M-01 lane 1 can store a product name (up to 48 Unicode characters)
 and an optional positive capacity (1–9999 units) from Inventory. A blank is
 explicitly unset. A gauge is computed from confirmed fresh ESP stock and the
 configured capacity, not from WEB100 A007 or a physical count. The display
-profile is stored under a separate Durable Object key and never changes device
+profile is stored in its own Durable Object instance and never changes device
 stock, A007, acceptance, or the command queue. Writes require authentication,
 same-origin JSON and the current revision. Reload before retrying a conflict.

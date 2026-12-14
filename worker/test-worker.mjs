@@ -9,7 +9,16 @@ const m=new Map(), st={get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.
 st.transaction=async f=>f(st);
 const cfg={VIEW_SECRET:crypto.randomUUID()+crypto.randomUUID(),REG_CODE:crypto.randomUUID()+crypto.randomUUID(),PILOT_EXPIRES:new Date(Date.now()+3600e3).toISOString()};
 const d=new PilotCabinet({storage:st},cfg);
-cfg.PILOT={getByName:()=>d};
+const profileMap=new Map(),profileStorage={
+ get:async k=>structuredClone(profileMap.get(k)),put:async(k,v)=>profileMap.set(k,structuredClone(v))
+};
+profileStorage.transaction=async f=>f(profileStorage);
+const profileObject=new PilotCabinet({storage:profileStorage},cfg);
+cfg.PILOT={getByName:(name)=>{
+ if(name==='test-cabinet-1')return d;
+ if(name==='fleet-display-profile-m01-lane1')return profileObject;
+ throw Error('Unexpected object name: '+name);
+}};
 const origin='https://test.example';
 const req=(path,init={})=>w.fetch(new Request(origin+path,init),cfg);
 const {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'});
@@ -258,6 +267,8 @@ assert.equal(saved.status,200);
 assert.deepEqual((await saved.json()).profile,{productName:'レーン試験',capacity:30,revision:1});
 assert.deepEqual((await getProfile()).profile,{productName:'レーン試験',capacity:30,revision:1});
 assert.deepEqual(await st.get('pilot-v1'),beforeProfileWrite,'display metadata writes nothing to cabinet state or command queue');
+assert.equal(await st.get('pilot-ui-lane-M01-1-v1'),undefined);
+assert.equal((await profileStorage.get('pilot-ui-lane-M01-1-v1')).capacity,30);
 assert.equal((await saveProfile({productName:null,capacity:null,expectedRevision:0})).status,409);
 assert.equal((await poll(relay0)).command,null);
 assert.deepEqual((await getProfile()).profile,{productName:'レーン試験',capacity:30,revision:1},'device heartbeats do not overwrite profile');

@@ -372,7 +372,9 @@ export default {async fetch(req,env){
   if(!await v())return error(401,'login_required');
   if(u.search)return error(404,'not_available');
   if(g==='POST'&&(!origin()||!httpJSON(req)))return error(403,'origin_required');
-  return env.PILOT.getByName('test-cabinet-1').fetch(req);
+  // A separate object instance allows metadata to deploy without resetting
+  // the active cabinet's message loop or relying on its code version.
+  return env.PILOT.getByName('fleet-display-profile-m01-lane1').fetch(req);
  }
  const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/config','/api/v1/screen.png'];
  const controls=Object.keys(relayRoutes);
