@@ -319,6 +319,24 @@ public class GachaService extends Service implements EspLink.Listener {
         }
     }
 
+    boolean fleetCommandCapable(String kind) {
+        synchronized (lock) {
+            JSONObject st=lastStatus;
+            return FleetCommandPolicy.capable(kind,link.isOpen(),fleetStatusAge(),st==null?null:st::opt);
+        }
+    }
+
+    /** Policy and queue replay checks do not constitute an ESP acknowledgement. */
+    String sendFleetCommand(String kind, JSONObject params) {
+        synchronized (lock) {
+            JSONObject st=lastStatus;
+            FleetCommandPolicy.Decision d=FleetCommandPolicy.command(kind,params::opt,link.isOpen(),fleetStatusAge(),
+                st==null?null:st::opt);
+            if(d.result!=null)return d.result;
+            return sendCommand(d.command,"Cloudflare")==null?"usb_sent":"usb_failed";
+        }
+    }
+
     private long fleetStatusAge() {
         return fleetStatusElapsed < 0 ? -1 : android.os.SystemClock.elapsedRealtime() - fleetStatusElapsed;
     }

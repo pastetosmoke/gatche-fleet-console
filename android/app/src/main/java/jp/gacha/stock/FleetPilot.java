@@ -6,6 +6,7 @@ import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
 import org.json.JSONObject;
+import org.json.JSONArray;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -22,6 +23,9 @@ final class FleetPilot {
     private static final Pattern PROOF=Pattern.compile("[A-Za-z0-9_-]{32,96}");
     private static final Pattern ETV=Pattern.compile("(?m)^\\s*mCurrentFocus=Window\\{[^\\r\\n]*?\\bu\\d+\\s+com\\.ys\\.etv/");
     private static final String[] FIELDS={"fw","ram","display","valid","sale","gate","boot","mono","keys","capture","stock","counted","ready","paused","pending","audit","reconcile","storage","sold","credit","keysSent","hidAuto","doneMs","menu","uptime","led_diag"};
+    private static final Pattern COMMAND_ID=Pattern.compile("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");
+    private static final String[] EVENT_NUMBERS={"phone","boot","seq","mono","ms","stock","sold"};
+    private static final Pattern EVENT_TOKEN=Pattern.compile("[a-zA-Z0-9_]{1,32}");
     private static final SecureRandom RAND=new SecureRandom();
     private final GachaService svc;
     private final ScheduledExecutorService timeouts=Executors.newSingleThreadScheduledExecutor();
@@ -112,7 +116,10 @@ final class FleetPilot {
         long age=s.optLong("statusAgeMs",-1);
         boolean valid=st!=null&&age>=0&&age<5000;
         out.put("connected",valid).put("age",age);
-        out.put("capabilities",new JSONObject().put("hidAuto",valid&&svc.fleetHidAutoCapable()));
+        out.put("capabilities",new JSONObject().put("hidAuto",valid&&svc.fleetHidAutoCapable())
+            .put("stock",valid&&svc.fleetCommandCapable("stock")).put("pause",valid&&svc.fleetCommandCapable("pause"))
+            .put("done",valid&&svc.fleetCommandCapable("done")).put("events",true).put("configRead",valid));
+        out.put("deviceEvents",deviceEvents());
         if(valid){
             JSONObject data=new JSONObject();
             for(String k:FIELDS)if(st.has(k))data.put(k,st.get(k));
@@ -120,6 +127,49 @@ final class FleetPilot {
         }
         return out;
     }
+    private JSONArray deviceEvents()throws Exception{
+        // Keep device history separate from request acknowledgements. Do not export LAN callers,
+        // arbitrary command arguments, webhook configuration, or raw event detail.
+        JSONArray in=svc.eventsJson(100), out=new JSONArray();
+        for(int i=0;i<in.length()&&out.length()<50;i++){
+            JSONObject e=in.optJSONObject(i);
+            if(e==null)continue;
+            String t=e.optString("t");
+            if(!"ev".equals(t)&&!"res".equals(t))continue;
+            JSONObject clean=new JSONObject().put("t",t);
+            for(String k:EVENT_NUMBERS){
+                Object v=e.opt(k);
+                if(v instanceof Integer||v instanceof Long){
+                    long n=((Number)v).longValue();
+                    if(n>=0&&n<=9007199254740991L)clean.put(k,n);
+                }
+            }
+            for(String k:new String[]{"ev","cmd","r"}){
+                Object v=e.opt(k);
+                if(v instanceof String&&EVENT_TOKEN.matcher((String)v).matches())clean.put(k,v);
+            }
+            if("stock_set".equals(clean.optString("ev"))){
+                String detail=e.optString("detail");
+                if("ADD".equals(detail)||"COUNT".equals(detail)||"RECONCILE".equals(detail))clean.put("detail",detail);
+            }
+            if(clean.has("ev")||clean.has("cmd"))out.put(clean);
+        }
+        return out;
+    }
+
+    private String reserveCommand(String id){
+        // Persist before dispatch; retaining 32 ids avoids replay after another command or restart.
+        String previous=p.getString("recent-ids","");
+        if(id.equals(p.getString("last-id","")))return "expired";
+        StringBuilder saved=new StringBuilder(id);
+        int accepted=1;
+        for(String old:previous.split(",")){
+            if(id.equals(old))return "expired";
+            if(accepted<32&&COMMAND_ID.matcher(old).matches()){saved.append(',').append(old);accepted++;}
+        }
+        return p.edit().putString("last-id",id).putString("recent-ids",saved.toString()).commit()?null:"usb_failed";
+    }
+
     private byte[] osRead(String cmd,int max)throws Exception{
         // Static read-only commands on the existing test board. No caller-supplied strings.
         String[] argv;
@@ -139,12 +189,12 @@ final class FleetPilot {
     }
     private JSONObject apply(JSONObject c,long serverTime,long requestStarted)throws Exception{
         String id=c.optString("id"), kind=c.optString("kind");
-        if(!id.matches("[0-9a-f-]{36}"))return null;
+        if(!COMMAND_ID.matcher(id).matches())return null;
         JSONObject r=new JSONObject().put("id",id);
         long remain=c.optLong("expiresAt")-serverTime-(SystemClock.elapsedRealtime()-requestStarted);
         if(remain<=0||remain>9000)return r.put("result","expired");
-        if(id.equals(p.getString("last-id","")))return r.put("result","expired");
-        if(!p.edit().putString("last-id",id).commit())return r.put("result","usb_failed");
+        String replay=reserveCommand(id);
+        if(replay!=null)return r.put("result",replay);
         if("screen".equals(kind)){
             try{
                 if(!etvFront())return r.put("result","screen_failed");
@@ -155,6 +205,9 @@ final class FleetPilot {
         }
         if("hidauto".equals(kind)){
             return r.put("result",svc.sendFleetHidAuto(c.opt("enabled"))?"usb_sent":"usb_failed");
+        }
+        if("stock".equals(kind)||"pause".equals(kind)||"done".equals(kind)){
+            return r.put("result",svc.sendFleetCommand(kind,c));
         }
         String k=c.optString("key");String cmd=null;
         if("key".equals(kind)&&k.matches("[1-4]"))cmd="KEY "+k;

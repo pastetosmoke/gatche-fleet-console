@@ -1,12 +1,331 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>映像の登録 | Fleet Console</title><style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px/1.5 system-ui,sans-serif;color:#201c37;background:#f3f0f8}
-main{width:min(1000px,100%);margin:auto;padding:clamp(12px,3.3vw,30px)}h1{font-size:clamp(25px,5vw,42px);line-height:1.15;margin:.15em 0 .28em}h2{font-size:clamp(19px,3.3vw,26px);margin:.2em 0 .38em}p{margin:.35em 0 .75em}.sub{color:#544c69}.kicker{letter-spacing:.09em;font-weight:700;font-size:12px}.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em;justify-content:space-between;margin-bottom:18px}.badge{background:#e5ebd3;border-radius:20px;padding:.26em .65em;color:#34420c;display:inline-block;font-size:13px;font-weight:700}
-.block{padding:clamp(15px,3vw,26px);background:#fff;border:1px solid #dcd3e8;border-radius:17px;margin-bottom:14px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.tile{background:#f2edf9;padding:15px;border-radius:11px}.label{color:#483d60;font-size:13px;font-weight:650}.metric{display:block;font-size:clamp(32px,7vw,56px);line-height:1.15;white-space:nowrap}.facts{margin:0;padding:0;list-style:none}.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25em .8em;border-bottom:1px solid #eee8f2;padding:.7em 0}.facts li:last-child{border:0}.button{cursor:pointer;border:0;border-radius:10px;padding:.62em .9em;background:#382757;color:#fff;font:inherit;font-weight:700}.button:focus-visible{outline:3px solid #644d94;outline-offset:2px}.led{font-family:ui-monospace,monospace;background:#252038;color:#f6e7aa;padding:.14em .4em;border-radius:6px;letter-spacing:.12em}.steps{padding-left:1.25em}.steps li{padding:.22em 0}
-iframe.shell{display:block;width:100%;height:100%;border:0}
-</style></head><body><iframe class="shell" id="fleet-home" title="映像の登録" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;映像の登録&lt;/title&gt;&lt;style&gt;
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px/1.5 system-ui,sans-serif;color:#201c37;background:#f3f0f8}
-main{width:min(1000px,100%);margin:auto;padding:clamp(12px,3.3vw,30px)}h1{font-size:clamp(25px,5vw,42px);line-height:1.15;margin:.15em 0 .28em}h2{font-size:clamp(19px,3.3vw,26px);margin:.2em 0 .38em}p{margin:.35em 0 .75em}.sub{color:#544c69}.kicker{letter-spacing:.09em;font-weight:700;font-size:12px}.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em;justify-content:space-between;margin-bottom:18px}.badge{background:#e5ebd3;border-radius:20px;padding:.26em .65em;color:#34420c;display:inline-block;font-size:13px;font-weight:700}
-.block{padding:clamp(15px,3vw,26px);background:#fff;border:1px solid #dcd3e8;border-radius:17px;margin-bottom:14px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.tile{background:#f2edf9;padding:15px;border-radius:11px}.label{color:#483d60;font-size:13px;font-weight:650}.metric{display:block;font-size:clamp(32px,7vw,56px);line-height:1.15;white-space:nowrap}.facts{margin:0;padding:0;list-style:none}.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25em .8em;border-bottom:1px solid #eee8f2;padding:.7em 0}.facts li:last-child{border:0}.button{cursor:pointer;border:0;border-radius:10px;padding:.62em .9em;background:#382757;color:#fff;font:inherit;font-weight:700}.button:focus-visible{outline:3px solid #644d94;outline-offset:2px}.led{font-family:ui-monospace,monospace;background:#252038;color:#f6e7aa;padding:.14em .4em;border-radius:6px;letter-spacing:.12em}.steps{padding-left:1.25em}.steps li{padding:.22em 0}
-iframe.shell{display:block;width:100%;height:100%;border:0}
-&lt;/style&gt;&lt;/head&gt;&lt;body data-page=&quot;upload&quot;&gt;&lt;main aria-label=&quot;映像の登録&quot;&gt;
-&lt;section class=&quot;top&quot;&gt;&lt;div&gt;&lt;div class=&quot;kicker&quot;&gt;FLEET CONSOLE · M-01&lt;/div&gt;&lt;h1&gt;映像の登録&lt;/h1&gt;&lt;p class=&quot;sub&quot;&gt;登録・変換・配信は未接続&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;badge&quot;&gt;試験運用&lt;/span&gt;&lt;/section&gt;&lt;section class=&quot;block&quot; aria-labelledby=&quot;upload-title&quot;&gt;&lt;span class=&quot;badge&quot;&gt;アップロード未対応&lt;/span&gt;&lt;h2 id=&quot;upload-title&quot;&gt;映像ファイルはまだ登録できません&lt;/h2&gt;&lt;p&gt;試験版は登録画面の案のみ。ファイルは選択・送信されません。&lt;/p&gt;&lt;ol class=&quot;steps&quot;&gt;&lt;li&gt;今後：素材を登録&lt;/li&gt;&lt;li&gt;今後：プレビューを確認&lt;/li&gt;&lt;li&gt;今後：対象の筐体に配信&lt;/li&gt;&lt;/ol&gt;&lt;/section&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映像の登録 | Fleet Console</title><style>html,body{height:100%;margin:0}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><iframe id="fleet-home" title="映像の登録" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;映像の登録&lt;/title&gt;&lt;!-- Fonts exported with original design; font files from Google Fonts, unchanged; their original licenses apply. --&gt;&lt;style&gt;/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+body{margin:0;background:#8AD4EB}
+*{box-sizing:border-box}
+a{color:#1E1B3A}a:hover{color:#1E1B3A}
+button,input{font:inherit;color:inherit;margin:0}
+.root{font-family:&#x27;M PLUS Rounded 1c&#x27;,&#x27;Nunito&#x27;,&#x27;Hiragino Maru Gothic ProN&#x27;,&#x27;Hiragino Sans&#x27;,&#x27;Yu Gothic UI&#x27;,&#x27;Meiryo&#x27;,sans-serif;color:#1E1B3A;font-weight:700;font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.disp{font-family:&#x27;Dela Gothic One&#x27;,&#x27;M PLUS Rounded 1c&#x27;,&#x27;Nunito&#x27;,&#x27;Hiragino Maru Gothic ProN&#x27;,&#x27;Hiragino Sans&#x27;,sans-serif;font-weight:900;font-synthesis:none}
+
+/* ---- kit ---- */
+.pn{background:#fff;border:2.5px solid #1E1B3A;border-radius:22px;box-shadow:0 5px 0 #1E1B3A}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2.5px solid #1E1B3A;border-radius:14px;background:#fff;color:#1E1B3A;box-shadow:0 4px 0 #1E1B3A;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease}
+.bt:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1E1B3A;color:#1E1B3A}
+.bt:active{transform:translateY(4px);box-shadow:0 0 0 #1E1B3A}
+.bt:focus-visible,.tab:focus-visible,.ct:focus-visible,.slot:focus-visible,.uc:focus-visible,.dk:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+.bt-y{background:#FFCE3A}
+.bt-m{background:#37D3A4}
+.bt-sm{padding:0 12px;font-size:13px;border-radius:12px}
+.bt-ic{width:44px;padding:0;flex:none}
+.bt-off,.bt-off:hover,.bt-off:active{cursor:not-allowed;background:#E9E9F2;color:#56527A;box-shadow:0 2px 0 #1E1B3A;transform:none}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:2px solid #1E1B3A;border-radius:999px;background:#fff;font-size:12px;font-weight:800;line-height:1;white-space:nowrap}
+.c-ok{background:#37D3A4}.c-low{background:#FFA23A}.c-err{background:#FF6257}.c-off{background:#D5D4E2}.c-pause{background:#1E1B3A;color:#fff}.c-test{background:#8DB9FF}.c-coin{background:#FFCE3A}
+.sub{font-size:12px;font-weight:700;color:#56527A}
+.h3{font-size:14px;font-weight:900;line-height:1.1}
+.logo{width:40px;height:40px;border-radius:50%;border:2.5px solid #1E1B3A;background:linear-gradient(#FF6257 0 50%,#fff 50% 100%);box-shadow:0 3px 0 #1E1B3A;position:relative;flex:none}
+.logo:after{content:&quot;&quot;;position:absolute;left:-2.5px;right:-2.5px;top:50%;height:2.5px;margin-top:-1.25px;background:#1E1B3A}
+.pill{display:flex;align-items:center;gap:10px;height:54px;padding:0 16px 0 8px;background:#fff;border:2.5px solid #1E1B3A;border-radius:999px;box-shadow:0 4px 0 #1E1B3A}
+.pill-ic{width:36px;height:36px;border-radius:50%;border:2.5px solid #1E1B3A;display:grid;place-items:center;flex:none}
+.pill-lb{font-size:11px;font-weight:800;line-height:1;color:#56527A}
+.pill-v{display:flex;align-items:flex-end;gap:3px;font-size:21px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.pill-u{font-size:12px;font-weight:800;margin-left:3px;padding-bottom:3px}
+.bumpA{animation:bumpA .42s cubic-bezier(.3,1.6,.5,1)}
+.bumpB{animation:bumpB .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bumpA{
+0%{transform:scale(1)}
+35%{transform:scale(1.09);background-color:#FFF3C4}
+100%{transform:scale(1)}
+}
+@keyframes bumpB{
+0%{transform:scale(1)}
+35%{transform:scale(1.09);background-color:#FFF3C4}
+100%{transform:scale(1)}
+}
+@keyframes stamp{
+0%{opacity:0;transform:scale(2.6) rotate(-24deg)}
+55%{opacity:1;transform:scale(.86) rotate(-6deg)}
+100%{opacity:1;transform:scale(1) rotate(-4deg)}
+}
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.14)}
+}
+@keyframes pop{
+0%{transform:scale(.3)}
+60%{transform:scale(1.25)}
+100%{transform:scale(1)}
+}
+.tab{min-height:44px;padding:0 14px;border:2.5px solid #1E1B3A;border-radius:14px;background:#fff;box-shadow:0 3px 0 #1E1B3A;font-size:13px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease}
+.tab:hover{transform:translateY(-2px);box-shadow:0 5px 0 #1E1B3A}
+.tab:active{transform:translateY(3px);box-shadow:0 0 0 #1E1B3A}
+.tab-on,.tab-on:hover{background:#1E1B3A;color:#fff;transform:translateY(3px);box-shadow:0 0 0 #1E1B3A}
+.tab &gt; em{margin-left:6px;padding:2px 6px;border-radius:999px;background:#FFCE3A;color:#1E1B3A;border:2px solid #1E1B3A;font-size:11px;font-style:normal}
+.hs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.hs &gt; *{flex:none}
+
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pst{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:800;line-height:1;color:#56527A;text-align:center}
+.pst:before{content:&quot;&quot;;position:absolute;top:13px;right:50%;width:100%;height:6px;border-radius:3px;background:#E1E2EE;transition:background-color .3s ease}
+.pst:first-child:before{display:none}
+.pst-dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;border:2.5px solid #1E1B3A;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;color:#1E1B3A}
+.pst-done:before,.pst-act:before,.pst-ok:before{background:#1E1B3A}
+.pst-done .pst-dot{background:#37D3A4}
+.pst-act{color:#1E1B3A}
+.pst-act .pst-dot{background:#FFCE3A;animation:pulse .6s ease-in-out infinite}
+.pst-ok{color:#1E1B3A}
+.pst-ok .pst-dot{background:#37D3A4;animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
+.res-st{flex:none;padding:5px 10px;background:#37D3A4;border:2.5px solid #1E1B3A;border-radius:10px;font-size:15px;line-height:1;animation:stamp .5s cubic-bezier(.2,1.5,.4,1) both}
+
+/* ---- 手順 ---- */
+.steps{display:flex;align-items:center;padding:6px 8px;background:#fff;border:2.5px solid #1E1B3A;border-radius:999px;box-shadow:0 4px 0 #1E1B3A}
+.sp{display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;font-weight:800;line-height:1;color:#56527A;white-space:nowrap}
+.sp + .sp{border-left:2px dashed #D5D4E2}
+.sp-n{width:26px;height:26px;border-radius:50%;border:2.5px solid #1E1B3A;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;color:#1E1B3A}
+.sp-done .sp-n{background:#37D3A4}
+.sp-act{color:#1E1B3A}
+.sp-act .sp-n{background:#FFCE3A;animation:pulse .9s ease-in-out infinite}
+
+/* ---- 元動画（モック用の絵） ---- */
+.art-a{background-color:#8DB9FF;background-image:radial-gradient(circle at 10% 30%,#fff 0 1.2%,transparent 1.6%),radial-gradient(circle at 38% 18%,#fff 0 1%,transparent 1.4%),radial-gradient(circle at 62% 12%,#fff 0 1.3%,transparent 1.7%),radial-gradient(circle at 92% 44%,#fff 0 1.1%,transparent 1.5%),radial-gradient(circle at 84% 20%,#FFE89A 0 7%,transparent 7.4%),linear-gradient(#5C9DFF,#BBD5FF 70%,#E3F5FB)}
+.art-b{background-color:#A98BFF;background-image:repeating-linear-gradient(0deg,transparent 0 6%,rgba(255,255,255,.16) 6% 8%),radial-gradient(circle at 50% 40%,#D9CDFF 0 30%,transparent 30.5%),linear-gradient(#7F5CE0,#A98BFF 60%,#FFCCE6)}
+.art-c{background-color:#FFA23A}
+
+/* ---- 動画パネル ---- */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:12px;background:#F3F4FA;border:2.5px dashed #1E1B3A;border-radius:16px}
+.srcthumb{display:block;height:116px;max-width:100%;border:2.5px solid #1E1B3A;border-radius:10px;background-size:100% 100%;background-repeat:no-repeat}
+.bar{width:100%;height:12px;border:2px solid #1E1B3A;border-radius:6px;background:#fff;overflow:hidden}
+.bar &gt; i{display:block;height:100%;background:#FFCE3A;transition:width .2s linear}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:13px}
+.meta dt{color:#56527A;font-weight:800}
+.meta dd{margin:0;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notes{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;line-height:1.4;color:#56527A}
+.notes &gt; span:before{content:&quot;・&quot;}
+.wrapbt{display:flex;flex-wrap:wrap;gap:6px}
+.wrapbt &gt; .tab{min-height:36px;padding:0 10px;font-size:12px}
+
+/* ---- 切り抜きプレビュー ---- */
+.cropwrap{position:relative;display:flex;align-items:center;justify-content:center;height:340px;padding:24px;overflow:hidden;background-color:#1E1B3A;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 2px);background-size:16px 16px;border:2.5px solid #1E1B3A;border-radius:18px}
+.frame{position:relative;flex:none;outline:2px dashed rgba(255,255,255,.6);outline-offset:5px}
+.vlayer{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.tile{position:absolute;z-index:1;border-radius:3px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #fff;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.vw{position:absolute;display:block;overflow:hidden;background-size:100% 100%;background-repeat:no-repeat}
+.ob{position:absolute;display:block;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #1E1B3A}
+.ob-r{background:linear-gradient(#FF6257 0 50%,#fff 50% 100%)}
+.ob-y{background:linear-gradient(#FFCE3A 0 50%,#fff 50% 100%)}
+.ob-g{background:linear-gradient(#37D3A4 0 50%,#fff 50% 100%)}
+.ob-p{background:linear-gradient(#FF8FC7 0 50%,#fff 50% 100%)}
+.ob-b{background:linear-gradient(#5C9DFF 0 50%,#fff 50% 100%)}
+.ob-s{background:#fff;box-shadow:none;opacity:.92}
+.bgl{position:absolute;display:block;pointer-events:none}
+.bgl-a{left:0;top:0;width:200%;height:100%;background-repeat:repeat-x;background-size:50% 100%;background-image:radial-gradient(ellipse 9% 5% at 18% 22%,#fff 0 96%,transparent 100%),radial-gradient(ellipse 6% 4% at 24% 19%,#fff 0 96%,transparent 100%),radial-gradient(ellipse 8% 4.5% at 66% 30%,#fff 0 96%,transparent 100%),radial-gradient(ellipse 36% 26% at 22% 100%,#fff 0 98%,transparent 100%),radial-gradient(ellipse 40% 30% at 74% 104%,#E3F5FB 0 98%,transparent 100%)}
+.bgl-b{left:0;top:0;width:100%;height:200%;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2.5%,transparent 2.5% 12.5%)}
+.bgl-c{left:-100%;top:-100%;width:300%;height:300%;background-image:radial-gradient(circle at 50% 50%,#FFF3C4 0 4%,transparent 4.3%),repeating-conic-gradient(from 0deg at 50% 50%,#FFCE3A 0 12deg,#FFA23A 12deg 24deg)}
+.srcthumb{position:relative;overflow:hidden}
+.ob-st{border-radius:0;box-shadow:none;background:#FFE14D;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ob-cf{border-radius:2px;aspect-ratio:1 / 2;box-shadow:none;background:#FF5FA2}
+.ob-cb{border-radius:2px;aspect-ratio:1 / 2;box-shadow:none;background:#3FD0FF}
+.ob-lb{border-radius:0;aspect-ratio:1 / 14;box-shadow:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+.cw-real{background:#000;border-color:#000}
+.cw-real .vlayer{display:none}
+.cw-real .frame{outline-color:transparent}
+.cw-real .tile{border-radius:0;box-shadow:none}
+.cw-real .t-id{display:none}
+.cw-real .tile-x{background:#2B2940;box-shadow:none}
+.cw-real .tile-x .t-id{display:block;background:#56527A;color:#fff;border-color:#56527A}
+.player{display:flex;align-items:center;gap:12px}
+.seek{flex:1;min-width:0;height:26px;margin:0;accent-color:#FF6257;cursor:pointer}
+.seek:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+.tm{flex:none;min-width:92px;text-align:right;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.t-id{position:absolute;left:3px;top:3px;z-index:1;padding:1px 4px;background:#fff;border:1.5px solid #1E1B3A;border-radius:5px;font-size:10px;font-weight:900;line-height:1.1;white-space:nowrap}
+.fr-den .t-id{display:none}
+.tile-x{background-color:#56527A;background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.25) 5px 7px);box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+.tile-x .vw{display:none}
+.tile-x .t-id{background:#D5D4E2}
+.lg2{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;font-weight:800}
+.lg2 &gt; span{display:inline-flex;align-items:center;gap:6px}
+.sw2{display:inline-block;flex:none;width:18px;height:13px;border:2px solid #1E1B3A;border-radius:3px}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:10px 16px}
+.rg{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:#56527A}
+.rg &gt; span{display:flex;justify-content:space-between;gap:6px}
+.rg b{color:#1E1B3A;font-variant-numeric:tabular-nums}
+.rg input{width:100%;height:26px;margin:0;accent-color:#1E1B3A;cursor:pointer}
+.resbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;background:#F3F4FA;border:2.5px solid #1E1B3A;border-radius:14px;font-size:13px;font-weight:800}
+.strip{display:flex;flex-wrap:wrap;gap:8px 6px;max-height:122px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+.mini{display:flex;flex-direction:column;align-items:center;gap:3px;width:38px;flex:none}
+.tvb{position:relative;display:block;width:100%;border:2px solid #1E1B3A;border-radius:5px;overflow:hidden;background:#000}
+.mini &gt; em{font-style:normal;font-size:10px;font-weight:900;line-height:1;white-space:nowrap}
+
+/* ---- 表示する台 ---- */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sg{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:54px;padding:8px 10px;text-align:left;background:#fff;border:2.5px solid #1E1B3A;border-radius:14px;box-shadow:0 3px 0 #1E1B3A;font-size:14px;font-weight:900;line-height:1.1;cursor:pointer;transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease}
+.sg:hover{transform:translateY(-2px);box-shadow:0 5px 0 #1E1B3A}
+.sg &gt; em{font-style:normal;font-size:11px;font-weight:800;color:#56527A}
+.sg-on,.sg-on:hover{background:#FFCE3A;transform:translateY(3px);box-shadow:0 0 0 #1E1B3A}
+.sg-on &gt; em{color:#1E1B3A}
+.mgrid{display:grid;gap:8px 5px;padding:12px 10px 10px;background-color:#EEF0F6;background-image:radial-gradient(#D9DDEA 1.5px,transparent 2px);background-size:16px 16px;border:2.5px solid #1E1B3A;border-radius:16px}
+.mc{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mc-s{position:relative;display:block;width:100%;max-width:44px;aspect-ratio:1 / 1.74;background:#DADDE8;border:2px solid #1E1B3A;border-radius:5px;transition:transform .12s ease,background-color .15s ease}
+.mc-s:after{content:&quot;&quot;;position:absolute;left:12%;top:7%;width:76%;height:48%;border-radius:2px;background:#1E1B3A}
+.mc:hover .mc-s{transform:translateY(-2px)}
+.mc-on .mc-s{background:#FFCE3A;box-shadow:0 3px 0 #1E1B3A}
+.mc-on .mc-s:after{background:#5C9DFF}
+.mc-x .mc-s{background:#fff;border-style:dashed}
+.mc-x .mc-s:after{background:#D5D4E2}
+.mc-id{font-size:10px;font-weight:900;line-height:1;white-space:nowrap}
+.den-s .mc-id{font-size:8px}
+.mc:focus-visible,.sg:focus-visible,.rg input:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+.inset{display:flex;flex-direction:column;gap:7px;padding:10px 12px;background:#F3F4FA;border:2.5px solid #1E1B3A;border-radius:16px}
+/* ---- delivery form ---- */
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld-l{font-size:11px;font-weight:800;line-height:1;color:#56527A}
+.inp{height:44px;width:100%;min-width:0;padding:0 10px;border:2.5px solid #1E1B3A;border-radius:12px;background:#F3F4FA;font-size:14px;font-weight:800}
+.inp:focus{outline:3px solid #2F6BFF;outline-offset:2px;background:#fff}
+
+/* ---- dock ---- */
+.dock{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:0 auto;padding:12px 18px 12px;background:#1E1B3A;border-radius:24px 24px 0 0}
+.dk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:104px;height:60px;background:#fff;color:#1E1B3A;border:2.5px solid #1E1B3A;border-radius:16px;box-shadow:0 4px 0 #56527A;font-size:13px;font-weight:800;line-height:1;text-decoration:none;transition:transform .1s ease,box-shadow .1s ease,background-color .15s ease}
+.dk:hover{transform:translateY(-4px);box-shadow:0 8px 0 #56527A;color:#1E1B3A;background:#FFF3C4}
+.dk:active{transform:translateY(3px);box-shadow:0 1px 0 #56527A}
+.dk-on,.dk-on:hover{background:#FFCE3A;transform:translateY(-8px);box-shadow:0 12px 0 #56527A}
+.dk-tag{position:absolute;top:-9px;right:-7px;padding:3px 6px;background:#FF6257;border:2px solid #1E1B3A;border-radius:999px;font-size:10px;font-style:normal;font-weight:900;line-height:1}
+
+.scroll{overflow:auto;scrollbar-width:thin}
+.fx-off *,.fx-off *:before,.fx-off *:after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+@media (prefers-reduced-motion:reduce){
+.root *,.root *:before,.root *:after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}body{margin:0}.root{width:100%!important;min-height:100vh!important;height:auto!important;overflow:visible!important}.fl-pilot-metrics{display:flex;flex-wrap:wrap;gap:7px}.fl-pilot-led{background:#22192c;color:#ffd46a;letter-spacing:.13em;border:2px solid #1e1b3a;border-radius:9px;padding:.2em .4em;font:800 1.15em ui-monospace,monospace;font-variant-numeric:tabular-nums}.fl-pilot-panel{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;flex:1 1 235px;min-width:0}.fl-pilot-primary{flex:999 1 400px}.fl-pilot-mc{margin:0 auto;width:min(100%,160px);min-height:115px}.fl-pilot-h{font-size:1.28em;margin:0}.fl-pilot-list{margin:0;padding:0;list-style:none}.fl-pilot-list li{padding:7px 0;display:flex;gap:10px;flex-wrap:wrap}.fl-pilot-root-info{font-weight:800;font-size:12px}.fl-pilot-swatch{width:14px;height:14px;border-radius:5px;border:2px solid #1e1b3a;background:#ffce3a}.fl-pilot-board .lot{min-height:150px}.fl-pilot-board .pave{justify-content:center}.fl-pilot-dock a{text-decoration:none;color:white;font-weight:800;font-size:13px;padding:5px;border-radius:8px;white-space:nowrap}.fl-pilot-dock{margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1e1b3a;border-radius:18px;width:fit-content;max-width:100%}.fl-pilot-dock a[aria-current]{color:#1e1b3a;background:#ffce3a}.fl-pilot-dock a:focus-visible{outline:2px solid #8ad4eb}.fl-pilot-view{padding:8px clamp(10px,3vw,20px) 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}.fl-pilot-chip{font-weight:800;padding:.22em .58em;border:2px solid #1e1b3a;border-radius:999px}.fl-pilot-cardtext{font-weight:800;white-space:normal}.fl-pilot-screen{background:#28223e;color:#fff;min-height:85px;padding:10px;border-radius:12px;display:grid;place-items:center;width:100%;text-align:center;border:2px solid #1e1b3a}.fl-pilot-preview-label{font-weight:800;padding:8px;border:2px solid #1e1b3a;border-radius:12px;background:#ffce3a}.fl-pilot-view[aria-label=&quot;機体一覧&quot;] .fl-pilot-panel{min-height:170px}&lt;/style&gt;&lt;/head&gt;&lt;body data-page=&quot;upload&quot;&gt;&lt;div class=&quot;root fx-off&quot; style=&quot;min-height:100vh;background-color:#8AD4EB;background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.6px);background-size:26px 26px&quot;&gt;&lt;header style=&quot;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px 6px&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;gap:10px;margin-right:auto&quot;&gt;&lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;disp&quot; style=&quot;font-size:21px&quot;&gt;FLEET CONSOLE&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;fl-pilot-root-info&quot;&gt;Sim Game Edition · 実機 M-01&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/header&gt;&lt;h1 class=&quot;disp&quot; style=&quot;font-size:18px;margin:10px 20px 0&quot;&gt;映像の登録&lt;/h1&gt;&lt;main class=&quot;fl-pilot-view&quot; aria-label=&quot;映像の登録&quot;&gt;&lt;section class=&quot;pn fl-pilot-panel&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;動画&lt;/h2&gt;&lt;p&gt;アップロード未対応。ファイルは送信されません。&lt;/p&gt;&lt;/section&gt;&lt;section class=&quot;pn fl-pilot-panel fl-pilot-primary&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;切り抜き&lt;/h2&gt;&lt;div class=&quot;fl-pilot-screen&quot;&gt;素材未登録&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;pn fl-pilot-panel&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;表示する台&lt;/h2&gt;&lt;p&gt;M-01 試験機&lt;/p&gt;&lt;p&gt;登録・変換・配信は未接続。&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;&lt;footer style=&quot;padding:0 16px 12px&quot;&gt;&lt;nav class=&quot;fl-pilot-dock&quot; aria-label=&quot;Sim Game Edition の画面切替&quot;&gt;&lt;a href=&quot;/console/home&quot; data-fleet-nav=&quot;home&quot;&gt;ホーム&lt;/a&gt;&lt;a href=&quot;/console/inventory&quot; data-fleet-nav=&quot;inventory&quot;&gt;在庫・補充&lt;/a&gt;&lt;a href=&quot;/console/sales&quot; data-fleet-nav=&quot;sales&quot;&gt;売上&lt;/a&gt;&lt;a href=&quot;/console/reconciliation&quot; data-fleet-nav=&quot;reconciliation&quot;&gt;照合&lt;/a&gt;&lt;a href=&quot;/console/devices&quot; data-fleet-nav=&quot;devices&quot;&gt;機体&lt;/a&gt;&lt;a href=&quot;/console/media&quot; data-fleet-nav=&quot;media&quot;&gt;配信素材&lt;/a&gt;&lt;a href=&quot;/console/upload&quot; data-fleet-nav=&quot;upload&quot; aria-current=&quot;page&quot;&gt;アップロード&lt;/a&gt;&lt;/nav&gt;&lt;/footer&gt;&lt;/div&gt;&lt;script&gt;document.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest(&#x27;[data-fleet-nav]&#x27;);if(!a)return;e.preventDefault();window.parent.postMessage({type:&#x27;fleet-ui-navigation&#x27;,page:a.dataset.fleetNav},&#x27;*&#x27;);});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><script>window.addEventListener('message',e=>{if(e.source!==document.getElementById('fleet-home')?.contentWindow||e.data?.type!=='fleet-ui-navigation')return;window.parent.postMessage({type:'fleet-ui-navigation',page:e.data.page},'*');});</script></body></html>

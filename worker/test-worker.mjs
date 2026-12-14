@@ -7,7 +7,7 @@ const raw=readFileSync(new URL('./worker.js',import.meta.url),'utf8')
 const {default: w,PilotCabinet}=await import('data:text/javascript;base64,'+Buffer.from(raw).toString('base64'));
 const m=new Map(), st={get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.set(k,structuredClone(v))};
 st.transaction=async f=>f(st);
-const cfg={VIEW_SECRET:'v'.repeat(40),REG_CODE:'r'.repeat(40),PILOT_EXPIRES:new Date(Date.now()+3600e3).toISOString()};
+const cfg={VIEW_SECRET:crypto.randomUUID()+crypto.randomUUID(),REG_CODE:crypto.randomUUID()+crypto.randomUUID(),PILOT_EXPIRES:new Date(Date.now()+3600e3).toISOString()};
 const d=new PilotCabinet({storage:st},cfg);
 cfg.PILOT={getByName:()=>d};
 const origin='https://test.example';
@@ -100,7 +100,7 @@ const request=(part,s=source,o='null')=>onMessage({source:s,origin:o,data:{fleet
 await request({},{});await request({},source,'https://test.example');
 assert.equal(calls.length,0);
 await request({path:'/stock',method:'POST',body:{set:30}});
-assert.equal(results.at(-1).m.http,404);assert.equal(calls.length,0);
+assert.equal(results.at(-1).m.http,400);assert.equal(calls.length,0);
 await request({path:'https://else.example'});
 assert.equal(results.at(-1).m.http,404);assert.equal(calls.length,0);
 await request({path:'/events?limit=30'});
@@ -202,3 +202,40 @@ await request({path:'/hidauto',method:'POST',body:{enabled:'true'}});
 assert.equal(calls.length,numFetches);
 assert.equal(results.at(-1).m.http,400);
 console.log('PASS: strict HIDAUTO permission, capability, live idle requirements, dispatch recheck, one-shot, correlated audit and view bridge');
+
+const relay0={...agent,capabilities:{...agent.capabilities,stock:true,pause:true,done:true,events:true,configRead:true},
+ status:{...agent.status,fw:'0.4',sale:'idle',paused:true,gate:false,storage:true,counted:true,audit:false,reconcile:false,doneMs:30000,stock:12,boot:2,mono:5000},
+ deviceEvents:[{t:'ev',ev:'sale',boot:2,seq:14,mono:4500,phone:Date.now(),stock:12,ip:'private',detail:'private'}, {t:'ev',ev:'private'}, {t:'res',cmd:'DONE',r:'OK',phone:Date.now()}]};
+const relay=(s)=>({...relay0,status:{...relay0.status,...s}});
+assert.equal((await post('/api/v1/pause',{paused:true})).status,409);
+assert.equal((await poll(relay0)).command,null);
+assert.deepEqual((await getStatus()).relayCapabilities,{stock:true,pause:true,done:true,events:true,configRead:true});
+const config=await(await req('/api/v1/config',authH)).json();
+assert.deepEqual(config,{config:{paused:true,doneMs:30000,hidAuto:false}});
+const parsedEvents=await getEvents();
+assert.equal(parsedEvents.deviceEventsAvailable,true);
+assert.deepEqual(parsedEvents.deviceEvents.map(x=>x.ev||x.cmd),['sale','DONE']);
+assert.ok(!JSON.stringify(parsedEvents.deviceEvents).includes('private'));
+for(const bad of [{set:1},{add:0,expectedStock:12},{add:9999,expectedStock:12},{add:1,set:2,expectedStock:12}]){
+ assert.equal((await post('/api/v1/stock',bad)).status,400);
+}
+for(const bad of [relay({menu:true}),relay({paused:false}),relay({gate:true}),relay({storage:false}),relay({stock:13}),{...relay0,age:5000}]){
+ assert.equal((await poll(bad)).command,null);
+ assert.equal((await post('/api/v1/stock',{set:1,expectedStock:12})).status,409);
+}
+assert.equal((await poll(relay0)).command,null);
+const stale=await (await post('/api/v1/stock',{add:3,expectedStock:12})).json();
+assert.equal((await poll(relay({stock:13}))).command,null);
+assert.equal((await getEvents()).events[0].id,stale.id);
+assert.equal((await getEvents()).events[0].result,'stale_stock');
+assert.equal((await poll(relay0)).command,null);
+for(const [kind,payload] of [['stock',{set:20,expectedStock:12}],['stock',{add:3,expectedStock:12}],['pause',{paused:false}],['done',{seconds:60}]]){
+ const a=await post('/api/v1/'+kind,payload);assert.equal(a.status,202);
+ const {id}=await a.json(), command=(await poll(relay0)).command;
+ assert.equal(command.kind,kind);assert.equal(command.id,id);
+ for(const k in payload)assert.equal(command[k],payload[k]);
+ assert.equal((await poll(relay0)).command,null);
+ await poll(relay0,{id,result:'usb_sent'});
+ assert.match((await getEvents()).events[0].r,/未確認/);
+}
+console.log('PASS: relay capabilities, typed quantity/pause/DONE guards, rejection when idle or quantity changes, private separate device history, and no readback inferred from USB handoff');

@@ -34,17 +34,62 @@ async function body(req,max){
  return new TextDecoder('utf-8',{fatal:true}).decode(all);
 }
 function httpJSON(r){return (r.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()==='application/json'}
+const relayKinds=['stock','pause','done'];
+const relayRoutes=Object.fromEntries(['key','press','hidauto',...relayKinds].map(k=>['/api/v1/'+k,k]));
+function typedRelay(kind,b){
+ if(!b||typeof b!=='object'||Array.isArray(b))return null;
+ const n=Object.keys(b).length;
+ const quantity=x=>Number.isInteger(x)&&x>=0&&x<=9999;
+ if(kind==='stock'&&n===2&&quantity(b.expectedStock)){
+  if(quantity(b.set))return {kind,set:b.set,expectedStock:b.expectedStock};
+  if(Number.isInteger(b.add)&&b.add>=1&&b.add<=9999&&quantity(b.expectedStock+b.add))return {kind,add:b.add,expectedStock:b.expectedStock};
+ }
+ if(kind==='pause'&&n===1&&typeof b.paused==='boolean')return {kind,paused:b.paused};
+ if(kind==='done'&&n===1&&Number.isInteger(b.seconds)&&b.seconds>=5&&b.seconds<=600)return {kind,seconds:b.seconds};
+ return null;
+}
+function relayReady(s,c,n){
+ if(!relayKinds.includes(c.kind))return null;
+ const f=s.snapshot,d=f?.status;
+ if(!f?.capabilities?.[c.kind]||!d||!Number.isSafeInteger(s.received)||n<s.received||n-s.received+f.statusAgeMs>=5000)return 'unsupported_or_stale';
+ if(d.sale!=='idle'||d.credit!==0||d.pending!==false||d.menu!==false)return 'not_idle';
+ if(c.kind==='stock'){
+  if(d.paused!==true||d.gate!==false)return 'pause_required';
+  if(d.stock!==c.expectedStock)return 'stale_stock';
+  if(d.storage!==true||('add' in c&&(d.counted!==true||d.audit!==false||d.reconcile!==false)))return 'stock_unsafe';
+ }
+ return null;
+}
 function cleanCommand(kind,b){
  if(!b||typeof b!=='object')return null;
  if(kind==='press'&&Object.keys(b).length===2&&['ok','minus','plus','back'].includes(b.key)&&Number.isInteger(b.ms)&&b.ms>=20&&b.ms<=3000)return{kind,key:b.key,ms:b.ms};
  if(kind==='hidauto'&&Object.keys(b).length===1&&typeof b.enabled==='boolean')return{kind,enabled:b.enabled};
  if(kind==='key'&&Object.keys(b).length===1&&['1','2','3','4'].includes(b.key))return{kind,key:b.key};
- return null;
+ return typedRelay(kind,b);
 }
 function subset(o,keys){const v={};for(const k of keys)if(['string','number','boolean'].includes(typeof o?.[k])&&String(o[k]).length<=60)v[k]=o[k];return v}
+function cleanDeviceEvents(list){
+ if(!Array.isArray(list))return [];
+ const allowed=new Set(['coin','coin_rejected','coin_while_closed','coin_while_paused','display_normal','drop_error','sale','sale_error','sale_started','countdown_end','dispensed','dispense_failed','stock_set','key_sent','esp_hello','stock_low','gate_closed','gate_open','PRESS','KEY','HIDAUTO','ADD','RECONCILE','PAUSE','DONE','STATUS','COUNT','OK','ERR','FAILED','LOCKED']);
+ const out=[];
+ for(const x of list.slice(0,50)){
+  if(!x||typeof x!=='object'||!['ev','res'].includes(x.t))continue;
+  const label=x.t==='ev'?x.ev:x.cmd;
+  if(!allowed.has(label))continue;
+  const data={t:x.t};
+  for(const k of ['phone','boot','seq','mono','ms','stock','sold']){
+   if(Number.isSafeInteger(x[k])&&x[k]>=0)data[k]=x[k];
+  }
+  for(const k of ['ev','cmd','r'])if(allowed.has(x[k]))data[k]=x[k];
+  if(x.t==='ev'&&x.ev==='stock_set'&&['RECONCILE','ADD','COUNT'].includes(x.detail))data.detail=x.detail;
+  out.push(data);
+ }
+ return out;
+}
 function snapshot(s){
  if(!s||typeof s!=='object')return null;
- const out={link:s.connected===true?'接続中':'未接続',status:null,statusAgeMs:-1,hidAutoCapability:false};
+ const capabilities=Object.fromEntries([...relayKinds,'events','configRead'].map(k=>[k,s.capabilities?.[k]===true]));
+ const out={link:s.connected===true?'接続中':'未接続',status:null,statusAgeMs:-1,hidAutoCapability:false,capabilities,deviceEvents:capabilities.events?cleanDeviceEvents(s.deviceEvents):[]};
  if(s.connected!==true||!s.status||!Number.isInteger(s.age)||s.age<0||s.age>=5000)return out;
  const d=s.status;out.status=subset(d,['fw','ram','display','valid','sale','gate','boot','mono','keys','capture','stock','counted','ready','paused','pending','audit','reconcile','storage','sold','credit','keysSent','hidAuto','doneMs','menu','uptime']);
  if(!/^[0-9A-Z? _-]{4}$/.test(out.status.ram||'')){out.status.ram='????';out.status.valid=0}
@@ -61,6 +106,9 @@ function hidAutoReady(s,n){
  return null;
 }
 function commandName(a){
+ if(a.kind==='stock')return '管理在庫 '+('set' in a?'設定 '+a.set:'補充 +'+a.add);
+ if(a.kind==='pause')return a.paused?'新規受付を一時停止':'新規受付を再開';
+ if(a.kind==='done')return 'DONE '+a.seconds+'秒';
  if(a.kind==='hidauto')return '自動送信 '+(a.enabled?'オン':'オフ');
  return a.kind==='screen'?'筐体画面を撮る':(a.kind==='press'?'WEB100 ':'ETV ')+a.key;
 }
@@ -108,10 +156,10 @@ function fleetPage(url,prefix){
 }
 const fleetShellPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src 'self'; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 const fleetViewPolicy="default-src 'none'; style-src 'unsafe-inline' blob:; script-src 'unsafe-inline' 'unsafe-eval' blob:; img-src data: blob:; font-src data: blob:; media-src data: blob:; frame-src about: blob:; connect-src blob:; form-action 'none'; frame-ancestors 'self'; base-uri 'none'; sandbox allow-scripts";
-function fleetBroker(){
+function fleetBroker(validateRelay){
  const frame=document.getElementById('fleet-console-view');
- const reads=new Set(['/status','/display','/events?limit=30']);
- const posts=new Set(['/press','/key','/hidauto']);
+ const reads=new Set(['/status','/display','/events?limit=30','/config']);
+ const posts=new Set(['/press','/key','/hidauto','/stock','/pause','/done']);
  const inflight=new Set();
  let inflightPost=false;
  const reply=(evt,id,http,data)=>{
@@ -120,6 +168,14 @@ function fleetBroker(){
  window.addEventListener('message',async evt=>{
    if(evt.source!==frame.contentWindow||evt.origin!=='null')return;
    const a=evt.data;
+   if(a?.type==='fleet-ui-navigation'){
+     const pages=['home','inventory','sales','reconciliation','devices','media','upload'];
+     if(pages.includes(a.page)){
+       const mobile=window.location.search==='?view=mobile'&&a.page!=='upload';
+       window.location.assign('/console/'+a.page+(mobile?'?view=mobile':''));
+     }
+     return;
+   }
    if(!a||typeof a!=='object'||a.fleetTransport!=='v1'||a.type!=='request'||!Number.isSafeInteger(a.id)||a.id<1)return;
    const id=a.id;
    const isPost=a.method==='POST';
@@ -148,21 +204,88 @@ function fleetBroker(){
    if(path==='/press'&&Object.keys(b).length===2&&['ok','minus','plus','back'].includes(b.key)&&Number.isInteger(b.ms)&&b.ms>=20&&b.ms<=3000)return {key:b.key,ms:b.ms};
    if(path==='/hidauto'&&Object.keys(b).length===1&&typeof b.enabled==='boolean')return {enabled:b.enabled};
    if(path==='/key'&&Object.keys(b).length===1&&['1','2','3','4'].includes(b.key))return {key:b.key};
-   return null;
+   const c=typeof validateRelay==='function'?validateRelay(path.slice(1),b):null;
+   if(!c)return null;
+   const {kind,...payload}=c;
+   return payload;
  }
+}
+function fleetScreenCapture(){
+ // This runs in the authenticated top-level shell, not in the opaque iframe.
+ const el=id=>document.getElementById(id);
+ const start=el('fleet-screen-start'),dialog=el('fleet-screen-dialog'),notice=el('fleet-screen-status');
+ const preview=el('fleet-screen-image'),download=el('fleet-screen-download'),close=el('fleet-screen-close');
+ let busy=false,previewURL=null;
+ const clear=()=>{
+   if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}
+   preview.hidden=true;preview.removeAttribute('src');
+   download.hidden=true;download.removeAttribute('href');
+ };
+ const labels={
+   cabinet_offline:'筐体に接続できません。',
+   previous_command_pending:'別の操作が処理中です。',
+   screen_result_unavailable:'ETVから画像を受け取れませんでした。',
+   test_window_closed:'試験公開の期限が切れています。',
+   login_required:'ログインし直してください。'
+ };
+ start.addEventListener('click',async()=>{
+   if(busy)return;
+   busy=true;start.disabled=true;
+   clear();notice.textContent='ETVのスクショを取得中…';
+   dialog.showModal();
+   try{
+     const r=await fetch('/api/v1/screen.png',{method:'GET',credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(17000)});
+     if(!r.ok){
+       const detail=await r.json().catch(()=>null);
+       notice.textContent=(Object.hasOwn(labels,detail?.error)?labels[detail.error]:null)||
+         (r.status===401?labels.login_required:r.status===410?labels.test_window_closed:r.status===429?labels.previous_command_pending:'画像を取得できませんでした。');
+       return;
+     }
+     if(r.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='image/png'){
+       notice.textContent='ETVからPNG画像が返りませんでした。';return;
+     }
+     const blob=await r.blob();
+     const signature=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+     if(signature.join(',')!=='137,80,78,71,13,10,26,10'){
+       notice.textContent='ETVからPNG画像が返りませんでした。';return;
+     }
+     if(!dialog.open)return;
+     previewURL=URL.createObjectURL(blob);
+     preview.src=previewURL;preview.hidden=false;
+     download.href=previewURL;download.hidden=false;
+     notice.textContent='ETVのスクショを取得しました。';
+   }catch{
+     notice.textContent='通信が完了しませんでした。自動で再撮影はしません。';
+   }finally{busy=false;start.disabled=false;}
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',clear);
+ window.addEventListener('pagehide',clear);
 }
 function fleetShell({page,mobile}){
  const mode=mobile?'?view=mobile':'';
  const nav=Object.entries(fleetPages).map(([key,label])=>'<a href="'+fleetShellPath+key+(key==='upload'?'':mode)+'"'+(key===page?' aria-current="page"':'')+'>'+label+'</a>').join('');
  const chooser=page==='upload'?'':'<a href="'+fleetShellPath+page+(mobile?'':'?view=mobile')+'">'+(mobile?'PC表示':'スマホ表示')+'</a>';
- const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav><iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')();</script></body></html>';
+ const screenControls=page==='devices'?'<section class="screen-tools" aria-label="M-01のETV画面"><button id="fleet-screen-start" type="button">ETVのスクショを撮る</button><dialog id="fleet-screen-dialog" aria-labelledby="fleet-screen-title"><div class="screen-head"><h2 id="fleet-screen-title">M-01のETV画面</h2><button id="fleet-screen-close" type="button">閉じる</button></div><p id="fleet-screen-status" role="status">—</p><img id="fleet-screen-image" alt="撮影したM-01のETV画面" hidden><a id="fleet-screen-download" download="M-01-ETV.png" hidden>PNGを保存</a></dialog></section>':'';
+ const screenScript=page==='devices'?'<script>('+fleetScreenCapture.toString()+')();</script>':'';
+ const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}.screen-tools{padding:.3rem .6rem .55rem}.screen-tools button,.screen-tools a{font:inherit;color:inherit;border:1px solid #b7b5ab;border-radius:.35rem;background:#fffefa;padding:.35rem .55rem}.screen-tools button:disabled{opacity:.6}.screen-tools dialog{color:#1f1e1d;border:1px solid #b7b5ab;border-radius:.6rem;padding:.9rem;max-width:min(900px,90vw);max-height:90vh;background:#f5f4ef}.screen-tools dialog::backdrop{background:#191b17a0}.screen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.screen-head h2{font-size:1.1rem;margin:0}.screen-tools img:not([hidden]){display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:0 auto .8rem}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav>'+screenControls+'<iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')('+typedRelay.toString()+');</script>'+screenScript+'</body></html>';
  return new Response(text,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetShellPolicy})});
 }
 async function fleetView(req,env,{page,mobile}){
  const u=new URL('/__fleet_pages/'+page+(mobile?'.mobile':'')+'.html',req.url);
- const asset=await env.ASSETS.fetch(new Request(u,{method:'GET'}));
+ const sourceAssets=env.ASSETS;
+ const asset=await sourceAssets.fetch(new Request(u,{method:'GET'}));
  if(asset.status!==200)return error(503,'console_asset_missing');
- return new Response(asset.body,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetViewPolicy})});
+ let body=await asset.text();
+ if(body.includes('__FLEET_FONT_')){
+   const atlas=await sourceAssets.fetch(new Request(new URL('/__fleet_pages/sim-fonts.json',req.url),{method:'GET'}));
+   if(!atlas.ok)return error(503,'console_asset_missing');
+   const fonts=await atlas.json().catch(()=>null);
+   if(!fonts||typeof fonts!=='object')return error(503,'console_asset_missing');
+   const data=/^data:font\/woff2;base64,[A-Za-z0-9+/]+=*$/;
+   body=body.replace(/__FLEET_FONT_([a-f0-9]{12})__/g,(_,name)=>Object.hasOwn(fonts,name)&&typeof fonts[name]==='string'&&data.test(fonts[name])?fonts[name]:'');
+ }
+ return new Response(body,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetViewPolicy})});
 }
 
 async function hasSecrets(env){return tokenRE.test(env.VIEW_SECRET||'')&&tokenRE.test(env.REG_CODE||'')&&!ct(env.VIEW_SECRET,env.REG_CODE)}
@@ -204,8 +327,8 @@ export default {async fetch(req,env){
   if(p.endsWith('/claim')&&!ct(req.headers.get('X-Fleet-Registration')||'',env.REG_CODE))return error(401,'device_login_required');
   return env.PILOT.getByName('test-cabinet-1').fetch(req);
  }
- const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/screen.png'];
- const controls=['/api/v1/press','/api/v1/key','/api/v1/hidauto'];
+ const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/config','/api/v1/screen.png'];
+ const controls=Object.keys(relayRoutes);
  if(g==='GET'&&readers.includes(p)||g==='POST'&&controls.includes(p)){
   if(!await v())return error(401,'login_required');
   if(g==='POST'&&(!origin()||u.search||!httpJSON(req)))return error(403,'origin_required');
@@ -244,12 +367,14 @@ export class PilotCabinet extends DurableObject {
     if(s.seen.some(x=>x[0]===nonce)||s.seen.length>=100)return{code:409};
     s.seen.push([nonce,n]);s.received=n;s.snapshot=snapshot(b.state);
     let screenId=null;
-    if(s.active&&b.result?.id===s.active.id&&(['usb_sent','usb_failed','expired','screen_captured','screen_failed'].includes(b.result.result)||(s.active.kind==='hidauto'&&b.result.result==='not_idle'))){
+    const allowedResult=s.active?.kind==='screen'?['screen_captured','screen_failed','expired']:
+     ['usb_sent','usb_failed','expired',...(s.active?.kind==='hidauto'||relayKinds.includes(s.active?.kind)?['not_idle','stale_stock','invalid_command']:[])];
+    if(s.active&&b.result?.id===s.active.id&&allowedResult.includes(b.result.result)){
      const a=s.active;
      const result=a.kind==='screen'?(shot?'screen_captured':'screen_failed'):b.result.result;
      if(a.kind==='screen')screenId=a.id;
-     append(s,{t:'res',id:a.id,cmd:commandName(a),
-              r:({usb_sent:'USBへ送信（実機結果は未確認）',usb_failed:'ESP未接続または送信失敗',expired:'期限切れ',screen_failed:'撮影失敗',screen_captured:'撮影完了',not_idle:'待機状態でないため未送信'})[result]||'不明'});
+     append(s,{t:'res',id:a.id,cmd:commandName(a),result,
+              r:({usb_sent:'USBへ送信（実機結果は未確認）',usb_failed:'ESP未接続または送信失敗',expired:'期限切れ',screen_failed:'撮影失敗',screen_captured:'撮影完了',not_idle:'待機条件を満たさないため未送信',stale_stock:'在庫値が変わったため未送信',invalid_command:'無効なコマンドのため未送信'})[result]||'不明'});
      s.active=null;
     }
     if(s.active&&n-s.active.sentAt>20000){append(s,{t:'res',id:s.active.id,cmd:commandName(s.active),r:'結果不明。自動再送なし'});s.active=null}
@@ -258,7 +383,8 @@ export class PilotCabinet extends DurableObject {
     if(!s.active&&s.pending){
      const a=s.pending;
      s.pending=null;
-     if(a.kind==='hidauto'&&hidAutoReady(s,n))append(s,{t:'res',id:a.id,cmd:commandName(a),r:'状態が変わったため未送信'});
+     const reason=a.kind==='hidauto'?hidAutoReady(s,n):relayReady(s,a,n);
+     if(reason)append(s,{t:'res',id:a.id,cmd:commandName(a),result:reason,r:'状態が変わったため未送信'});
      else{cmd=a;s.active={...cmd,sentAt:n}}
     }
     return {code:200,write:true,cmd,screenId};
@@ -266,17 +392,23 @@ export class PilotCabinet extends DurableObject {
    if(r.screenId)this.waiters.get(r.screenId)?.(shot);
    return json(r.code,{ok:r.code===200,serverTime:n,command:r.cmd||null});
   }
-  if(p.endsWith('/status')||p.endsWith('/display')||p.endsWith('/events')){
+  if(['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/config'].includes(p)){
    const s=await this.ctx.storage.get(STATE)||{};
-   if(p.endsWith('/events'))return json(200,{events:s.events||[]});
    const age=n-(s.received||0),st=s.snapshot?.status;
-   if(age>15000||!st)return json(200,{status:null,statusAgeMs:-1,hidAutoCapable:false,link:age>15000?'オフライン':'ESP未接続'});
-   if(p.endsWith('/display'))return json(200,{ram:st.ram,valid:st.valid,display:st.display,ageMs:age+s.snapshot.statusAgeMs});
-   return json(200,{status:st,statusAgeMs:age+s.snapshot.statusAgeMs,link:s.snapshot.link,hidAutoCapable:!hidAutoReady(s,n)});
+   const capabilities=age>=0&&age<=15000?s.snapshot?.capabilities??{}:{};
+   if(p.endsWith('/events'))return json(200,{events:s.events||[],deviceEvents:capabilities.events?s.snapshot.deviceEvents:[],deviceEventsAvailable:capabilities.events===true});
+   const totalAge=st&&age>=0?age+s.snapshot.statusAgeMs:-1;
+   if(p.endsWith('/config'))return json(200,{config:capabilities.configRead&&totalAge>=0&&totalAge<5000?subset(st,['paused','doneMs','hidAuto']):null});
+   if(age>15000||!st)return json(200,{status:null,statusAgeMs:-1,hidAutoCapable:false,hidAutoInstalled:false,relayCapabilities:capabilities,link:age>15000?'オフライン':'ESP未接続'});
+   if(p.endsWith('/display'))return json(200,{ram:st.ram,valid:st.valid,display:st.display,ageMs:totalAge});
+   return json(200,{status:st,statusAgeMs:totalAge,link:s.snapshot.link,hidAutoInstalled:s.snapshot.hidAutoCapability===true,hidAutoCapable:!hidAutoReady(s,n),relayCapabilities:capabilities});
   }
   const screen=p==='/api/v1/screen.png';let cmd;
   if(screen)cmd={kind:'screen'};
-  else try{cmd=cleanCommand(p.endsWith('/hidauto')?'hidauto':p.endsWith('/press')?'press':'key',JSON.parse(await body(req,512)))}catch{return error(400,'invalid_payload')}
+  else {
+   if(!Object.hasOwn(relayRoutes,p))return error(404,'not_available');
+   try{cmd=cleanCommand(relayRoutes[p],JSON.parse(await body(req,512)))}catch{return error(400,'invalid_payload')}
+  }
   if(!cmd)return error(400,'invalid_command');
   const id=crypto.randomUUID();
   let resolve;const wait=screen?new Promise(r=>{resolve=r}):null;
@@ -286,11 +418,9 @@ export class PilotCabinet extends DurableObject {
    const r=await this.tx(s=>{
     if(!s.pub||n-(s.received||0)>15000)return{code:409,reason:'cabinet_offline'};
     if((s.pending&&s.pending.expiresAt>n)||(s.active&&n-s.active.sentAt<=20000))return{code:429,reason:'previous_command_pending'};
-    if(cmd.kind==='hidauto'){
-     const reason=hidAutoReady(s,n);
-     if(reason)return{code:409,reason};
-    }
-    s.pending={id,...cmd,expiresAt:n+(cmd.kind==='hidauto'?5000:screen?9000:7000)};
+    const reason=cmd.kind==='hidauto'?hidAutoReady(s,n):relayReady(s,cmd,n);
+    if(reason)return{code:409,reason};
+    s.pending={id,...cmd,expiresAt:n+(cmd.kind==='hidauto'||relayKinds.includes(cmd.kind)?5000:screen?9000:7000)};
     append(s,{t:'cmd',id,cmd:commandName(cmd),from:'Cloudflare'});
     return{code:202,write:true};
    });

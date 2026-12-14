@@ -17,6 +17,11 @@ for f in sorted(assetdir.glob('*.html')):
     content=f.read_bytes()
     assert set(re.findall(rb'\bM-\d\d\b',content))=={b'M-01'}, f'{f.name}: unexpected pilot IDs'
     data['/__fleet_pages/'+f.name]=base64.b64encode(gzip.compress(content,compresslevel=9,mtime=0)).decode('ascii')
+fonts=assetdir/'sim-fonts.json'
+if fonts.is_file():
+    content=fonts.read_bytes()
+    json.loads(content)
+    data['/__fleet_pages/sim-fonts.json']=base64.b64encode(gzip.compress(content,compresslevel=9,mtime=0)).decode('ascii')
 packed="""// Embedded Fleet Console assets, same authenticated /console-view/ handler and CSP.
 const embeddedFleetPages = Object.freeze("""+json.dumps(data,separators=(',',':'))+""");
 const embeddedFleetAssets = {fetch(request) {
@@ -28,7 +33,7 @@ const embeddedFleetAssets = {fetch(request) {
 """
 for before,after in (
  ("import consoleHTML from './console-html.js';",packed),
- ("const asset=await env.ASSETS.fetch(new Request(u,{method:'GET'}));","const asset=await (env.ASSETS??embeddedFleetAssets).fetch(new Request(u,{method:'GET'}));"),
+ ("const sourceAssets=env.ASSETS;","const sourceAssets=env.ASSETS??embeddedFleetAssets;"),
  ("return env.ASSETS?fleetShell(route):html(consoleHTML);","return fleetShell(route);"),
  ("   if(!env.ASSETS)return error(404,'not_available');\n",""),
 ):

@@ -1,20 +1,347 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>在庫・補充 | Fleet Console</title><style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px/1.5 system-ui,sans-serif;color:#201c37;background:#f3f0f8}
-main{width:min(1000px,100%);margin:auto;padding:clamp(12px,3.3vw,30px)}h1{font-size:clamp(25px,5vw,42px);line-height:1.15;margin:.15em 0 .28em}h2{font-size:clamp(19px,3.3vw,26px);margin:.2em 0 .38em}p{margin:.35em 0 .75em}.sub{color:#544c69}.kicker{letter-spacing:.09em;font-weight:700;font-size:12px}.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em;justify-content:space-between;margin-bottom:18px}.badge{background:#e5ebd3;border-radius:20px;padding:.26em .65em;color:#34420c;display:inline-block;font-size:13px;font-weight:700}
-.block{padding:clamp(15px,3vw,26px);background:#fff;border:1px solid #dcd3e8;border-radius:17px;margin-bottom:14px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.tile{background:#f2edf9;padding:15px;border-radius:11px}.label{color:#483d60;font-size:13px;font-weight:650}.metric{display:block;font-size:clamp(32px,7vw,56px);line-height:1.15;white-space:nowrap}.facts{margin:0;padding:0;list-style:none}.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25em .8em;border-bottom:1px solid #eee8f2;padding:.7em 0}.facts li:last-child{border:0}.button{cursor:pointer;border:0;border-radius:10px;padding:.62em .9em;background:#382757;color:#fff;font:inherit;font-weight:700}.button:focus-visible{outline:3px solid #644d94;outline-offset:2px}.led{font-family:ui-monospace,monospace;background:#252038;color:#f6e7aa;padding:.14em .4em;border-radius:6px;letter-spacing:.12em}.steps{padding-left:1.25em}.steps li{padding:.22em 0}
-iframe.shell{display:block;width:100%;height:100%;border:0}
-</style></head><body><iframe class="shell" id="fleet-home" title="在庫・補充" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;在庫・補充&lt;/title&gt;&lt;style&gt;
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px/1.5 system-ui,sans-serif;color:#201c37;background:#f3f0f8}
-main{width:min(1000px,100%);margin:auto;padding:clamp(12px,3.3vw,30px)}h1{font-size:clamp(25px,5vw,42px);line-height:1.15;margin:.15em 0 .28em}h2{font-size:clamp(19px,3.3vw,26px);margin:.2em 0 .38em}p{margin:.35em 0 .75em}.sub{color:#544c69}.kicker{letter-spacing:.09em;font-weight:700;font-size:12px}.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em;justify-content:space-between;margin-bottom:18px}.badge{background:#e5ebd3;border-radius:20px;padding:.26em .65em;color:#34420c;display:inline-block;font-size:13px;font-weight:700}
-.block{padding:clamp(15px,3vw,26px);background:#fff;border:1px solid #dcd3e8;border-radius:17px;margin-bottom:14px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.tile{background:#f2edf9;padding:15px;border-radius:11px}.label{color:#483d60;font-size:13px;font-weight:650}.metric{display:block;font-size:clamp(32px,7vw,56px);line-height:1.15;white-space:nowrap}.facts{margin:0;padding:0;list-style:none}.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25em .8em;border-bottom:1px solid #eee8f2;padding:.7em 0}.facts li:last-child{border:0}.button{cursor:pointer;border:0;border-radius:10px;padding:.62em .9em;background:#382757;color:#fff;font:inherit;font-weight:700}.button:focus-visible{outline:3px solid #644d94;outline-offset:2px}.led{font-family:ui-monospace,monospace;background:#252038;color:#f6e7aa;padding:.14em .4em;border-radius:6px;letter-spacing:.12em}.steps{padding-left:1.25em}.steps li{padding:.22em 0}
-iframe.shell{display:block;width:100%;height:100%;border:0}
-&lt;/style&gt;&lt;/head&gt;&lt;body data-page=&quot;inventory&quot;&gt;&lt;main aria-label=&quot;在庫・補充&quot;&gt;
-&lt;section class=&quot;top&quot;&gt;&lt;div&gt;&lt;div class=&quot;kicker&quot;&gt;FLEET CONSOLE · M-01&lt;/div&gt;&lt;h1&gt;在庫・補充&lt;/h1&gt;&lt;p class=&quot;sub&quot;&gt;ESPの管理在庫を確認&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;badge&quot;&gt;試験運用&lt;/span&gt;&lt;/section&gt;&lt;section class=&quot;block&quot; aria-labelledby=&quot;inventory-title&quot;&gt;&lt;h2 id=&quot;inventory-title&quot;&gt;M-01の管理在庫&lt;/h2&gt;&lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;tile&quot;&gt;&lt;span class=&quot;label&quot;&gt;ESPが管理している個数&lt;/span&gt;&lt;strong class=&quot;metric&quot; id=&quot;fleet-one-stock&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;tile&quot;&gt;&lt;ul class=&quot;facts&quot;&gt;&lt;li&gt;在庫の確認状態 &lt;strong id=&quot;fleet-one-counted&quot;&gt;—&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;接続 &lt;strong id=&quot;fleet-one-status&quot;&gt;接続確認中&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;最終データ &lt;strong id=&quot;fleet-one-last&quot;&gt;—&lt;/strong&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;sub&quot;&gt;WEB100のA007表示や実物の個数とは別です。オフラインなら数値は出ません。&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;Cloudflare版は読み取り専用。現時点の在庫書き込みはLAN版から行います。&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;&lt;script&gt;(() =&gt; {
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在庫・補充 | Fleet Console</title><style>html,body{height:100%;margin:0}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><iframe id="fleet-home" title="在庫・補充" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;在庫・補充&lt;/title&gt;&lt;!-- Fonts exported with original design; font files from Google Fonts, unchanged; their original licenses apply. --&gt;&lt;style&gt;/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_2d06f2c340ec__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_b63651df977d__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_d107f72673f4__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_511ce967375f__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: &#x27;Nunito&#x27;;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(&quot;__FLEET_FONT_20fc9b6fc618__&quot;) format(&#x27;woff2&#x27;);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+body{margin:0;background:#8AD4EB}
+*{box-sizing:border-box}
+a{color:#1E1B3A}a:hover{color:#1E1B3A}
+sc-for,sc-if{display:contents}
+button,input{font:inherit;color:inherit;margin:0}
+.root{font-family:&#x27;M PLUS Rounded 1c&#x27;,&#x27;Nunito&#x27;,&#x27;Hiragino Maru Gothic ProN&#x27;,&#x27;Hiragino Sans&#x27;,&#x27;Yu Gothic UI&#x27;,&#x27;Meiryo&#x27;,sans-serif;color:#1E1B3A;font-weight:700;font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.disp{font-family:&#x27;Dela Gothic One&#x27;,&#x27;M PLUS Rounded 1c&#x27;,&#x27;Nunito&#x27;,&#x27;Hiragino Maru Gothic ProN&#x27;,&#x27;Hiragino Sans&#x27;,sans-serif;font-weight:900;font-synthesis:none}
+
+/* ---- kit ---- */
+.pn{background:#fff;border:2.5px solid #1E1B3A;border-radius:22px;box-shadow:0 5px 0 #1E1B3A}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2.5px solid #1E1B3A;border-radius:14px;background:#fff;color:#1E1B3A;box-shadow:0 4px 0 #1E1B3A;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease}
+.bt:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1E1B3A;color:#1E1B3A}
+.bt:active{transform:translateY(4px);box-shadow:0 0 0 #1E1B3A}
+.bt:focus-visible,.stop:focus-visible,.dk:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+.bt-y{background:#FFCE3A}
+.bt-m{background:#37D3A4}
+.bt-k{background:#1E1B3A;color:#fff}
+.bt-k:hover{color:#fff}
+.bt-sm{padding:0 12px;font-size:13px;border-radius:12px}
+.bt-ic{width:44px;padding:0}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:2px solid #1E1B3A;border-radius:999px;background:#fff;font-size:12px;font-weight:800;line-height:1;white-space:nowrap}
+.c-ok{background:#37D3A4}.c-low{background:#FFA23A}.c-err{background:#FF6257}.c-off{background:#D5D4E2}.c-pause{background:#1E1B3A;color:#fff}.c-test{background:#8DB9FF}.c-coin{background:#FFCE3A}
+.sub{font-size:12px;font-weight:700;color:#56527A}
+.logo{width:40px;height:40px;border-radius:50%;border:2.5px solid #1E1B3A;background:linear-gradient(#FF6257 0 50%,#fff 50% 100%);box-shadow:0 3px 0 #1E1B3A;position:relative;flex:none}
+.logo:after{content:&quot;&quot;;position:absolute;left:-2.5px;right:-2.5px;top:50%;height:2.5px;margin-top:-1.25px;background:#1E1B3A}
+.pill{display:flex;align-items:center;gap:10px;height:54px;padding:0 16px 0 8px;background:#fff;border:2.5px solid #1E1B3A;border-radius:999px;box-shadow:0 4px 0 #1E1B3A}
+.pill-ic{width:36px;height:36px;border-radius:50%;border:2.5px solid #1E1B3A;display:grid;place-items:center;flex:none}
+.pill-lb{font-size:11px;font-weight:800;line-height:1;color:#56527A}
+.pill-v{display:flex;align-items:flex-end;gap:3px;font-size:21px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.pill-u{font-size:12px;font-weight:800;margin-left:3px;padding-bottom:3px}
+.bumpA{animation:bumpA .42s cubic-bezier(.3,1.6,.5,1)}
+.bumpB{animation:bumpB .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bumpA{
+0%{transform:scale(1)}
+35%{transform:scale(1.09);background-color:#FFF3C4}
+100%{transform:scale(1)}
+}
+@keyframes bumpB{
+0%{transform:scale(1)}
+35%{transform:scale(1.09);background-color:#FFF3C4}
+100%{transform:scale(1)}
+}
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.14)}
+}
+@keyframes stamp{
+0%{opacity:0;transform:scale(2.6) rotate(-24deg)}
+55%{opacity:1;transform:scale(.86) rotate(-6deg)}
+100%{opacity:1;transform:scale(1) rotate(-4deg)}
+}
+@keyframes pop{
+0%{transform:scale(.4)}
+60%{transform:scale(1.25)}
+100%{transform:scale(1)}
+}
+.mc-id{font-size:12px;font-weight:800;line-height:1;padding:3px 6px;background:#fff;border:2px solid #1E1B3A;border-radius:8px}
+.led{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;background:#1E1B3A;color:#FFCE3A;border-radius:7px;font-size:11px;font-weight:900;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.led &gt; b{display:inline-block;font-size:15px}
+.ledA &gt; b{animation:ledA .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ledA{
+0%{opacity:0;transform:translateY(-12px)}
+60%{opacity:1;transform:translateY(3px)}
+100%{opacity:1;transform:translateY(0)}
+}
+.wait &gt; i{display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:#1E1B3A;animation:pulse .7s ease-in-out infinite}
+.wait &gt; i:nth-child(2){animation-delay:.15s}
+.wait &gt; i:nth-child(3){animation-delay:.3s}
+.banner-warn{background:#FFF3C4 !important}
+
+/* ---- route ---- */
+.stop{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:84px;padding:10px;text-align:left;background:#F3F4FA;border:2.5px solid #1E1B3A;border-radius:16px;cursor:pointer;transition:transform .12s ease,background-color .2s ease,box-shadow .12s ease}
+.stop:hover{transform:translateX(3px)}
+.stop:not(:last-child):after{content:&quot;&quot;;position:absolute;left:27px;top:calc(100% + 3px);height:13px;border-left:5px dotted #1E1B3A}
+.stop-on,.stop-on:hover{background:#FFF3C4;box-shadow:0 4px 0 #1E1B3A;transform:translateY(-2px)}
+.stop-done{background:#DDF7EC}
+.stop-no{flex:none;width:38px;height:38px;border-radius:50%;border:2.5px solid #1E1B3A;background:#fff;display:grid;place-items:center;font-size:17px;font-weight:900;line-height:1}
+.stop-on .stop-no{background:#FFCE3A;animation:pulse 1s ease-in-out infinite}
+.stop-done .stop-no{background:#37D3A4;animation:stamp .5s cubic-bezier(.2,1.5,.4,1) both}
+.stop-n{font-size:15px;font-weight:800;line-height:1.2}
+.dots{display:flex;gap:4px}
+.dots i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #1E1B3A;background:#fff;transition:background-color .2s ease,transform .35s cubic-bezier(.3,1.9,.5,1)}
+.dots .dot-low{background:#FFA23A}
+.dots .dot-on{background:#37D3A4;transform:scale(1.2)}
+
+/* ---- lanes ---- */
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.ln{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 14px;min-width:0;background:#F3F4FA;border:2.5px solid #1E1B3A;border-radius:18px;transition:background-color .35s ease}
+.ln-next{background:#FFF3C4}
+.ln-done{background:#DDF7EC}
+.ln-next .ln-bt{animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+.tube-glass{position:relative;display:block;width:68px;height:150px;border:2.5px solid #1E1B3A;border-radius:16px 16px 12px 12px;background:#fff;overflow:hidden}
+.tube-fill{position:absolute;left:0;right:0;bottom:0;border-top:2.5px solid #1E1B3A;background-image:radial-gradient(circle at 38% 34%,rgba(255,255,255,.85) 0 2.6px,transparent 3.2px),radial-gradient(circle,transparent 0 9px,#1E1B3A 9.6px 11px,transparent 11.6px);background-size:31.5px 25px;background-position:center bottom;transition:height .9s cubic-bezier(.3,1.5,.5,1) .12s}
+.tube-th{position:absolute;left:0;right:0;z-index:2;height:0;border-top:2.5px dashed #1E1B3A}
+.tube-n{font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.tube-n b{font-size:24px;font-weight:900}
+.tube-p{font-size:13px;font-weight:800;line-height:1.2;text-align:center}
+.drop{position:absolute;z-index:1;width:22px;height:22px;border-radius:50%;border:2px solid #1E1B3A;opacity:0}
+.ln-done .drop{animation:drop .75s cubic-bezier(.45,0,.6,1) both}
+.ln-done .drop:nth-of-type(2){animation-delay:.07s}
+.ln-done .drop:nth-of-type(3){animation-delay:.14s}
+.ln-done .drop:nth-of-type(4){animation-delay:.21s}
+.ln-done .drop:nth-of-type(5){animation-delay:.28s}
+@keyframes drop{
+0%{opacity:1;transform:translateY(-190px)}
+58%{opacity:1;transform:translateY(0)}
+74%{opacity:1;transform:translateY(-12px)}
+90%{opacity:1;transform:translateY(0)}
+100%{opacity:0;transform:translateY(0)}
+}
+.plus{position:absolute;top:46px;right:6px;z-index:3;padding:4px 9px;background:#37D3A4;border:2px solid #1E1B3A;border-radius:999px;font-size:15px;font-weight:900;line-height:1;opacity:0;pointer-events:none}
+.ln-done .plus{animation:plusUp 1.3s cubic-bezier(.2,.9,.3,1) .3s both}
+@keyframes plusUp{
+0%{opacity:0;transform:translateY(22px) scale(.4)}
+22%{opacity:1;transform:translateY(-6px) scale(1.3)}
+36%{opacity:1;transform:translateY(0) scale(1)}
+80%{opacity:1;transform:translateY(0) scale(1)}
+100%{opacity:0;transform:translateY(-28px) scale(1)}
+}
+.done-st{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;background:#37D3A4;border:2.5px solid #1E1B3A;border-radius:12px;font-size:13px;font-weight:900;line-height:1;white-space:nowrap;animation:stamp .5s cubic-bezier(.2,1.5,.4,1) .4s both}
+.combo{display:none;padding:6px 12px;background:#1E1B3A;color:#FFCE3A;border-radius:999px;font-size:15px;line-height:1}
+.comboA{display:inline-block;animation:comboA .45s cubic-bezier(.3,1.9,.5,1)}
+.comboB{display:inline-block;animation:comboB .45s cubic-bezier(.3,1.9,.5,1)}
+@keyframes comboA{
+0%{transform:scale(.5) rotate(-8deg)}
+60%{transform:scale(1.3) rotate(4deg)}
+100%{transform:scale(1) rotate(0)}
+}
+@keyframes comboB{
+0%{transform:scale(.5) rotate(8deg)}
+60%{transform:scale(1.3) rotate(-4deg)}
+100%{transform:scale(1) rotate(0)}
+}
+.banner{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;background:#37D3A4;border:2.5px solid #1E1B3A;border-radius:18px;box-shadow:0 4px 0 #1E1B3A;animation:bannerIn .5s cubic-bezier(.3,1.5,.5,1) .65s both}
+@keyframes bannerIn{
+0%{opacity:0;transform:translateY(24px) scale(.9)}
+100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.burst{position:absolute;left:-14px;top:-22px;width:96px;height:96px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#FFCE3A 0 9deg,transparent 9deg 30deg);-webkit-mask:radial-gradient(circle,transparent 0 40%,#000 42% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 40%,#000 42% 68%,transparent 70%);animation:burst .8s ease-out .8s both}
+@keyframes burst{
+0%{opacity:1;transform:scale(.3) rotate(0deg)}
+100%{opacity:0;transform:scale(1.9) rotate(40deg)}
+}
+
+/* ---- backpack ---- */
+.bag-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:9px 2px;border-bottom:2px dashed #E1E2EE;transition:opacity .3s ease}
+.bag-zero{opacity:.5}
+.cap{position:relative;width:26px;height:26px;border-radius:50%;border:2.5px solid #1E1B3A;background:#fff;overflow:hidden}
+.cap i{position:absolute;left:0;right:0;top:0;height:52%;border-bottom:2.5px solid #1E1B3A}
+.bag-n{font-size:13px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bag-c{font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bag-c b{display:inline-block;font-size:18px;font-weight:900;padding:1px 4px;border-radius:6px}
+.bar{grid-column:2 / 4;height:8px;border-radius:4px;background:#E1E2EE;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:#1E1B3A;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+
+/* ---- overlays ---- */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:hidden;background:rgba(30,27,58,.62)}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;width:min(640px,100%);padding:30px 26px 26px;background:#fff;border:3px solid #1E1B3A;border-radius:28px;box-shadow:0 8px 0 #1E1B3A;animation:modalIn .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes modalIn{
+0%{opacity:0;transform:translateY(24px) scale(.9)}
+100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.slam{animation:slam .6s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes slam{
+0%{opacity:0;transform:scale(2.8) rotate(-8deg)}
+60%{opacity:1;transform:scale(.93) rotate(-3deg)}
+100%{opacity:1;transform:scale(1) rotate(-3deg)}
+}
+.stat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:104px;padding:12px 10px;background:#F3F4FA;border:2.5px solid #1E1B3A;border-radius:16px;animation:pop .45s cubic-bezier(.3,1.7,.5,1) both}
+.stat b{font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cf{position:absolute;top:-30px;width:12px;height:18px;border:2px solid #1E1B3A;border-radius:3px;animation:fall 2.6s cubic-bezier(.3,.2,.7,1) both;animation-iteration-count:2}
+@keyframes fall{
+0%{transform:translateY(-40px) rotate(0deg)}
+100%{transform:translateY(110vh) rotate(560deg)}
+}
+.scan{position:relative;width:210px;height:210px;border:5px solid #fff;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.1)}
+.scan:after{content:&quot;&quot;;position:absolute;left:10px;right:10px;top:14px;height:5px;border-radius:3px;background:#FFCE3A;animation:scan 1s ease-in-out infinite}
+.scan i{position:absolute;width:44px;height:44px;border:8px solid #fff;border-radius:8px}
+@keyframes scan{
+0%,100%{top:14px}
+50%{top:186px}
+}
+
+/* ---- dock ---- */
+.dock{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:0 auto;padding:12px 18px 12px;background:#1E1B3A;border-radius:24px 24px 0 0}
+.dk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:104px;height:60px;background:#fff;color:#1E1B3A;border:2.5px solid #1E1B3A;border-radius:16px;box-shadow:0 4px 0 #56527A;font-size:13px;font-weight:800;line-height:1;text-decoration:none;transition:transform .1s ease,box-shadow .1s ease,background-color .15s ease}
+.dk:hover{transform:translateY(-4px);box-shadow:0 8px 0 #56527A;color:#1E1B3A;background:#FFF3C4}
+.dk:active{transform:translateY(3px);box-shadow:0 1px 0 #56527A}
+.dk-on,.dk-on:hover{background:#FFCE3A;transform:translateY(-8px);box-shadow:0 12px 0 #56527A}
+.dk-tag{position:absolute;top:-9px;right:-7px;padding:3px 6px;background:#FF6257;border:2px solid #1E1B3A;border-radius:999px;font-size:10px;font-style:normal;font-weight:900;line-height:1}
+
+.scroll{overflow:auto;scrollbar-width:thin}
+.fx-off *,.fx-off *:before,.fx-off *:after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+@media (prefers-reduced-motion:reduce){
+.root *,.root *:before,.root *:after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+body{margin:0}.root{width:100%!important;min-height:100vh!important;height:auto!important;overflow:visible!important}.fl-pilot-metrics{display:flex;flex-wrap:wrap;gap:7px}.fl-pilot-led{background:#22192c;color:#ffd46a;letter-spacing:.13em;border:2px solid #1e1b3a;border-radius:9px;padding:.2em .4em;font:800 1.15em ui-monospace,monospace;font-variant-numeric:tabular-nums}.fl-pilot-panel{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;flex:1 1 235px;min-width:0}.fl-pilot-primary{flex:999 1 400px}.fl-pilot-mc{margin:0 auto;width:min(100%,160px);min-height:115px}.fl-pilot-h{font-size:1.28em;margin:0}.fl-pilot-list{margin:0;padding:0;list-style:none}.fl-pilot-list li{padding:7px 0;display:flex;gap:10px;flex-wrap:wrap}.fl-pilot-root-info{font-weight:800;font-size:12px}.fl-pilot-swatch{width:14px;height:14px;border-radius:5px;border:2px solid #1e1b3a;background:#ffce3a}.fl-pilot-board .lot{min-height:150px}.fl-pilot-board .pave{justify-content:center}.fl-pilot-dock a{text-decoration:none;color:white;font-weight:800;font-size:13px;padding:5px;border-radius:8px;white-space:nowrap}.fl-pilot-dock{margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1e1b3a;border-radius:18px;width:fit-content;max-width:100%}.fl-pilot-dock a[aria-current]{color:#1e1b3a;background:#ffce3a}.fl-pilot-dock a:focus-visible{outline:2px solid #8ad4eb}.fl-pilot-view{padding:8px clamp(10px,3vw,20px) 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}.fl-pilot-chip{font-weight:800;padding:.22em .58em;border:2px solid #1e1b3a;border-radius:999px}.fl-pilot-cardtext{font-weight:800;white-space:normal}.fl-pilot-screen{background:#28223e;color:#fff;min-height:85px;padding:10px;border-radius:12px;display:grid;place-items:center;width:100%;text-align:center;border:2px solid #1e1b3a}.fl-pilot-preview-label{font-weight:800;padding:8px;border:2px solid #1e1b3a;border-radius:12px;background:#ffce3a}.fl-pilot-view[aria-label=&quot;機体一覧&quot;] .fl-pilot-panel{min-height:170px}&lt;/style&gt;&lt;/head&gt;&lt;body data-page=&quot;inventory&quot;&gt;&lt;div class=&quot;root fx-off&quot; style=&quot;min-height:100vh;background-color:#8AD4EB;background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.6px);background-size:26px 26px&quot;&gt;&lt;header style=&quot;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px 6px&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;gap:10px;margin-right:auto&quot;&gt;&lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;disp&quot; style=&quot;font-size:21px&quot;&gt;FLEET CONSOLE&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;fl-pilot-root-info&quot;&gt;Sim Game Edition · 実機 M-01&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;fl-pilot-metrics&quot;&gt;&lt;div class=&quot;pill rt&quot; style=&quot;background:white&quot;&gt;&lt;span class=&quot;pill-ic rt-d&quot; style=&quot;background:#FFA23A&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;◆&lt;/span&gt;&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;pill-lb rt-l&quot;&gt;管理在庫&lt;/div&gt;&lt;div class=&quot;pill-v rt-v&quot; data-live=&quot;stock&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/header&gt;&lt;h1 class=&quot;disp&quot; style=&quot;font-size:18px;margin:10px 20px 0&quot;&gt;在庫・補充&lt;/h1&gt;&lt;main class=&quot;fl-pilot-view&quot; aria-label=&quot;在庫・補充&quot;&gt;&lt;section class=&quot;pn fl-pilot-panel&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;対象機体&lt;/h2&gt;&lt;b&gt;M-01 試験機&lt;/b&gt;&lt;div class=&quot;fl-pilot-metrics&quot;&gt;&lt;span class=&quot;fl-pilot-chip&quot; data-live=&quot;status&quot;&gt;接続確認中&lt;/span&gt;&lt;span class=&quot;fl-pilot-chip&quot;&gt;WEB100 · 1レーン&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;pn fl-pilot-panel fl-pilot-primary&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;管理在庫&lt;/h2&gt;&lt;ul class=&quot;fl-pilot-list&quot;&gt;&lt;li&gt;&lt;strong&gt;ESP管理在庫&lt;/strong&gt; &lt;span data-live=&quot;stock&quot;&gt;—&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;在庫の確認状態&lt;/strong&gt; &lt;span data-live=&quot;counted&quot;&gt;—&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;最終受信&lt;/strong&gt; &lt;span data-live=&quot;time&quot;&gt;—&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;管理在庫、WEB100 A007、棚にある実数は別です。&lt;/p&gt;&lt;button class=&quot;bt&quot; type=&quot;button&quot; id=&quot;pilot-open&quot;&gt;実機の在庫・操作&lt;/button&gt;&lt;/section&gt;&lt;section class=&quot;pn fl-pilot-panel&quot;&gt;&lt;h2 class=&quot;disp fl-pilot-h&quot;&gt;補充&lt;/h2&gt;&lt;p&gt;補充・在庫の操作は接続方式によって異なります。機体詳細で使える操作と状態を確認できます。&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;&lt;footer style=&quot;padding:0 16px 12px&quot;&gt;&lt;nav class=&quot;fl-pilot-dock&quot; aria-label=&quot;Sim Game Edition の画面切替&quot;&gt;&lt;a href=&quot;/console/home&quot; data-fleet-nav=&quot;home&quot;&gt;ホーム&lt;/a&gt;&lt;a href=&quot;/console/inventory&quot; data-fleet-nav=&quot;inventory&quot; aria-current=&quot;page&quot;&gt;在庫・補充&lt;/a&gt;&lt;a href=&quot;/console/sales&quot; data-fleet-nav=&quot;sales&quot;&gt;売上&lt;/a&gt;&lt;a href=&quot;/console/reconciliation&quot; data-fleet-nav=&quot;reconciliation&quot;&gt;照合&lt;/a&gt;&lt;a href=&quot;/console/devices&quot; data-fleet-nav=&quot;devices&quot;&gt;機体&lt;/a&gt;&lt;a href=&quot;/console/media&quot; data-fleet-nav=&quot;media&quot;&gt;配信素材&lt;/a&gt;&lt;a href=&quot;/console/upload&quot; data-fleet-nav=&quot;upload&quot;&gt;アップロード&lt;/a&gt;&lt;/nav&gt;&lt;/footer&gt;&lt;/div&gt;&lt;script&gt;document.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest(&#x27;[data-fleet-nav]&#x27;);if(!a)return;e.preventDefault();window.parent.postMessage({type:&#x27;fleet-ui-navigation&#x27;,page:a.dataset.fleetNav},&#x27;*&#x27;);});&lt;/script&gt;&lt;script&gt;(() =&gt; {
 &#x27;use strict&#x27;;
 const TOPIC=&#x27;gacha-fleet-live-v1&#x27;;
 const VERSION=&#x27;Fleet Console · LIVE / 1台&#x27;;
 const listeners=new Set();
-let update=null, panel, host, key, count, notice, stats, log, current;
+let update=null, panel, host, key, count, notice, stats, log, current, pressMs, doneField, deviceLog, sessionLog;
+const transactions=[];
 let previousHost=null;
 const tell=(kind,extra={})=&gt;window.parent.postMessage({type:TOPIC,kind,...extra},&#x27;*&#x27;);
 const controls=[];
@@ -33,8 +360,9 @@ function button(label,action,cl=&#x27;fl-button&#x27;,id=&#x27;&#x27;){
 }
 function op(label,kind,value,id){
   const b=button(label,()=&gt;{
-    if(kind===&#x27;hidauto&#x27;&amp;&amp;!window.confirm(&#x27;実機のETV自動送信を &#x27;+(value?&#x27;ON&#x27;:&#x27;OFF&#x27;)+&#x27; にしますか？&#x27;))return;
-    tell(&#x27;command&#x27;,{operation:{kind,value}});
+    if(kind===&#x27;hidauto&#x27;&amp;&amp;!window.confirm(&#x27;実機のETV自動キー送信を &#x27;+(value?&#x27;ON&#x27;:&#x27;OFF&#x27;)+&#x27; にしますか？&#x27;))return;
+    if(kind===&#x27;press&#x27;&amp;&amp;!pressMs?.checkValidity()){pressMs?.reportValidity();return;}
+    tell(&#x27;command&#x27;,{operation:{kind,value,...(kind===&#x27;press&#x27;?{ms:pressMs.valueAsNumber}:{})}});
   },&#x27;fl-button&#x27;,id);
   controls.push({b,kind});return b;
 }
@@ -62,7 +390,7 @@ function mount(){
   wrap.append(head);
   const statBox=node(&#x27;div&#x27;,{className:&#x27;fl-block&#x27;});
   stats=node(&#x27;div&#x27;,{className:&#x27;fl-grid&#x27;});
-  const rowLabels=[&#x27;管理在庫&#x27;,&#x27;ESP累計販売&#x27;,&#x27;WEB100 LED&#x27;,&#x27;受付指示&#x27;,&#x27;販売状態&#x27;,&#x27;自動送信&#x27;,&#x27;FW / 起動番号&#x27;,&#x27;最終データ時刻&#x27;];
+  const rowLabels=[&#x27;管理在庫&#x27;,&#x27;ESP累計販売&#x27;,&#x27;WEB100 LED&#x27;,&#x27;受付指示&#x27;,&#x27;販売状態&#x27;,&#x27;ETV自動キー送信&#x27;,&#x27;FW / 起動番号&#x27;,&#x27;最終データ時刻&#x27;,&#x27;4ボタン入力&#x27;,&#x27;キー送信回数&#x27;,&#x27;ESP稼働時間&#x27;,&#x27;DONE排出待機&#x27;,&#x27;受付停止設定&#x27;];
   for(let i=0;i&lt;rowLabels.length;i++){
     const cell=node(&#x27;div&#x27;,{className:&#x27;fl-stat&#x27;+(i===2?&#x27; fl-led&#x27;:&#x27;&#x27;)});
     cell.append(node(&#x27;small&#x27;,{},rowLabels[i]),node(&#x27;b&#x27;,{id:&#x27;fl-stat-&#x27;+i},&#x27;—&#x27;));
@@ -71,7 +399,7 @@ function mount(){
   statBox.append(stats,node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;},&#x27;管理在庫はESPの値です。A007・実在庫・売上金額は推定しません。受付指示は物理ゲートの動作確認ではありません。&#x27;));
   wrap.append(statBox);
   const cfg=node(&#x27;form&#x27;,{className:&#x27;fl-block fl-form&#x27;,id:&#x27;fleet-live-config&#x27;});
-  host=node(&#x27;input&#x27;,{className:&#x27;fl-input&#x27;,id:&#x27;fleet-lan-host&#x27;,required:&#x27;&#x27;,placeholder:&#x27;http://192.168.x.x:8080&#x27;,inputmode:&#x27;url&#x27;,autocomplete:&#x27;off&#x27;,maxlength:&#x27;80&#x27;});
+  host=node(&#x27;input&#x27;,{className:&#x27;fl-input&#x27;,id:&#x27;fleet-lan-host&#x27;,required:&#x27;&#x27;,placeholder:&#x27;AndroidのLAN接続先（ポート8080）&#x27;,inputmode:&#x27;url&#x27;,autocomplete:&#x27;off&#x27;,maxlength:&#x27;80&#x27;});
   key=node(&#x27;input&#x27;,{className:&#x27;fl-input&#x27;,id:&#x27;fleet-lan-key&#x27;,required:&#x27;&#x27;,type:&#x27;password&#x27;,autocomplete:&#x27;off&#x27;,maxlength:&#x27;128&#x27;,placeholder:&#x27;筐体のAPIキー&#x27;});
   const hlabel=node(&#x27;label&#x27;,{for:&#x27;fleet-lan-host&#x27;},&#x27;AndroidのLAN接続先&#x27;),klabel=node(&#x27;label&#x27;,{for:&#x27;fleet-lan-key&#x27;},&#x27;APIキー（このブラウザにだけ保存）&#x27;);
   hlabel.append(host);klabel.append(key);
@@ -80,31 +408,92 @@ function mount(){
   cfg.addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault();const secret=key.value;key.value=&#x27;&#x27;;tell(&#x27;config&#x27;,{host:host.value,key:secret});});
   wrap.append(cfg);
   const ops=node(&#x27;div&#x27;,{className:&#x27;fl-block&#x27;});
-  ops.append(node(&#x27;h3&#x27;,{},&#x27;実機操作&#x27;));
+  ops.append(node(&#x27;h3&#x27;,{},&#x27;WEB100のボタン&#x27;));
+  pressMs=node(&#x27;input&#x27;,{className:&#x27;fl-input fl-count&#x27;,id:&#x27;fleet-press-ms&#x27;,type:&#x27;number&#x27;,min:&#x27;20&#x27;,max:&#x27;3000&#x27;,step:&#x27;1&#x27;,value:&#x27;300&#x27;,required:&#x27;&#x27;});
+  const msl=node(&#x27;label&#x27;,{for:&#x27;fleet-press-ms&#x27;},&#x27;押す時間（ミリ秒）&#x27;);msl.append(pressMs);ops.append(msl);
   const keys=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;});
-  keys.append(op(&#x27;OK&#x27;,&#x27;press&#x27;,&#x27;ok&#x27;,&#x27;fleet-press-ok&#x27;),op(&#x27;−&#x27;,&#x27;press&#x27;,&#x27;minus&#x27;,&#x27;fleet-press-minus&#x27;),op(&#x27;＋&#x27;,&#x27;press&#x27;,&#x27;plus&#x27;,&#x27;fleet-press-plus&#x27;),op(&#x27;BACK&#x27;,&#x27;press&#x27;,&#x27;back&#x27;,&#x27;fleet-press-back&#x27;),op(&#x27;ETV 1&#x27;,&#x27;key&#x27;,&#x27;1&#x27;,&#x27;fleet-etv-1&#x27;),op(&#x27;ETV 2&#x27;,&#x27;key&#x27;,&#x27;2&#x27;,&#x27;fleet-etv-2&#x27;),button(&#x27;状態更新&#x27;,()=&gt;tell(&#x27;refresh&#x27;)));
-  ops.append(keys);
-  const lanOnly=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;,id:&#x27;fleet-mutable-lan&#x27;});
-  count=node(&#x27;input&#x27;,{className:&#x27;fl-input fl-count&#x27;,id:&#x27;fleet-stock-value&#x27;,&#x27;aria-label&#x27;:&#x27;新しいESP管理在庫&#x27;,type:&#x27;number&#x27;,min:&#x27;0&#x27;,max:&#x27;9999&#x27;,step:&#x27;1&#x27;,placeholder:&#x27;個数&#x27;});
-  const stock=button(&#x27;管理在庫を確定&#x27;,()=&gt;{
+  keys.append(op(&#x27;OK&#x27;,&#x27;press&#x27;,&#x27;ok&#x27;,&#x27;fleet-press-ok&#x27;),op(&#x27;−&#x27;,&#x27;press&#x27;,&#x27;minus&#x27;,&#x27;fleet-press-minus&#x27;),op(&#x27;＋&#x27;,&#x27;press&#x27;,&#x27;plus&#x27;,&#x27;fleet-press-plus&#x27;),op(&#x27;BACK&#x27;,&#x27;press&#x27;,&#x27;back&#x27;,&#x27;fleet-press-back&#x27;),button(&#x27;状態更新&#x27;,()=&gt;tell(&#x27;refresh&#x27;)));
+  ops.append(keys,node(&#x27;h3&#x27;,{},&#x27;ETVへのキー送信&#x27;));
+  const etv=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;});
+  [&#x27;1 赤：決済&#x27;,&#x27;2 緑：排出&#x27;,&#x27;3 青：売切&#x27;,&#x27;4 紫：予備&#x27;].forEach((label,i)=&gt;etv.append(op(&#x27;ETV &#x27;+label,&#x27;key&#x27;,String(i+1),&#x27;fleet-etv-&#x27;+(i+1))));
+  for(const s of [&#x27;2&#x27;,&#x27;3&#x27;]){
+    const b=button(&#x27;1 → &#x27;+s+&#x27; を連続送信&#x27;,()=&gt;{
+      if(window.confirm(&#x27;ETVにキー1を送り、ESPの送信応答を確認できた場合だけ、続けてキー&#x27;+s+&#x27;を送りますか？&#x27;))tell(&#x27;sequence&#x27;,{second:s});
+    },&#x27;fl-button&#x27;,&#x27;fleet-sequence-&#x27;+s);
+    controls.push({b,kind:&#x27;sequence&#x27;});etv.append(b);
+  }
+  ops.append(etv,node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;},&#x27;連続送信は1のESP応答を確認してから0.8秒待ちます。ETVの演出が動いたことは別に確認してください。&#x27;));
+  const stockOps=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;,id:&#x27;fleet-stock-ops&#x27;});
+  count=node(&#x27;input&#x27;,{className:&#x27;fl-input fl-count&#x27;,id:&#x27;fleet-stock-value&#x27;,&#x27;aria-label&#x27;:&#x27;ESP管理在庫の個数&#x27;,type:&#x27;number&#x27;,min:&#x27;0&#x27;,max:&#x27;9999&#x27;,step:&#x27;1&#x27;,placeholder:&#x27;個数&#x27;,required:&#x27;&#x27;});
+  const reqStock=mode=&gt;{
     const n=count.valueAsNumber;
-    if(!Number.isInteger(n)||n&lt;0||n&gt;9999){count.reportValidity();return;}
-    if(!window.confirm(&#x27;ESP管理在庫を &#x27;+n+&#x27; 個で確定しますか？ A007は変わりません。&#x27;))return;
-    tell(&#x27;command&#x27;,{operation:{kind:&#x27;stock&#x27;,value:n}});
-  },&#x27;fl-button fl-action&#x27;,&#x27;fleet-stock-set&#x27;);
-  controls.push({b:stock,kind:&#x27;stock&#x27;});
+    if(!Number.isInteger(n)||n&lt;(mode===&#x27;add&#x27;?1:0)||n&gt;9999){count.reportValidity();return;}
+    const text=mode===&#x27;add&#x27;?&#x27;ESP管理在庫を &#x27;+n+&#x27; 個増やしますか？&#x27;:&#x27;ESP管理在庫を &#x27;+n+&#x27; 個で確定しますか？&#x27;;
+    if(!window.confirm(text+&#x27; WEB100のA007は変更しません。&#x27;))return;
+    tell(&#x27;command&#x27;,{operation:{kind:&#x27;stock&#x27;,mode,value:n,expectedStock:update?.state?.observedStock}});
+  };
+  stockOps.append(count);
+  for(const [mode,label] of [[&#x27;set&#x27;,&#x27;個数を設定&#x27;],[&#x27;add&#x27;,&#x27;補充分を加える&#x27;]]){
+    const b=button(label,()=&gt;reqStock(mode),&#x27;fl-button fl-action&#x27;,&#x27;fleet-stock-&#x27;+mode);
+    controls.push({b,kind:&#x27;stock&#x27;});stockOps.append(b);
+  }
+  const gateOps=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;});
+  for(const [paused,label] of [[true,&#x27;新規受付を一時停止&#x27;],[false,&#x27;新規受付を再開&#x27;]]){
+    const b=button(label,()=&gt;{if(window.confirm(label+&#x27;しますか？&#x27;))tell(&#x27;command&#x27;,{operation:{kind:&#x27;pause&#x27;,value:paused}});},&#x27;fl-button&#x27;,paused?&#x27;fleet-pause&#x27;:&#x27;fleet-resume&#x27;);
+    controls.push({b,kind:&#x27;pause&#x27;});gateOps.append(b);
+  }
+  const doneOps=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;});
+  doneField=node(&#x27;input&#x27;,{type:&#x27;number&#x27;,min:&#x27;5&#x27;,max:&#x27;600&#x27;,step:&#x27;1&#x27;,required:&#x27;&#x27;,className:&#x27;fl-input fl-count&#x27;,id:&#x27;fleet-done-seconds&#x27;,placeholder:&#x27;秒数&#x27;});
+  const db=button(&#x27;DONE秒数を設定&#x27;,()=&gt;{
+   if(!doneField.checkValidity()){doneField.reportValidity();return;}
+   if(window.confirm(&#x27;排出待機を &#x27;+doneField.valueAsNumber+&#x27; 秒に変更しますか？&#x27;))tell(&#x27;command&#x27;,{operation:{kind:&#x27;done&#x27;,value:doneField.valueAsNumber}});
+  },&#x27;fl-button&#x27;,&#x27;fleet-done-set&#x27;);
+  controls.push({b:db,kind:&#x27;done&#x27;});doneOps.append(doneField,db);
   const autoOps=node(&#x27;div&#x27;,{className:&#x27;fl-actions&#x27;});
-  autoOps.append(op(&#x27;自動ON&#x27;,&#x27;hidauto&#x27;,true,&#x27;fleet-auto-on&#x27;),op(&#x27;自動OFF&#x27;,&#x27;hidauto&#x27;,false,&#x27;fleet-auto-off&#x27;));
-  lanOnly.append(count,stock);
-  ops.append(autoOps);
-  ops.append(lanOnly,node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;,id:&#x27;fleet-worker-note&#x27;},&#x27;Cloudflareでは対応APKが待機中のときだけ自動キーを変更できます。管理在庫の変更はLAN版で行います。&#x27;));
+  autoOps.append(op(&#x27;ETV自動キー送信をON&#x27;,&#x27;hidauto&#x27;,true,&#x27;fleet-auto-on&#x27;),op(&#x27;ETV自動キー送信をOFF&#x27;,&#x27;hidauto&#x27;,false,&#x27;fleet-auto-off&#x27;));
+  ops.append(node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;},&#x27;販売開始時の1／ハンドル操作の2をETVへ自動送信する設定です。設定ボタン自体はキーを送りません。&#x27;),
+    autoOps,node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;,id:&#x27;fleet-auto-note&#x27;,&#x27;aria-live&#x27;:&#x27;polite&#x27;}));
+  ops.append(node(&#x27;h3&#x27;,{},&#x27;管理在庫・受付・排出待機&#x27;),stockOps,gateOps,doneOps,
+    node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;,id:&#x27;fleet-worker-note&#x27;},&#x27;Cloudflareでの在庫変更は、対応APKで受付停止・ゲート閉を確認した場合に限ります。&#x27;));
+  const supportedText=node(&#x27;p&#x27;,{className:&#x27;fl-sub&#x27;,id:&#x27;fleet-relay-note&#x27;,&#x27;aria-live&#x27;:&#x27;polite&#x27;});
+  ops.append(supportedText);
+  const typed=node(&#x27;input&#x27;,{type:&#x27;text&#x27;,maxlength:&#x27;42&#x27;,className:&#x27;fl-input&#x27;,id:&#x27;fleet-typed-command&#x27;,placeholder:&#x27;例：STATUS / DONE 30 / PRESS 4 300 / KEY 2&#x27;});
+  const parse=raw=&gt;{
+    if(raw===&#x27;STATUS&#x27;)return {kind:&#x27;refresh&#x27;};
+    let m=/^DONE ([0-9]{1,3})$/.exec(raw);if(m&amp;&amp;Number(m[1])&gt;=5&amp;&amp;Number(m[1])&lt;=600)return {kind:&#x27;done&#x27;,value:Number(m[1])};
+    m=/^PRESS ([1-4])(?: ([0-9]{1,4}))?$/.exec(raw);if(m&amp;&amp;Number(m[2]||300)&gt;=20&amp;&amp;Number(m[2]||300)&lt;=3000)return {kind:&#x27;press&#x27;,value:[&#x27;ok&#x27;,&#x27;minus&#x27;,&#x27;plus&#x27;,&#x27;back&#x27;][Number(m[1])-1],ms:Number(m[2]||300)};
+    m=/^KEY ([1-4])$/.exec(raw);if(m)return {kind:&#x27;key&#x27;,value:m[1]};
+    m=/^HIDAUTO ([01])$/.exec(raw);if(m)return {kind:&#x27;hidauto&#x27;,value:m[1]===&#x27;1&#x27;};
+    m=/^PAUSE ([01])$/.exec(raw);if(m)return {kind:&#x27;pause&#x27;,value:m[1]===&#x27;1&#x27;};
+    return null;
+  };
+  const cmdBox=node(&#x27;div&#x27;,{className:&#x27;fl-block&#x27;,id:&#x27;fleet-typed-ops&#x27;});
+  const typedLabel=node(&#x27;label&#x27;,{for:&#x27;fleet-typed-command&#x27;},&#x27;コマンド（対応形式のみ）&#x27;);typedLabel.append(typed);
+  cmdBox.append(typedLabel,button(&#x27;確認して送信&#x27;,()=&gt;{
+   const parsed=parse(typed.value.trim().toUpperCase());
+   if(!parsed){notice.textContent=&#x27;対応形式：STATUS / DONE / PRESS / KEY / HIDAUTO / PAUSE。その他は昨日のLANコンソールで確認してください。&#x27;;return;}
+   if(parsed.kind===&#x27;refresh&#x27;){tell(&#x27;refresh&#x27;);return;}
+   if(window.confirm(&#x27;実機へ &#x27;+typed.value.trim().toUpperCase()+&#x27; を送りますか？&#x27;))tell(&#x27;command&#x27;,{operation:parsed});
+  }));
+  ops.append(cmdBox);
+  const webhook=node(&#x27;div&#x27;,{className:&#x27;fl-block&#x27;,id:&#x27;fleet-webhook-lan&#x27;});
+  const url=node(&#x27;input&#x27;,{type:&#x27;text&#x27;,maxlength:&#x27;600&#x27;,className:&#x27;fl-input&#x27;,placeholder:&#x27;http(s)://… ／ 空欄で停止&#x27;,id:&#x27;fleet-webhook-url&#x27;});
+  const wl=node(&#x27;label&#x27;,{for:&#x27;fleet-webhook-url&#x27;},&#x27;Webhook（LAN版）&#x27;);wl.append(url);
+  webhook.append(wl,button(&#x27;接続状態を確認&#x27;,()=&gt;tell(&#x27;webhook&#x27;,{action:&#x27;read&#x27;})),button(&#x27;設定を保存&#x27;,()=&gt;{
+    const v=url.value.trim();
+    if(v&amp;&amp;!/^https?:\/\//.test(v)){notice.textContent=&#x27;Webhook URLは http:// または https:// から入力してください。&#x27;;return;}
+    if(window.confirm(v?&#x27;指定の外部URLに今後のイベントを送りますか？&#x27;:&#x27;Webhookへの送信を停止しますか？&#x27;)){tell(&#x27;webhook&#x27;,{action:&#x27;write&#x27;,url:v});url.value=&#x27;&#x27;;}
+  }));
+  ops.append(webhook);
   notice=node(&#x27;div&#x27;,{className:&#x27;fl-status&#x27;,&#x27;aria-live&#x27;:&#x27;polite&#x27;,id:&#x27;fleet-command-result&#x27;},&#x27;HTTPの受付とESP応答をここに表示します。&#x27;);
   ops.append(notice);
   wrap.append(ops);
   const recent=node(&#x27;section&#x27;,{className:&#x27;fl-block&#x27;});
-  recent.append(node(&#x27;h3&#x27;,{},&#x27;直近の記録&#x27;));
+  recent.append(node(&#x27;h3&#x27;,{},&#x27;Cloudflareの操作履歴&#x27;));
   log=node(&#x27;ul&#x27;,{className:&#x27;fl-events&#x27;,id:&#x27;fleet-recent-events&#x27;});
-  recent.append(log);
+  deviceLog=node(&#x27;ul&#x27;,{className:&#x27;fl-events&#x27;,id:&#x27;fleet-device-events&#x27;});
+  sessionLog=node(&#x27;ul&#x27;,{className:&#x27;fl-events&#x27;,id:&#x27;fleet-ui-log&#x27;});
+  recent.append(log,node(&#x27;h3&#x27;,{},&#x27;ESP実機のイベント・結果&#x27;),deviceLog,node(&#x27;h3&#x27;,{},&#x27;この画面の送受信ログ&#x27;),sessionLog);
   wrap.append(recent);panel.append(wrap);document.body.append(panel);
   render();
 }
@@ -123,25 +512,44 @@ function render(){
     online?(sale[s.sale]||s.sale||&#x27;—&#x27;)+(s.audit||s.reconcile?&#x27; / 要照合&#x27;:&#x27;&#x27;):&#x27;—&#x27;,
     online&amp;&amp;s.hidAuto!==null?(s.hidAuto?&#x27;ON&#x27;:&#x27;OFF&#x27;):&#x27;—&#x27;,
     online?(s.fw||&#x27;—&#x27;)+&#x27; / &#x27;+(s.boot??&#x27;—&#x27;):&#x27;—&#x27;,
-    online?clock(s.lastAt):&#x27;—&#x27;];
+    online?clock(s.lastAt):&#x27;—&#x27;,
+    online&amp;&amp;s.keys?s.keys.split(&#x27;&#x27;).map((k,i)=&gt;&#x27;K&#x27;+(i+1)+&#x27;：&#x27;+(k===&#x27;H&#x27;?&#x27;離している&#x27;:k===&#x27;L&#x27;?&#x27;押下&#x27;:&#x27;不明&#x27;)).join(&#x27; / &#x27;):&#x27;—&#x27;,
+    online&amp;&amp;Number.isInteger(s.keysSent)?s.keysSent+&#x27;回&#x27;:&#x27;—&#x27;,
+    online&amp;&amp;Number.isInteger(s.uptime)?s.uptime+&#x27;秒&#x27;:&#x27;—&#x27;,
+    online&amp;&amp;Number.isInteger(s.doneMs)?s.doneMs/1000+&#x27;秒&#x27;:&#x27;—&#x27;,
+    online&amp;&amp;typeof s.paused===&#x27;boolean&#x27;?(s.paused?&#x27;停止&#x27;:&#x27;停止なし&#x27;):&#x27;—&#x27;];
   values.forEach((v,i)=&gt;{if(stats.children[i].lastChild.textContent!==v)stats.children[i].lastChild.textContent=v;});
   if(update?.host!==previousHost){if(document.activeElement!==host)host.value=update?.host||&#x27;&#x27;;previousHost=update?.host;}
   key.placeholder=update?.configured?&#x27;設定済み・変更時に入力&#x27;:&#x27;筐体のAPIキー&#x27;;
   const isWorker=update?.mode===&#x27;worker&#x27;;
   panel.querySelector(&#x27;#fleet-live-config&#x27;).hidden=isWorker;
-  panel.querySelector(&#x27;#fleet-mutable-lan&#x27;).hidden=isWorker;
+  panel.querySelector(&#x27;#fleet-webhook-lan&#x27;).hidden=isWorker;
   panel.querySelector(&#x27;#fleet-worker-note&#x27;).hidden=!isWorker;
+  const relayDenied=[&#x27;stock&#x27;,&#x27;pause&#x27;,&#x27;done&#x27;].filter(k=&gt;isWorker&amp;&amp;!s?.relay?.[k]);
+  panel.querySelector(&#x27;#fleet-relay-note&#x27;).textContent=relayDenied.length?&#x27;中継APK未対応または状態未取得：&#x27;+relayDenied.map(k=&gt;({stock:&#x27;在庫変更&#x27;,pause:&#x27;受付設定&#x27;,done:&#x27;DONE秒数&#x27;})[k]).join(&#x27;／&#x27;):&#x27;端末が対応を通知しています。&#x27;;
   const idle=online&amp;&amp;s.sale===&#x27;idle&#x27;&amp;&amp;!s.pending&amp;&amp;(s.credit===0||s.credit===null);
-  for(const {b,kind} of controls)b.disabled=!!update?.busy||!idle||
-    (kind===&#x27;stock&#x27;&amp;&amp;(!s?.canWrite||isWorker))||
-    (kind===&#x27;hidauto&#x27;&amp;&amp;(!s?.canWrite||!s?.hidAutoCapable||!s?.valid||!/^\d{4}$/.test(s.led||&#x27;&#x27;)));
+  const autoBlock=update?.busy?&#x27;操作結果を確認中です。&#x27;:update?.hidAutoBlock??&#x27;実機の最新状態を取得できていません。&#x27;;
+  const autoNote=panel.querySelector(&#x27;#fleet-auto-note&#x27;);
+  const autoText=autoBlock?&#x27;変更できません：&#x27;+autoBlock:&#x27;変更できます。送信後、ESPの設定値を読み戻します。&#x27;;
+  if(autoNote.textContent!==autoText)autoNote.textContent=autoText;
+  for(const {b,kind} of controls){
+    if(kind===&#x27;hidauto&#x27;){
+      b.disabled=!!autoBlock;b.title=autoBlock;
+    }else{
+      b.disabled=!!update?.busy||!idle||(kind===&#x27;stock&#x27;&amp;&amp;(!s?.canWrite||!s?.relay?.stock||(isWorker&amp;&amp;(s.paused!==true||s.gate!==false||s.storage!==true||!Number.isInteger(s.observedStock)))))||(kind===&#x27;pause&#x27;&amp;&amp;!s?.relay?.pause)||(kind===&#x27;done&#x27;&amp;&amp;!s?.relay?.done)||(kind===&#x27;sequence&#x27;&amp;&amp;!s?.deviceEventsAvailable);
+    }
+  }
   const r=update?.result;
   notice.textContent=r?[clock(r.at),r.text,r.note].filter(Boolean).join(&#x27; · &#x27;):online?&#x27;HTTPの受付とESP応答をここに表示します。&#x27;:s?.reason||&#x27;実機データ待ち&#x27;;
-  const rows=(s?.events||[]).map(x=&gt;clock(x.time)+&#x27; &#x27;+(x.name||&#x27;記録&#x27;)+(x.detail?&#x27; · &#x27;+x.detail:&#x27;&#x27;));
-  if(!rows.length)rows.push(s?.eventError?&#x27;履歴を取得できません。&#x27;:&#x27;取得可能な直近の記録なし。&#x27;);
-  if(rows.join(&#x27;\n&#x27;)!==log.dataset.rows){
-    log.replaceChildren(...rows.map(v=&gt;node(&#x27;li&#x27;,{},v)));log.dataset.rows=rows.join(&#x27;\n&#x27;);
-  }
+  const renderRows=(el,entries,empty)=&gt;{
+   const rows=entries.map(x=&gt;clock(x.time)+&#x27; &#x27;+(x.name||&#x27;記録&#x27;)+(x.detail?&#x27; · &#x27;+x.detail:&#x27;&#x27;));
+   if(!rows.length)rows.push(empty);
+   if(rows.join(&#x27;\n&#x27;)!==el.dataset.rows){el.replaceChildren(...rows.map(v=&gt;node(&#x27;li&#x27;,{},v)));el.dataset.rows=rows.join(&#x27;\n&#x27;);}
+  };
+  renderRows(log,isWorker?s?.events||[]:[],isWorker?&#x27;Cloudflareの操作記録なし。&#x27;:&#x27;LAN版ではCloudflareを経由しません。&#x27;);
+  renderRows(deviceLog,s?.deviceEvents||[],s?.deviceEventsAvailable?&#x27;取得可能なESPのイベントなし。&#x27;:&#x27;端末履歴の中継が未対応、または取得できません。&#x27;);
+  if(r&amp;&amp;transactions[0]?.time!==r.at){transactions.unshift({time:r.at,name:r.text,detail:r.note});transactions.splice(50);}
+  renderRows(sessionLog,transactions,&#x27;この画面での操作なし。&#x27;);
   const short=document.getElementById(&#x27;fleet-inventory-values&#x27;);
   if(short)short.textContent=&#x27;M-01 実機（1レーン） · &#x27;+text+(online&amp;&amp;s.stock!==null?&#x27; · 管理在庫 &#x27;+s.stock+&#x27;個&#x27;:&#x27;&#x27;);
 }
@@ -150,7 +558,9 @@ window.__fleetLive={
   open
 };
 window.addEventListener(&#x27;message&#x27;,e=&gt;{
-  if(e.source!==window.parent||e.data?.type!==TOPIC||e.data.kind!==&#x27;state&#x27;)return;
+  if(e.source!==window.parent||e.data?.type!==TOPIC)return;
+  if(e.data.kind===&#x27;webhook&#x27;&amp;&amp;notice){notice.textContent=e.data.active?&#x27;Webhook有効&#x27;:&#x27;Webhook停止中&#x27;;return;}
+  if(e.data.kind!==&#x27;state&#x27;)return;
   update=e.data;
   render();
   for(const fn of listeners)try{fn(update.state);}catch{}
@@ -165,48 +575,41 @@ if(document.readyState===&#x27;loading&#x27;)document.addEventListener(&#x27;DOM
 else init();
 })();
 &lt;/script&gt;&lt;script&gt;(()=&gt;{
-const by=id=&gt;document.getElementById(id);
-const page=document.body.dataset.page;
-const value=(id,v)=&gt;{const e=by(id);if(e)e.textContent=v??&#x27;—&#x27;;};
-const units=(v,u)=&gt;Number.isInteger(v)?v+&#x27; &#x27;+u:null;
-const clock=t=&gt;Number.isFinite(t)?new Intl.DateTimeFormat(&#x27;ja-JP&#x27;,{timeZone:&#x27;Asia/Tokyo&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;,second:&#x27;2-digit&#x27;,hour12:false}).format(t):null;
-function update(s){
- const up=s?.status===&#x27;online&#x27;;
- value(&#x27;fleet-one-status&#x27;,up?&#x27;接続中&#x27;:s?.status===&#x27;auth&#x27;?&#x27;認証エラー&#x27;:s?.status===&#x27;setup&#x27;?&#x27;接続設定が必要&#x27;:&#x27;オフライン&#x27;);
- value(&#x27;fleet-one-status-detail&#x27;,s?.reason||null);
- value(&#x27;fleet-one-stock&#x27;,up?units(s.stock,&#x27;個&#x27;):null);
- value(&#x27;fleet-one-sold&#x27;,up?units(s.sold,&#x27;件&#x27;):null);
- value(&#x27;fleet-one-led&#x27;,up&amp;&amp;s.valid?s.led:null);
- value(&#x27;fleet-one-fw&#x27;,up?s.fw:null);
- value(&#x27;fleet-one-auto&#x27;,up&amp;&amp;typeof s.hidAuto===&#x27;boolean&#x27;?(s.hidAuto?&#x27;ON&#x27;:&#x27;OFF&#x27;):null);
- value(&#x27;fleet-one-last&#x27;,up?clock(s.lastAt):null);
- value(&#x27;fleet-one-counted&#x27;,!up||typeof s.counted!==&#x27;boolean&#x27;?null:s.counted?&#x27;確認済み&#x27;:&#x27;未確認&#x27;);
- const list=by(&#x27;fleet-one-events&#x27;);
- if(!list)return;
- const events=(s?.events||[]).slice(0,5);
- const rows=events.map(e=&gt;{
-  const item=document.createElement(&#x27;li&#x27;);
-  item.textContent=[clock(e.time),e.name,e.detail].filter(Boolean).join(&#x27; · &#x27;);
-  return item;
- });
- if(!rows.length){
-   const row=document.createElement(&#x27;li&#x27;);
-   row.textContent=s?.eventError?&#x27;操作記録を取得できません。&#x27;:&#x27;取得できた操作記録はありません。&#x27;;
-   rows.push(row);
+ const f=k=&gt;Array.from(document.querySelectorAll(&#x27;[data-live=&quot;&#x27;+k+&#x27;&quot;]&#x27;));
+ const value=(k,v)=&gt;f(k).forEach(el=&gt;{const x=v??(k===&#x27;led&#x27;?&#x27;————&#x27;:&#x27;—&#x27;);if(el.textContent!==String(x))el.textContent=x;});
+ const clock=t=&gt;Number.isFinite(t)?new Intl.DateTimeFormat(&#x27;ja-JP&#x27;,{timeZone:&#x27;Asia/Tokyo&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;,second:&#x27;2-digit&#x27;,hour12:false}).format(t)+&#x27; JST&#x27;:null;
+ function update(s){
+  const up=s?.status===&#x27;online&#x27;,num=(n,u)=&gt;up&amp;&amp;Number.isInteger(n)?n+&#x27; &#x27;+u:null;
+  value(&#x27;up&#x27;,up?&#x27;1 / 1台&#x27;:null); value(&#x27;stock&#x27;,num(s?.stock,&#x27;個&#x27;)); value(&#x27;sold&#x27;,num(s?.sold,&#x27;件&#x27;));
+  const led=up&amp;&amp;s?.valid&amp;&amp;typeof s.led===&#x27;string&#x27;&amp;&amp;s.led.length===4?s.led:null;
+  value(&#x27;led&#x27;,led);value(&#x27;time&#x27;,up?clock(s.lastAt):null);value(&#x27;fw&#x27;,up?s.fw:null);
+  value(&#x27;auto&#x27;,up&amp;&amp;typeof s.hidAuto===&#x27;boolean&#x27;?(s.hidAuto?&#x27;ON&#x27;:&#x27;OFF&#x27;):null);
+  value(&#x27;counted&#x27;,up&amp;&amp;typeof s.counted===&#x27;boolean&#x27;?(s.counted?&#x27;確認済み&#x27;:&#x27;未確認&#x27;):null);
+  value(&#x27;status&#x27;,up?&#x27;接続中&#x27;:s?.status===&#x27;auth&#x27;?&#x27;認証エラー&#x27;:s?.status===&#x27;setup&#x27;?&#x27;接続設定が必要&#x27;:&#x27;オフライン&#x27;);
+  value(&#x27;reason&#x27;,s?.reason||&#x27;実機データ待ち&#x27;);value(&#x27;review&#x27;,up?(s.audit||s.reconcile?&#x27;要照合&#x27;:&#x27;—&#x27;):null);
+  const card=document.getElementById(&#x27;pilot-open&#x27;);
+  if(card?.classList.contains(&#x27;mc&#x27;)){card.classList.toggle(&#x27;s-off&#x27;,!up);card.classList.toggle(&#x27;s-ok&#x27;,!!up);}
+  const list=document.getElementById(&#x27;pilot-live-events&#x27;);
+  if(list){
+   const rows=(s?.events||[]).slice(0,7).map(e=&gt;[clock(e.time),e.name,e.detail].filter(Boolean).join(&#x27; · &#x27;));
+   if(!rows.length)rows.push(s?.eventError?&#x27;操作記録を取得できません。&#x27;:&#x27;取得できた操作記録はありません。&#x27;);
+   list.replaceChildren(...rows.map(text=&gt;{const li=document.createElement(&#x27;li&#x27;);li.textContent=text;return li;}));
+  }
  }
- list.replaceChildren(...rows);
-}
-const wire=()=&gt;{window.__fleetLive.subscribe(update);by(&#x27;fleet-one-open&#x27;)?.addEventListener(&#x27;click&#x27;,window.__fleetLive.open);};
-if(window.__fleetLive)wire();else addEventListener(&#x27;fleet-live-ready&#x27;,wire,{once:true});
-})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><script>(() => {
+ function init(){
+  window.__fleetLive.subscribe(update);
+  document.getElementById(&#x27;pilot-open&#x27;)?.addEventListener(&#x27;click&#x27;,window.__fleetLive.open);
+ }
+ if(window.__fleetLive)init();else addEventListener(&#x27;fleet-live-ready&#x27;,init,{once:true});
+})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><script>window.addEventListener('message',e=>{if(e.source!==document.getElementById('fleet-home')?.contentWindow||e.data?.type!=='fleet-ui-navigation')return;window.parent.postMessage({type:'fleet-ui-navigation',page:e.data.page},'*');});</script><script>(() => {
 'use strict';
 const MODE='worker', WORKER=MODE==='worker', DEFAULT_HOST='';
 const TOPIC='gacha-fleet-live-v1', TRANSPORT='fleetTransport';
 const frameIds=['fleet-home','fleet-stock','fleet-mobile'];
 const storageKey='gacha.fleet.live.lan.v1';
 const labels={sale_started:'販売開始',countdown_end:'カウント終了',dispensed:'排出判定（在庫減算）',dispense_failed:'排出エラー',stock_set:'管理在庫変更',key_sent:'ETVキー送信',esp_hello:'ESP起動情報'};
-const controls={press:['ok','minus','plus','back'],key:['1','2']};
-let cfg={host:DEFAULT_HOST,key:''}, timer, generation=0, busy=false, inPoll=false;
+const controls={press:['ok','minus','plus','back'],key:['1','2','3','4']};
+let cfg={host:DEFAULT_HOST,key:''}, timer, generation=0, busy=false, inPoll=false, sequenceBusy=false;
 let newestVisible={state:blank('setup','接続設定が必要'),result:null};
 let last=null, serial=0;
 const waiting=new Map();
@@ -221,9 +624,9 @@ function hostFor(input) {
   if(!(a[0]===10||(a[0]===192&&a[1]===168)||(a[0]===172&&a[1]>=16&&a[1]<=31)))return '';
   return 'http://'+a.join('.')+':8080';
 }
-function blank(status,reason) {return {status,reason,stock:null,sold:null,led:null,valid:false,fw:null,boot:null,mono:null,hidAuto:null,gate:null,sale:null,ready:false,pending:false,audit:false,reconcile:false,counted:null,menu:false,keys:null,credit:null,lastAt:null,events:[],eventError:false,canWrite:false,hidAutoCapable:false};}
+function blank(status,reason) {return {status,reason,stock:null,observedStock:null,sold:null,led:null,valid:false,fw:null,boot:null,mono:null,hidAuto:null,gate:null,sale:null,ready:false,pending:false,audit:false,reconcile:false,counted:null,menu:false,keys:null,credit:null,lastAt:null,events:[],deviceEvents:[],eventError:false,canWrite:false,hidAutoCapable:false,relay:{},paused:null,storage:null,doneMs:null,keysSent:null,uptime:null};}
 function messageView(force=false) {
-  const safe={type:TOPIC,kind:'state',mode:MODE,host:WORKER?'':cfg.host,configured:WORKER||!!cfg.key,busy,force,...newestVisible};
+  const safe={type:TOPIC,kind:'state',mode:MODE,host:WORKER?'':cfg.host,configured:WORKER||!!cfg.key,busy:busy||sequenceBusy,force,...newestVisible,hidAutoBlock:hidAutoBlock(newestVisible.state)};
   for(const id of frameIds){
     const w=document.getElementById(id)?.contentWindow;
     if(w)w.postMessage(safe,'*');
@@ -247,7 +650,14 @@ async function req(method,path,body,conf=cfg) {
   return {http:res.status,data:await res.json().catch(()=>null)};
 }
 function validHTTP(r) {return !!r&&r.http>=200&&r.http<300&&r.data&&typeof r.data==='object';}
-function eventsOf(r) {return validHTTP(r)&&Array.isArray(r.data.events)?r.data.events.filter(x=>x&&typeof x==='object').slice(0,30):null;}
+function eventsOf(r) {
+ if(!validHTTP(r)||!Array.isArray(r.data.events))return null;
+ const events=r.data.events.filter(x=>x&&typeof x==='object').slice(0,50);
+ const stream=WORKER?r.data.deviceEvents:events;
+ events.deviceEvents=Array.isArray(stream)?stream.filter(x=>x&&typeof x==='object').slice(0,50):[];
+ events.deviceEventsAvailable=WORKER?r.data.deviceEventsAvailable===true:true;
+ return events;
+}
 function ledOf(d,s) {
   const v=d?.text??d?.ram??s?.ram;
   return typeof v==='string'&&/^[a-z0-9? _-]{4}$/i.test(v)?v:null;
@@ -261,7 +671,7 @@ function toState(snap,disp,raw) {
   const s=snap?.status;
   if(!s||typeof s!=='object'||!Number.isFinite(snap?.statusAgeMs)||snap.statusAgeMs<0||snap.statusAgeMs>=5000||snap.online===false){
     const z=blank('offline','Androidから新しいESPデータが届いていません');
-    return {...z,events:(raw||[]).slice(0,10).map(cleanEvent),eventError:raw===null};
+    return {...z,events:(raw||[]).slice(0,50).map(cleanEvent),deviceEvents:(raw?.deviceEvents||[]).map(cleanEvent),deviceEventsAvailable:raw?.deviceEventsAvailable===true,eventError:raw===null};
   }
   const d=validHTTP(disp)?disp.data:null;
   const led=ledOf(d,s);
@@ -269,19 +679,30 @@ function toState(snap,disp,raw) {
   const gate=typeof s.gate==='boolean'?s.gate:null;
   const sale=str(s.sale,40)||null;
   const pending=s.pending===true, menu=s.menu===true, credit=number(s.credit);
-  return {status:'online',reason:str(snap.link)||'ESP接続中',stock:s.counted===false?null:number(s.stock),sold:number(s.sold),led,valid,
+  return {status:'online',reason:str(snap.link)||'ESP接続中',stock:s.counted===false?null:number(s.stock),observedStock:number(s.stock),sold:number(s.sold),led,valid,
     fw:str(s.fw,30)||str(snap.hello?.fw,30)||null, boot:number(s.boot)??number(snap.hello?.boot),mono:number(s.mono),hidAuto:typeof s.hidAuto==='boolean'?s.hidAuto:null,
     gate,sale,ready:s.ready===true,pending,audit:s.audit===true,reconcile:s.reconcile===true,counted:typeof s.counted==='boolean'?s.counted:null,menu,keys:str(s.keys,4)||null,credit,
-    lastAt:Date.now()-snap.statusAgeMs,events:(raw||[]).slice(0,10).map(cleanEvent),eventError:raw===null,
+    lastAt:Date.now()-snap.statusAgeMs,events:(raw||[]).slice(0,50).map(cleanEvent),deviceEvents:(raw?.deviceEvents||[]).map(cleanEvent),deviceEventsAvailable:raw?.deviceEventsAvailable===true,eventError:raw===null,
+    relay:WORKER?Object.fromEntries(['stock','pause','done','events','configRead'].map(k=>[k,snap.relayCapabilities?.[k]===true])):{stock:true,pause:true,done:true,events:true,configRead:true},
+    paused:typeof s.paused==='boolean'?s.paused:null,storage:typeof s.storage==='boolean'?s.storage:null,doneMs:number(s.doneMs),keysSent:number(s.keysSent),uptime:number(s.uptime),
     canWrite:sale==='idle'&&!pending&&!menu&&credit===0,hidAutoCapable:WORKER?snap.hidAutoCapable===true:true};
 }
+function hidAutoBlock(s) {
+  if(s.status!=='online')return '実機の最新状態を取得できていません。';
+  if(s.eventError)return 'イベント履歴を取得できていません。';
+  if(!s.canWrite)return '販売待機・未処理なし・投入額0・設定メニュー外で操作できます。';
+  if(!s.valid||!/^\d{4}$/.test(s.led||''))return 'WEB100を通常画面に戻し、LEDの数字4桁を確認してください。';
+  if(s.boot===null||s.mono===null||typeof s.hidAuto!=='boolean')return 'ESPの起動番号・状態時刻・現在のON/OFFを確認できていません。';
+  if(!s.hidAutoCapable)return 'Cloudflare経由の自動キー変更が利用できません。Android APKの対応状況とESP接続を確認してください。';
+  return '';
+}
 async function stateReads(conf) {
-  const settle=await Promise.allSettled([req('GET','/status',null,conf),req('GET','/display',null,conf),req('GET','/events?limit=30',null,conf)]);
+  const settle=await Promise.allSettled([req('GET','/status',null,conf),req('GET','/display',null,conf),req('GET',WORKER?'/events?limit=30':'/events?limit=50',null,conf)]);
   const val=i=>settle[i].status==='fulfilled'?settle[i].value:null;
   return [val(0),val(1),eventsOf(val(2))];
 }
 async function poll() {
-  if(inPoll||busy)return;
+  if(inPoll||busy||sequenceBusy)return;
   if(!WORKER&&!cfg.key){last=null;publish(blank('setup','LANの接続先とAPIキーを設定してください'));return;}
   const g=generation, conf=cfg;
   inPoll=true;
@@ -303,15 +724,27 @@ function eventKey(e) {
 }
 function unpack(op) {
   if(!op||typeof op!=='object')return null;
-  if(op.kind==='press'&&controls.press.includes(op.value))return {path:'/press',body:{key:op.value,ms:300},code:'PRESS',name:'WEB100 '+op.value};
+  if(op.kind==='press'&&controls.press.includes(op.value)){
+    const ms=op.ms??300;
+    if(!Number.isInteger(ms)||ms<20||ms>3000)return null;
+    return {path:'/press',body:{key:op.value,ms},code:'PRESS',name:'WEB100 '+op.value};
+  }
   if(op.kind==='key'&&controls.key.includes(op.value))return {path:'/key',body:{key:op.value},code:'KEY',name:'ETV '+op.value};
   if(op.kind==='hidauto'&&typeof op.value==='boolean')return {path:'/hidauto',body:{enabled:op.value},code:'HIDAUTO',name:'自動送信 '+(op.value?'ON':'OFF')};
-  if(!WORKER&&op.kind==='stock'&&Number.isInteger(op.value)&&op.value>=0&&op.value<=9999)return {path:'/stock',body:{set:op.value},code:'RECONCILE',name:'管理在庫 '+op.value+'個'};
+  if(op.kind==='stock'&&Number.isInteger(op.value)&&op.value>=0&&op.value<=9999){
+    const mode=op.mode==='add'?'add':'set';
+    if(mode==='add'&&op.value===0)return null;
+    const body={[mode]:op.value,...(WORKER?{expectedStock:op.expectedStock}:{})};
+    if(WORKER&&(!Number.isSafeInteger(op.expectedStock)||op.expectedStock<0||op.expectedStock>9999||mode==='add'&&op.expectedStock+op.value>9999))return null;
+    return {path:'/stock',body,code:mode==='add'?'ADD':'RECONCILE',name:(mode==='add'?'補充 +':'管理在庫を設定 ')+op.value+'個'};
+  }
+  if(op.kind==='pause'&&typeof op.value==='boolean')return {path:'/pause',body:{paused:op.value},code:'PAUSE',name:op.value?'新規受付を一時停止':'新規受付を再開'};
+  if(op.kind==='done'&&Number.isInteger(op.value)&&op.value>=5&&op.value<=600)return {path:WORKER?'/done':'/command',body:WORKER?{seconds:op.value}:{cmd:'DONE '+op.value},code:'DONE',name:'DONE '+op.value+'秒'};
   return null;
 }
-async function command(op){
+async function command(op,fromSequence=false){
   const c=unpack(op);
-  if(!c||busy)return;
+  if(!c||busy||sequenceBusy&&!fromSequence)return false;
   if(!last||last.status!=='online'){result('blocked','未送信：実機の最新状態がありません');return;}
   const g=generation, conf=cfg;
   busy=true;
@@ -323,6 +756,11 @@ async function command(op){
     if(!validHTTP(pre)||raw0===null){result('blocked','未送信：状態またはイベント履歴を確認できません');return;}
     const before=toState(pre.data,d0,raw0);
     last=before; publish(before);
+    if(c.code==='HIDAUTO'){
+      const why=hidAutoBlock(before);
+      if(why){result('blocked','未送信：'+why);return;}
+      if(before.hidAuto===op.value){result('response','設定は既に '+(op.value?'ON':'OFF')+'。新たな指示は送信していません。');return;}
+    }
     const manualKey=c.code==='PRESS'||c.code==='KEY';
     const idle=before.status==='online'&&before.sale==='idle'&&!before.pending&&(before.credit===0||before.credit===null)&&(manualKey||!before.menu);
     if(!idle){result('blocked','未送信：待機中の実機を確認できません');return;}
@@ -330,13 +768,13 @@ async function command(op){
     if(op.kind==='press'&&op.value==='ok'&&(!before.valid||/^A00[8B]$/i.test(before.led||''))){
       result('blocked','未送信：LEDが不明、または禁止メニュー A008／A00B です');return;
     }
-    if(c.code==='HIDAUTO'){
-      if(!before.hidAutoCapable||!before.canWrite||before.boot===null||before.mono===null||!before.valid||!/^\d{4}$/.test(before.led||'')){
-        result('blocked','未送信：自動キーの変更には対応APKと待機中の確実なLED表示が必要です');return;
-      }
-      if(before.hidAuto===op.value){result('response','設定は既に '+(op.value?'ON':'OFF')+'。新たな指示は送信していません。');return;}
+    if(['stock','pause','done'].includes(op.kind)&&!before.relay?.[op.kind]){result('blocked','未送信：Androidの中継APKがこの操作に対応していません');return false;}
+    if(WORKER&&op.kind==='stock'&&(before.paused!==true||before.gate!==false||before.storage!==true||before.observedStock!==op.expectedStock)){
+      result('blocked','未送信：受付停止と現在庫を確認してください','数値が変わった場合は読み直して再指定。');return false;
     }
+    if(!WORKER&&op.kind==='stock'&&op.mode==='add'&&(!Number.isInteger(before.stock)||before.stock+op.value>9999)){result('blocked','未送信：補充後の値は9999個以内にしてください');return false;}
     const baseline=new Set(raw0.map(eventKey));
+    const deviceBaseline=new Set((raw0.deviceEvents||[]).map(eventKey));
     const sentAt=Date.now();
     attempted=true;
     const accepted=await req('POST',c.path,c.body,conf);
@@ -347,7 +785,7 @@ async function command(op){
     immediate=true;
     result('accepted','受付：HTTP '+accepted.http+' · '+c.name,'実機での完了とは別。応答を待っています。');
     const id=str(accepted.data.id,60);
-    const cmdString=c.code==='PRESS'?'PRESS '+(controls.press.indexOf(op.value)+1)+' 300':c.code==='KEY'?'KEY '+op.value:c.code==='HIDAUTO'?'HIDAUTO '+(+op.value):'RECONCILE '+op.value;
+    const cmdString=c.code==='PRESS'?'PRESS '+(controls.press.indexOf(op.value)+1)+' '+c.body.ms:c.code==='KEY'?'KEY '+op.value:c.code==='HIDAUTO'?'HIDAUTO '+(+op.value):c.code==='PAUSE'?'PAUSE '+(+op.value):c.code+' '+op.value;
     const deadline=sentAt+(WORKER?16000:11000);
     let seen=null, changed=null, fresh=before;
     while(Date.now()<deadline&&g===generation){
@@ -358,6 +796,15 @@ async function command(op){
       else {last=null;publish(blank('offline','実機の状態が取得できません'));}
       if(fresh.boot!==null&&before.boot!==null&&fresh.boot!==before.boot){result('unknown','受け付け後にESPが再起動。結果不明','同じ指示は自動で再送しません。');return;}
       const recent=(items||[]).filter(x=>!baseline.has(eventKey(x)));
+      const real=(items?.deviceEvents||[]).filter(x=>!deviceBaseline.has(eventKey(x)));
+      const fresher=fresh.status==='online'&&fresh.boot===before.boot&&fresh.mono!==null&&before.mono!==null&&fresh.mono>before.mono;
+      const stockExpected=c.code==='ADD'?before.observedStock+op.value:op.value;
+      const relayObserved=fresher&&(
+        op.kind==='stock'&&fresh.stock===stockExpected&&fresh.counted===true&&!fresh.audit&&!fresh.reconcile&&real.some(x=>x.t==='ev'&&x.ev==='stock_set'&&x.detail===c.code&&x.stock===stockExpected) ||
+        op.kind==='pause'&&fresh.paused===op.value&&(!op.value||fresh.gate===false)&&real.some(x=>x.t==='res'&&x.cmd==='PAUSE'&&x.r==='OK') ||
+        op.kind==='done'&&fresh.doneMs===op.value*1000&&real.some(x=>x.t==='res'&&x.cmd==='DONE'&&x.r==='OK')
+      );
+      const keyObserved=fresher&&c.code==='KEY'&&Number.isInteger(before.keysSent)&&fresh.keysSent===before.keysSent+1&&real.some(x=>x.t==='res'&&x.cmd==='KEY'&&x.r==='OK');
       if(!seen){
         if(WORKER)seen=recent.find(x=>x.t==='res'&&((id&&str(x.id)===id)||(!x.id&&x.cmd===c.name)))||null;
         else {
@@ -367,6 +814,18 @@ async function command(op){
       }
       if(fresh.status==='online'&&fresh.valid&&before.valid&&fresh.led!==before.led)changed=before.led+' → '+fresh.led;
       if(seen){
+        if(['stock','pause','done'].includes(op.kind)){
+          if(relayObserved){result('verified','ESPの状態で確認：'+c.name);return true;}
+          const relayErr=WORKER?seen.result:(seen.r==='OK'?'':'invalid_command');
+          if(relayErr&&relayErr!=='usb_sent'){result('rejected','操作できませんでした',str(seen.r));return false;}
+          result('response','送信結果を受信：'+c.name,'対応するESP応答と状態を確認中。');
+          continue;
+        }
+        if(c.code==='KEY'&&fromSequence){
+          if(keyObserved){result('verified','ESPのキー送信応答を確認：ETV '+op.value,'ETV画面の反応は別。');return true;}
+          if(WORKER&&seen.result&&seen.result!=='usb_sent'||!WORKER&&seen.r!=='OK'){result('rejected','キー送信に失敗',str(seen.r));return false;}
+          continue;
+        }
         const physical=changed&&op.kind==='press'?'LEDの変化を観測：'+changed:'';
         const observed=c.code==='RECONCILE'&&fresh.status==='online'&&fresh.stock===op.value&&!fresh.audit&&!fresh.reconcile?'在庫を状態で読み戻し：'+fresh.stock+'個':c.code==='HIDAUTO'&&fresh.status==='online'&&fresh.boot===before.boot&&fresh.mono!==null&&fresh.mono>before.mono&&fresh.hidAuto===op.value?'自動送信設定を状態で読み戻し：'+(fresh.hidAuto?'ON':'OFF'):'';
         if(WORKER){
@@ -385,12 +844,37 @@ async function command(op){
         }
       }
     }
-    if(c.code==='HIDAUTO')result('unknown','受付後、設定の読み戻し未確認','自動で再送しません。画面を更新して現在値を確認してください。');
+    if(['stock','pause','done'].includes(op.kind)||fromSequence)result('unknown','送信後、対応する実機結果を確認できません','自動で再送しません。端末履歴と現在値を確認してください。');
+    else if(c.code==='HIDAUTO')result('unknown','受付後、設定の読み戻し未確認','自動で再送しません。画面を更新して現在値を確認してください。');
     else if(!seen)result('unknown','受付済み・対応する応答を確認できません',changed?'LEDの変化を観測：'+changed+'（応答の対応は不明）':'自動再送はしません。');
   }catch(e){
     result(attempted?'unknown':'blocked',attempted?(immediate?'受付後の確認に失敗':'送信結果不明'):'未送信：事前確認に失敗',
       attempted?'再送せず状態と履歴を確認してください。':'LANの接続・認証を確認してください。');
   }finally{busy=false;messageView();void poll();}
+}
+async function sequence(second){
+ if(!['2','3'].includes(second)||busy||sequenceBusy)return;
+ if(!last?.relay?.events||!last.deviceEventsAvailable){result('blocked','未送信：連続送信にはESPの端末履歴が必要です');return;}
+ sequenceBusy=true;messageView();
+ const g=generation;
+ try {
+   if(!await command({kind:'key',value:'1'},true))return;
+   await sleep(800);
+   if(g===generation)await command({kind:'key',value:second},true);
+ } finally {sequenceBusy=false;messageView();void poll();}
+}
+async function localWebhook(m){
+ if(WORKER||busy||sequenceBusy)return;
+ const requested=str(m.url,601).trim();
+ if(m.action==='write'&&(typeof m.url!=='string'||m.url.length>600||requested&&!/^https?:\/\//.test(requested)))return;
+ busy=true;messageView();
+ try {
+  const r=await req(m.action==='write'?'POST':'GET','/config',m.action==='write'?{webhookUrl:requested}:null);
+  if(!validHTTP(r)||typeof r.data.webhookUrl!=='string'){result('rejected','Webhook設定を取得できません');return;}
+  for(const id of frameIds)document.getElementById(id)?.contentWindow?.postMessage({type:TOPIC,kind:'webhook',active:!!r.data.webhookUrl},'*');
+  result('response',m.action==='write'?'LANのWebhook設定を読み戻しました':'LANのWebhook設定を確認しました');
+ } catch {result('unknown','Webhook設定の結果を確認できません');}
+ finally{busy=false;messageView();}
 }
 if(!WORKER){
   try {
@@ -419,10 +903,12 @@ window.addEventListener('message',e=>{
     publish(blank('setup','接続設定を消去しました'));return;
   }
   if(m.kind==='command')void command(m.operation);
+  if(m.kind==='sequence')void sequence(m.second);
+  if(m.kind==='webhook'&&['read','write'].includes(m.action))void localWebhook(m);
   if(m.kind==='refresh')void poll();
 });
 frameIds.forEach(id=>document.getElementById(id)?.addEventListener('load',()=>messageView()));
-timer=setInterval(poll,2800);
+timer=setInterval(poll,1000);
 window.addEventListener('pagehide',()=>{clearInterval(timer);});
 void poll();
 })();

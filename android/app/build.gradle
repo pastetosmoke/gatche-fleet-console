@@ -10,8 +10,8 @@ android {
         applicationId 'jp.gacha.stock'
         minSdk 23
         targetSdk 36
-        versionCode 8
-        versionName '0.8-fleet-hidauto-pilot'
+        versionCode 9
+        versionName '0.9-fleet-trial'
     }
     buildTypes {
         release { minifyEnabled false }
