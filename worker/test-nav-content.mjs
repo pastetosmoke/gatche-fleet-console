@@ -44,7 +44,9 @@ for(const [page,[h1,h2]] of Object.entries(pages)){
    assert.match(inside,/容量未設定/);
    assert.match(inside,/補充を登録/);
    assert.match(inside,/商品名・容量を設定/);
-   assert.match(inside,/lane-profile-save/);
+   assert.match(inside,/id="lane-profile-save" type="button"/);
+   assert.doesNotMatch(text,/sandbox="[^"]*\ballow-forms\b/);
+   assert.doesNotMatch(authPage.headers.get('Content-Security-Policy')||'',/sandbox[^;]*\ballow-forms\b/);
    assert.match(text,/fleet-lane-profile-v1/);
    const bridge=[...text.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('function fleetLaneProfileBridge'));
    const dsc=[],mreplies=[],owner={postMessage:(v)=>mreplies.push(v)},handler={};

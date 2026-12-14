@@ -404,7 +404,7 @@ body{margin:0}.root{width:100%!important;min-height:100vh!important;height:auto!
     &lt;/div&gt;
     &lt;p&gt;表示と残量ゲージの設定です。ESP管理在庫、WEB100の設定、決済受付は変わりません。空欄で未設定に戻せます。&lt;/p&gt;
     &lt;div class=&quot;fl-profile-actions&quot;&gt;
-     &lt;button class=&quot;fl-stock-refill&quot; id=&quot;lane-profile-save&quot; type=&quot;submit&quot; disabled&gt;設定を保存&lt;/button&gt;
+     &lt;button class=&quot;fl-stock-refill&quot; id=&quot;lane-profile-save&quot; type=&quot;button&quot; disabled&gt;設定を保存&lt;/button&gt;
      &lt;button class=&quot;fl-open-pause&quot; type=&quot;button&quot; id=&quot;lane-profile-reload&quot;&gt;読み直す&lt;/button&gt;
     &lt;/div&gt;
     &lt;p id=&quot;lane-profile-status&quot; role=&quot;status&quot;&gt;設定の読み込み中…&lt;/p&gt;
@@ -765,12 +765,18 @@ window.addEventListener(&#x27;message&#x27;,e=&gt;{
  }
  controls();
 });
-form.addEventListener(&#x27;submit&#x27;,e=&gt;{
- e.preventDefault();
+function saveSettings(){
  if(pending||blocked||!profile||!form.reportValidity())return;
  const value=cap.value===&#x27;&#x27;?null:cap.valueAsNumber;
  if(value!==null&amp;&amp;(!Number.isInteger(value)||value&lt;1||value&gt;9999))return;
  send(&#x27;save&#x27;,{productName:name.value.trim()||null,capacity:value,expectedRevision:profile.revision});
+}
+// This view intentionally has no allow-forms permission. Use direct button and
+// keyboard handlers rather than relying on the browser to dispatch a submit.
+save.addEventListener(&#x27;click&#x27;,saveSettings);
+form.addEventListener(&#x27;submit&#x27;,e=&gt;e.preventDefault());
+form.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+ if(e.key===&#x27;Enter&#x27;&amp;&amp;!e.isComposing&amp;&amp;(e.target===name||e.target===cap)){e.preventDefault();saveSettings();}
 });
 reload.addEventListener(&#x27;click&#x27;,()=&gt;{
  if(pending)return;

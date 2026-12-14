@@ -50,12 +50,18 @@ window.addEventListener('message',e=>{
  }
  controls();
 });
-form.addEventListener('submit',e=>{
- e.preventDefault();
+function saveSettings(){
  if(pending||blocked||!profile||!form.reportValidity())return;
  const value=cap.value===''?null:cap.valueAsNumber;
  if(value!==null&&(!Number.isInteger(value)||value<1||value>9999))return;
  send('save',{productName:name.value.trim()||null,capacity:value,expectedRevision:profile.revision});
+}
+// This view intentionally has no allow-forms permission. Use direct button and
+// keyboard handlers rather than relying on the browser to dispatch a submit.
+save.addEventListener('click',saveSettings);
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&(e.target===name||e.target===cap)){e.preventDefault();saveSettings();}
 });
 reload.addEventListener('click',()=>{
  if(pending)return;

@@ -131,7 +131,7 @@ def refill_lane():
     </div>
     <p>表示と残量ゲージの設定です。ESP管理在庫、WEB100の設定、決済受付は変わりません。空欄で未設定に戻せます。</p>
     <div class="fl-profile-actions">
-     <button class="fl-stock-refill" id="lane-profile-save" type="submit" disabled>設定を保存</button>
+     <button class="fl-stock-refill" id="lane-profile-save" type="button" disabled>設定を保存</button>
      <button class="fl-open-pause" type="button" id="lane-profile-reload">読み直す</button>
     </div>
     <p id="lane-profile-status" role="status">設定の読み込み中…</p>
