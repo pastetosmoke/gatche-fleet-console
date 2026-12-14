@@ -47,3 +47,13 @@ Tests are isolated with fixture data and do not contact an ETV/ESP.
   observed connectivity, dispense, inventory reconciliation or confirmed zero
   stock conditions. They show a concrete next step. Design-reference demo
   transactions and machine alerts are not included.
+
+### Lane display profile
+
+The pilot's M-01 lane 1 can store a product name (up to 48 Unicode characters)
+and an optional positive capacity (1–9999 units) from Inventory. A blank is
+explicitly unset. A gauge is computed from confirmed fresh ESP stock and the
+configured capacity, not from WEB100 A007 or a physical count. The display
+profile is stored under a separate Durable Object key and never changes device
+stock, A007, acceptance, or the command queue. Writes require authentication,
+same-origin JSON and the current revision. Reload before retrying a conflict.

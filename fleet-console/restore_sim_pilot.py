@@ -31,9 +31,22 @@ def original(path):
 
 def scriptsrc(file):
  return (root/file).read_text().replace('__FLEET_MODE__','worker').replace('__FLEET_LAN_DEFAULT__','').replace('__FLEET_DEVICE_LABEL__','既存の試験機')
-child=scriptsrc('child.js');broker=scriptsrc('parent.js')
-for script in (child,broker):
+child=scriptsrc('child.js');broker=scriptsrc('parent.js');inventory_profile=scriptsrc('lane-profile.js')
+for script in (child,broker,inventory_profile):
  assert '</script' not in script.lower()
+profilecss='''
+.fl-stock-glass{position:relative;overflow:hidden}
+.fl-glass-fill{position:absolute;inset:auto 0 0;height:0;display:block;background-color:#a98aec;background-image:radial-gradient(circle,transparent 0 5px,#372d64 5.5px 6.5px,transparent 7px);background-size:15px 15px}
+.fl-glass-fill[hidden]{display:none}
+.fl-profile-box{border:2.5px solid #1e1b3a;border-radius:14px;background:#fff;padding:8px 12px;box-shadow:0 4px #1e1b3a}
+.fl-profile-box summary{cursor:pointer;font-weight:900;line-height:1.5;padding:6px 0}
+.fl-profile-fields,.fl-profile-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.fl-profile-fields label{display:grid;gap:4px;flex:1 1 150px;font-weight:800}
+.fl-profile-fields input{min-width:0;min-height:40px;padding:7px 9px;border:2px solid #1e1b3a;border-radius:9px;font:inherit;color:inherit}
+.fl-profile-box p{font-size:.82rem;margin:8px 0}
+.fl-profile-actions button{margin:0;min-height:44px;padding:5px 10px;cursor:pointer;border:2px solid #1e1b3a;border-radius:10px;color:#1e1b3a;font-weight:900}
+.fl-profile-actions button:disabled{cursor:default;opacity:.55}
+'''
 layoutcss='''
 .fl-inv-route{width:min(100%,760px);margin:auto;grid-column:1/-1;display:grid;gap:14px;color:#1e1b3a}
 .fl-stock-route{display:grid;justify-items:center;gap:6px;margin:auto;font-size:.85rem;font-weight:900}
@@ -100,16 +113,30 @@ def refill_lane():
    <button type="button" class="bt btn fl-open-pause" data-open-trial="gate">決済受付の停止・再開</button>
   </div>
   <article class="fl-stock-lane" aria-label="M-01 レーン1の管理在庫">
-   <div class="fl-stock-glass" aria-hidden="true"><span>—</span></div>
+   <div class="fl-stock-glass" aria-hidden="true"><span id="lane-glass-unknown">—</span><span id="lane-glass-fill" class="fl-glass-fill" hidden></span></div>
    <div class="fl-stock-copy">
     <span class="fl-stock-meta"><b class="fl-lane-tag">管理在庫</b> レーン1</span>
-    <h3 class="disp">商品名未設定</h3>
-    <div class="fl-stock-reading"><strong data-live="stock">—</strong><span>容量未設定</span></div>
+    <h3 id="lane-product-title" class="disp">商品名未設定</h3>
+    <div class="fl-stock-reading"><strong data-live="stock">—</strong><span id="lane-capacity-readout">容量未設定</span></div>
     <span class="fl-machine-stock">WEB100 A007 · 未取得</span>
    </div>
    <button type="button" class="bt bt-y btn fl-stock-refill" id="pilot-open" data-open-trial="stock"><b>補充を登録</b><small>補充数を入力</small></button>
   </article>
-  <p class="fl-stock-note">残量ゲージは容量が未設定のため表示しません。上の数量はESP管理在庫です。WEB100 A007・棚の実数とは別です。</p>
+  <p class="fl-stock-note"><span id="lane-profile-hint">残量ゲージは容量が未設定のため表示しません。</span> 上の数量はESP管理在庫です。WEB100 A007・棚の実数とは別です。</p>
+  <details class="fl-profile-box"><summary>商品名・容量を設定</summary>
+   <form id="lane-profile-form">
+    <div class="fl-profile-fields">
+     <label>商品名<input id="lane-product-input" type="text" maxlength="64" autocomplete="off" placeholder="未設定" disabled></label>
+     <label>容量（個）<input id="lane-capacity-input" type="number" min="1" max="9999" step="1" inputmode="numeric" placeholder="未設定" disabled></label>
+    </div>
+    <p>表示と残量ゲージの設定です。ESP管理在庫、WEB100の設定、決済受付は変わりません。空欄で未設定に戻せます。</p>
+    <div class="fl-profile-actions">
+     <button class="fl-stock-refill" id="lane-profile-save" type="submit" disabled>設定を保存</button>
+     <button class="fl-open-pause" type="button" id="lane-profile-reload">読み直す</button>
+    </div>
+    <p id="lane-profile-status" role="status">設定の読み込み中…</p>
+   </form>
+  </details>
   <p class="fl-stock-state">在庫の確認：<span data-live="counted">—</span> / 受付停止：<span data-live="paused">—</span></p>
   <p class="fl-stock-note" data-live="refill-note">実機の状態を確認しています。</p>
  </section>'''
@@ -211,14 +238,21 @@ for page,title in pages.items():
    navjs+="""document.addEventListener('click',e=>{const a=e.target.closest('[data-fleet-screen]');if(!a)return;window.parent.postMessage({type:'fleet-screen-request-v1',device:a.dataset.fleetScreen},'*');});"""
   content=bypage(page,tpl)
   note='<!-- Fonts exported with original design; font files from Google Fonts, unchanged; their original licenses apply. -->'
-  inner=f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)}</title>{note}<style>{css}{extra}{layoutcss if page in ("home","inventory","devices") else ""}</style></head><body data-page="{page}"><div class="root fx-off" style="min-height:100vh;background-color:#8AD4EB;background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.6px);background-size:26px 26px">{head}<h1 class="disp" style="font-size:18px;margin:10px 20px 0">{h(title)}</h1><main class="fl-pilot-view" aria-label="{h(title)}">{content}</main><footer style="padding:0 16px 12px">{nav}</footer></div>'
+  inner=f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)}</title>{note}<style>{css}{extra}{layoutcss if page in ("home","inventory","devices") else ""}{profilecss if page=="inventory" else ""}</style></head><body data-page="{page}"><div class="root fx-off" style="min-height:100vh;background-color:#8AD4EB;background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.6px);background-size:26px 26px">{head}<h1 class="disp" style="font-size:18px;margin:10px 20px 0">{h(title)}</h1><main class="fl-pilot-view" aria-label="{h(title)}">{content}</main><footer style="padding:0 16px 12px">{nav}</footer></div>'
   inner+=f'<script>{navjs}</script>'
   if page in live_routes:inner+=f'<script>{child}</script><script>{bind}</script>'
+  if page=='inventory':inner+=f'<script>{inventory_profile}</script>'
   inner+='</body></html>'
   assert '{{' not in inner and not re.search(r'\bM-(?!01)\d\d\b|テスト取引|みなとカプセル商会',inner),file
   parentnav="""window.addEventListener('message',e=>{if(e.source!==document.getElementById('fleet-home')?.contentWindow||e.data?.type!=='fleet-ui-navigation')return;window.parent.postMessage({type:'fleet-ui-navigation',page:e.data.page},'*');});"""
   if page=='devices':
    parentnav+="""window.addEventListener('message',e=>{if(e.source!==document.getElementById('fleet-home')?.contentWindow||e.origin!=='null'||e.data?.type!=='fleet-screen-request-v1'||e.data.device!=='M-01')return;window.parent.postMessage({type:e.data.type,device:e.data.device},'*');});"""
+  if page=='inventory':
+   parentnav+="""window.addEventListener('message',e=>{
+    const w=document.getElementById('fleet-home')?.contentWindow,m=e.data;
+    if(m?.type==='fleet-lane-profile-v1'&&e.source===w&&e.origin==='null')window.parent.postMessage({type:m.type,id:m.id,action:m.action,value:m.value},'*');
+    if(m?.type==='fleet-lane-profile-result-v1'&&e.source===window.parent)w?.postMessage({type:m.type,id:m.id,status:m.status,data:m.data},'*');
+   });"""
   outer=f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Fleet Console</title><style>html,body{{height:100%;margin:0}}iframe{{display:block;width:100%;height:100%;border:0}}</style></head><body><iframe id="fleet-home" title="{h(title)}" srcdoc="{h(inner)}"></iframe><script>{parentnav}</script>'
   if page in live_routes:outer+=f'<script>{broker}</script>'
   outer+='</body></html>'

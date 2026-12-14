@@ -239,3 +239,30 @@ for(const [kind,payload] of [['stock',{set:20,expectedStock:12}],['stock',{add:3
  assert.match((await getEvents()).events[0].r,/未確認/);
 }
 console.log('PASS: relay capabilities, typed quantity/pause/DONE guards, rejection when idle or quantity changes, private separate device history, and no readback inferred from USB handoff');
+
+const profilePath='/api/v1/lane-profile';
+const initialProfile={productName:null,capacity:null,revision:0};
+const getProfile=async()=>(await req(profilePath,authH)).json();
+const saveProfile=(v,from=origin)=>post(profilePath,v,from);
+const operatorProfile={productName:'  レーン試験  ',capacity:30,expectedRevision:0};
+assert.equal((await req(profilePath)).status,401);
+assert.equal((await req(profilePath,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(operatorProfile)})).status,401);
+assert.equal((await saveProfile(operatorProfile,'https://outside.example')).status,403);
+assert.equal((await req(profilePath+'?x=1',authH)).status,404);
+assert.deepEqual(await getProfile(),{ok:true,profile:initialProfile});
+for(const bad of [{...operatorProfile,capacity:0},{...operatorProfile,capacity:8.5},{...operatorProfile,capacity:10000},{...operatorProfile,productName:'x'.repeat(49)},{...operatorProfile,productName:'bad\nname'},{...operatorProfile,expectedRevision:null},{...operatorProfile,cabinet:'other'},{productName:'missing'}])
+ assert.equal((await saveProfile(bad)).status,400);
+const beforeProfileWrite=await st.get('pilot-v1');
+const saved=await saveProfile(operatorProfile);
+assert.equal(saved.status,200);
+assert.deepEqual((await saved.json()).profile,{productName:'レーン試験',capacity:30,revision:1});
+assert.deepEqual((await getProfile()).profile,{productName:'レーン試験',capacity:30,revision:1});
+assert.deepEqual(await st.get('pilot-v1'),beforeProfileWrite,'display metadata writes nothing to cabinet state or command queue');
+assert.equal((await saveProfile({productName:null,capacity:null,expectedRevision:0})).status,409);
+assert.equal((await poll(relay0)).command,null);
+assert.deepEqual((await getProfile()).profile,{productName:'レーン試験',capacity:30,revision:1},'device heartbeats do not overwrite profile');
+assert.equal((await saveProfile({productName:'レーン試験',capacity:30,expectedRevision:1})).status,200);
+assert.equal((await getProfile()).profile.revision,1);
+assert.equal((await saveProfile({productName:'',capacity:null,expectedRevision:1})).status,200);
+assert.deepEqual((await getProfile()).profile,{productName:null,capacity:null,revision:2});
+console.log('PASS: authenticated lane profile, same-origin saved display metadata, revisions, clearing, and no cabinet mutations');

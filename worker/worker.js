@@ -146,6 +146,24 @@ const fleetPages = Object.freeze({home:'ホーム',inventory:'在庫・補充',s
 const fleetViewPath='/console-view/';
 const fleetShellPath='/console/';
 const fleetHome=fleetShellPath+'home';
+const laneProfilePath='/api/v1/lane-profile';
+// Operator display metadata only. Deliberately separate from the cabinet command queue.
+const laneProfileKey='pilot-ui-lane-M01-1-v1';
+const emptyLaneProfile=()=>({productName:null,capacity:null,revision:0});
+function cleanLaneProfile(v){
+ if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==3||
+  !Object.hasOwn(v,'productName')||!Object.hasOwn(v,'capacity')||
+  !Number.isSafeInteger(v.expectedRevision)||v.expectedRevision<0||v.expectedRevision>=Number.MAX_SAFE_INTEGER)return null;
+ let productName=v.productName;
+ if(productName!==null){
+  if(typeof productName!=='string'||productName.length>96||/[\x00-\x1f\x7f-\x9f]/u.test(productName))return null;
+  productName=productName.trim();
+  if(Array.from(productName).length>48)return null;
+  if(!productName)productName=null;
+ }
+ if(v.capacity!==null&&(!Number.isSafeInteger(v.capacity)||v.capacity<1||v.capacity>9999))return null;
+ return {productName,capacity:v.capacity,expectedRevision:v.expectedRevision};
+}
 function fleetPage(url,prefix){
  if(!url.pathname.startsWith(prefix))return null;
  const page=url.pathname.slice(prefix.length);
@@ -210,6 +228,28 @@ function fleetBroker(validateRelay){
    return payload;
  }
 }
+// The inventory iframe may request only this settings record, not another route.
+function fleetLaneProfileBridge(clean){
+ const frame=document.getElementById('fleet-console-view');
+ let busy=false;
+ window.addEventListener('message',async e=>{
+  const m=e.data;
+  if(e.source!==frame.contentWindow||e.origin!=='null'||m?.type!=='fleet-lane-profile-v1'||
+    !Number.isSafeInteger(m.id)||m.id<=0||!['read','save'].includes(m.action))return;
+  const reply=(status,data)=>{if(frame.contentWindow===e.source)e.source.postMessage({type:'fleet-lane-profile-result-v1',id:m.id,status,data},'*');};
+  if(busy){reply(429,{error:'settings_busy'});return;}
+  const write=m.action==='save', value=write?clean(m.value):null;
+  if(write&&!value){reply(400,{error:'invalid_profile'});return;}
+  busy=true;
+  try{
+   const opt={method:write?'POST':'GET',credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8500)};
+   if(write){opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify(value);}
+   const res=await fetch('/api/v1/lane-profile',opt);
+   reply(res.status,await res.json());
+  }catch{reply(0,{error:'network_error'});}
+  finally{busy=false;}
+ });
+}
 function fleetScreenCapture(){
  // This runs in the authenticated top-level shell, not in the opaque iframe.
  const el=id=>document.getElementById(id);
@@ -268,7 +308,8 @@ function fleetShell({page,mobile}){
  const chooser=page==='upload'?'':'<a href="'+fleetShellPath+page+(mobile?'':'?view=mobile')+'">'+(mobile?'PC表示':'スマホ表示')+'</a>';
  const screenControls=page==='devices'?'<div class="screen-tools"><dialog id="fleet-screen-dialog" aria-labelledby="fleet-screen-title"><div class="screen-head"><h2 id="fleet-screen-title">M-01のETV画面</h2><button id="fleet-screen-close" type="button" autofocus>閉じる</button></div><p id="fleet-screen-status" role="status">—</p><img id="fleet-screen-image" alt="撮影したM-01のETV画面" hidden><a id="fleet-screen-download" download="M-01-ETV.png" hidden>PNGを保存</a></dialog></div>':'';
  const screenScript=page==='devices'?'<script>('+fleetScreenCapture.toString()+')();</script>':'';
- const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}.screen-tools button,.screen-tools a{font:inherit;color:inherit;border:1px solid #b7b5ab;border-radius:.35rem;background:#fffefa;padding:.35rem .55rem}.screen-tools button:disabled{opacity:.6}.screen-tools dialog{color:#1f1e1d;border:1px solid #b7b5ab;border-radius:.6rem;padding:.9rem;max-width:min(900px,90vw);max-height:90vh;background:#f5f4ef}.screen-tools dialog::backdrop{background:#191b17a0}.screen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.screen-head h2{font-size:1.1rem;margin:0}.screen-tools img:not([hidden]){display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:0 auto .8rem}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav>'+screenControls+'<iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')('+typedRelay.toString()+');</script>'+screenScript+'</body></html>';
+ const profileScript=page==='inventory'?'<script>('+fleetLaneProfileBridge.toString()+')('+cleanLaneProfile.toString()+');</script>':'';
+ const text='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fleetPages[page]+' | Fleet Console</title><style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f5f4ef;color:#1f1e1d;font:14px system-ui}header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.5rem .85rem}header a,nav a{color:inherit;white-space:nowrap}nav{display:flex;gap:.35rem;overflow:auto;padding:0 .6rem .4rem}nav a{padding:.3rem .55rem;border:1px solid #b7b5ab;border-radius:.35rem;text-decoration:none}nav a[aria-current]{background:#242821;color:#fff}iframe{display:block;width:100%;flex:1;min-height:0;border:0}.pill{border:1px solid #87906b;border-radius:1em;padding:.1rem .45rem;font-size:.75rem}.grow{flex:1}.screen-tools button,.screen-tools a{font:inherit;color:inherit;border:1px solid #b7b5ab;border-radius:.35rem;background:#fffefa;padding:.35rem .55rem}.screen-tools button:disabled{opacity:.6}.screen-tools dialog{color:#1f1e1d;border:1px solid #b7b5ab;border-radius:.6rem;padding:.9rem;max-width:min(900px,90vw);max-height:90vh;background:#f5f4ef}.screen-tools dialog::backdrop{background:#191b17a0}.screen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.screen-head h2{font-size:1.1rem;margin:0}.screen-tools img:not([hidden]){display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:0 auto .8rem}</style></head><body><header><strong>Fleet Console</strong><span class="pill">管理者 · Cloudflare 試験運用</span><span class="grow"></span>'+chooser+'<a href="/logout">ログアウト</a></header><nav aria-label="Fleet Console">'+nav+'</nav>'+screenControls+'<iframe id="fleet-console-view" title="'+fleetPages[page]+'" sandbox="allow-scripts" src="'+fleetViewPath+page+mode+'"></iframe><script>('+fleetBroker.toString()+')('+typedRelay.toString()+');</script>'+screenScript+profileScript+'</body></html>';
  return new Response(text,{headers:headers('text/html; charset=utf-8',{'Content-Security-Policy':fleetShellPolicy})});
 }
 async function fleetView(req,env,{page,mobile}){
@@ -327,6 +368,12 @@ export default {async fetch(req,env){
   if(p.endsWith('/claim')&&!ct(req.headers.get('X-Fleet-Registration')||'',env.REG_CODE))return error(401,'device_login_required');
   return env.PILOT.getByName('test-cabinet-1').fetch(req);
  }
+ if(p===laneProfilePath&&(g==='GET'||g==='POST')){
+  if(!await v())return error(401,'login_required');
+  if(u.search)return error(404,'not_available');
+  if(g==='POST'&&(!origin()||!httpJSON(req)))return error(403,'origin_required');
+  return env.PILOT.getByName('test-cabinet-1').fetch(req);
+ }
  const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/config','/api/v1/screen.png'];
  const controls=Object.keys(relayRoutes);
  if(g==='GET'&&readers.includes(p)||g==='POST'&&controls.includes(p)){
@@ -346,6 +393,21 @@ export class PilotCabinet extends DurableObject {
  })}
  async fetch(req){
   const p=new URL(req.url).pathname, n=Date.now();
+  if(p===laneProfilePath){
+   if(req.method==='GET')return json(200,{ok:true,profile:await this.ctx.storage.get(laneProfileKey)||emptyLaneProfile()});
+   if(req.method!=='POST')return error(405,'method_not_allowed');
+   let patch;
+   try{patch=cleanLaneProfile(JSON.parse(await body(req,768)));}catch{return error(400,'invalid_profile');}
+   if(!patch)return error(400,'invalid_profile');
+   return this.ctx.storage.transaction(async tx=>{
+    const prev=await tx.get(laneProfileKey)||emptyLaneProfile();
+    if(prev.revision!==patch.expectedRevision)return json(409,{ok:false,error:'profile_changed'});
+    if(prev.capacity===patch.capacity&&prev.productName===patch.productName)return json(200,{ok:true,profile:prev});
+    const profile={productName:patch.productName,capacity:patch.capacity,revision:prev.revision+1};
+    await tx.put(laneProfileKey,profile);
+    return json(200,{ok:true,profile});
+   });
+  }
   if(p==='/device/v1/claim'||p==='/device/v1/messages'){
    let raw,b;try{raw=await body(req,p.endsWith('/claim')?3000:MAX_BODY);b=JSON.parse(raw)}catch{return error(400,'invalid_payload')}
    if(!b||typeof b!=='object')return error(400,'invalid_payload');

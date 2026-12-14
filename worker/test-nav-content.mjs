@@ -43,6 +43,26 @@ for(const [page,[h1,h2]] of Object.entries(pages)){
    assert.match(inside,/M-01 レーン1の管理在庫/);
    assert.match(inside,/容量未設定/);
    assert.match(inside,/補充を登録/);
+   assert.match(inside,/商品名・容量を設定/);
+   assert.match(inside,/lane-profile-save/);
+   assert.match(text,/fleet-lane-profile-v1/);
+   const bridge=[...text.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('function fleetLaneProfileBridge'));
+   const dsc=[],mreplies=[],owner={postMessage:(v)=>mreplies.push(v)},handler={};
+   runInNewContext(bridge,{document:{getElementById:()=>({contentWindow:owner})},window:{addEventListener:(t,f)=>handler[t]=f},AbortSignal,
+    fetch:async(path,opt)=>{dsc.push([path,opt]);return {status:200,json:async()=>({ok:true})};}});
+   const send=(source,origin,detail)=>handler.message({source,origin,data:{type:'fleet-lane-profile-v1',id:11,action:'save',value:{capacity:40,productName:'検証用',expectedRevision:0},...detail}});
+   await send({},'null',{});
+   await send(owner,'https://outside.invalid',{});
+   assert.equal(dsc.length,0);
+   await send(owner,'null',{value:{capacity:0,productName:'検証用',expectedRevision:0}});
+   assert.equal(mreplies.at(-1).status,400);
+   await send(owner,'null',{path:'/api/v1/stock'});
+   assert.equal(dsc.length,1);
+   assert.equal(dsc[0][0],'/api/v1/lane-profile');
+   assert.deepEqual(JSON.parse(dsc[0][1].body),{capacity:40,productName:'検証用',expectedRevision:0});
+   assert.equal(mreplies.at(-1).id,11);
+   assert.equal(mreplies.at(-1).status,200);
+
   }else assert.match(inside,/class="pn fl-pilot-panel/);
   assert.match(inside,/data:font\/woff2;base64,/);
   assert.match(inside,/data-fleet-nav="devices"/);
@@ -74,7 +94,7 @@ for(const [page,[h1,h2]] of Object.entries(pages)){
   const node=tag=>({tag,textContent:'',children:[],dataset:{},append(...xs){this.children.push(...xs);},replaceChildren(...xs){this.children=xs;}});
   const attention=page==='home'?node('div'):null;
   const d={querySelectorAll:s=>holders.get(s.match(/"([^"]+)"/)[1])||[],getElementById:id=>id==='pilot-attention'?attention:null,querySelector:()=>null,createElement:node};
-  runInNewContext([...inside.matchAll(/<script>([\s\S]+?)<\/script>/g)].at(-1)[1],{
+  runInNewContext([...inside.matchAll(/<script>([\s\S]+?)<\/script>/g)].find(x=>x[1].includes('function renderAttention'))[1],{
     document:d,window:{__fleetLive:{subscribe:f=>update=f}},Intl,Number
   });
   update(ready);
