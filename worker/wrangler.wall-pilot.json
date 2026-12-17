@@ -5,7 +5,20 @@
   "workers_dev": true,
   "preview_urls": false,
   "durable_objects": {
-    "bindings": [{"name": "PILOT", "class_name": "PilotCabinet"}]
+    "bindings": [
+      {
+        "name": "PILOT",
+        "class_name": "PilotCabinet"
+      }
+    ]
   },
-  "migrations": [{"tag": "wall-pilot-v1", "new_sqlite_classes": ["PilotCabinet"]}]
+  "migrations": [
+    {
+      "tag": "wall-pilot-v1",
+      "new_sqlite_classes": [
+        "PilotCabinet"
+      ]
+    }
+  ],
+  "keep_vars": true
 }
