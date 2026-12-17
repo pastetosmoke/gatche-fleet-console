@@ -3,7 +3,8 @@ import {readFileSync} from 'node:fs';
 import { generateKeyPairSync,sign,createHash } from 'node:crypto';
 const raw=readFileSync(new URL('./worker.js',import.meta.url),'utf8')
  .replace("import { DurableObject } from 'cloudflare:workers';","class DurableObject {constructor(c,e){this.ctx=c;this.env=e}}")
- .replace("import consoleHTML from './console-html.js';","const consoleHTML='<p>test console</p>'");
+ .replace("import consoleHTML from './console-html.js';","const consoleHTML='<p>test console</p>'")
+ .replace("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML='<p>test fleet</p>'");
 const {default: w,PilotCabinet}=await import('data:text/javascript;base64,'+Buffer.from(raw).toString('base64'));
 const m=new Map(), st={get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.set(k,structuredClone(v))};
 st.transaction=async f=>f(st);
@@ -14,9 +15,18 @@ const profileMap=new Map(),profileStorage={
 };
 profileStorage.transaction=async f=>f(profileStorage);
 const profileObject=new PilotCabinet({storage:profileStorage},cfg);
+const cabinets=new Map();
 cfg.PILOT={getByName:(name)=>{
  if(name==='test-cabinet-1')return d;
  if(name==='fleet-display-profile-m01-lane1')return profileObject;
+ if(/^fleet-v2:M-\d{2}$/.test(name)){
+  if(!cabinets.has(name)){
+   const store=new Map(), storage={get:async k=>structuredClone(store.get(k)),put:async(k,v)=>store.set(k,structuredClone(v))};
+   storage.transaction=async f=>f(storage);
+   cabinets.set(name,new PilotCabinet({storage},cfg));
+  }
+  return cabinets.get(name);
+ }
  throw Error('Unexpected object name: '+name);
 }};
 const origin='https://test.example';
@@ -24,11 +34,11 @@ const req=(path,init={})=>w.fetch(new Request(origin+path,init),cfg);
 const {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'});
 const pub=publicKey.export({format:'der',type:'spki'}).toString('base64');
 let i=0;
-function device(path,payload,key=privateKey,nonce=null){
+function device(path,payload,key=privateKey,nonce=null,reg=cfg.REG_CODE,extra={}){
  const s=JSON.stringify(payload),t=String(Date.now()),n=nonce||String(++i).padStart(32,'0');
  const hash=createHash('sha256').update(s).digest('hex');
  const proof=sign('sha256',Buffer.from(['fleet-pilot-v1','test.example',path,t,n,hash].join('\n')),key).toString('base64');
- return req(path,{method:'POST',headers:{'Content-Type':'application/json','X-Fleet-Time':t,'X-Fleet-Nonce':n,'X-Fleet-Signature':proof,'X-Fleet-Registration':cfg.REG_CODE},body:s});
+ return req(path,{method:'POST',headers:{'Content-Type':'application/json','X-Fleet-Time':t,'X-Fleet-Nonce':n,'X-Fleet-Signature':proof,'X-Fleet-Registration':reg,...extra},body:s});
 }
 const login=await req('/login',{method:'POST',headers:{Origin:origin},body:'password='+cfg.VIEW_SECRET});
 assert.equal(login.status,303);
@@ -277,3 +287,51 @@ assert.equal((await getProfile()).profile.revision,1);
 assert.equal((await saveProfile({productName:'',capacity:null,expectedRevision:1})).status,200);
 assert.deepEqual((await getProfile()).profile,{productName:null,capacity:null,revision:2});
 console.log('PASS: authenticated lane profile, same-origin saved display metadata, revisions, clearing, and no cabinet mutations');
+
+const admin=(path)=>req(path,{headers:{Cookie:auth}});
+const v2post=(p,b)=>req(p,{method:'POST',headers:{Cookie:auth,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(b)});
+const fleet=async()=> (await (await admin('/api/v2/fleet')).json()).machines;
+const list=Array.from({length:5},(_,i)=>{
+ const id='M-0'+(i+2), code=('new-'+id+'-').padEnd(40,String(i+2));
+ return {id,name:'筐体 '+id,store:i<2?'A':'B',enrollmentHash:createHash('sha256').update(code).digest('hex'),enrollmentUntil:new Date(Date.now()+300000).toISOString(),code,key:generateKeyPairSync('ec',{namedCurve:'P-256'})};
+});
+const cfgFleet=()=>JSON.stringify(list.map(({code,key,...row})=>row));
+cfg.FLEET_CABINETS=cfgFleet();
+assert.equal((await req('/fleet')).status,303);
+assert.equal((await req('/api/v2/fleet')).status,401);
+assert.equal((await admin('/fleet')).status,200);
+assert.equal(await (await admin('/internal/fleet-card')).status,404);
+assert.equal((await fleet()).filter(m=>m.state==='waiting').length,5);
+const [a2,a3]=list;
+const pubOf=r=>r.key.publicKey.export({format:'der',type:'spki'}).toString('base64');
+const path=(r,suffix)=>'/device/v2/'+r.id+'/'+suffix;
+assert.equal((await device(path(a2,'claim'),{pub:pubOf(a2)},a2.key.privateKey,null,'bogus',{'X-Fleet-Enroll-Allowed':'1'})).status,401);
+assert.equal((await device(path(a3,'claim'),{pub:pubOf(a2)},a2.key.privateKey,null,a2.code)).status,401);
+for (let i=0;i<list.length;i++) {
+ const r=list[i], signing=r.key.privateKey;
+ assert.equal((await device(path(r,'messages'),{state},signing)).status,401);
+ assert.equal((await device(path(r,'claim'),{pub:pubOf(r)},signing,null,r.code)).status,200);
+ assert.equal((await fleet()).find(m=>m.id===r.id).state,'waiting');
+ const local={connected:true,age:5,status:{ram:String(i+2).padStart(4,'0'),valid:15,display:'enabled',stock:i+1,counted:true,ip:'not shared'}};
+ const out=await device(path(r,'messages'),{state:local},signing);
+ assert.equal(out.status,200);assert.equal((await out.json()).command,null);
+ if(i===2||i===4){
+  const visible=(await fleet()).filter(m=>m.state==='online');
+  assert.equal(visible.length,i+2);
+  assert.deepEqual(visible.slice(1).map(m=>m.stock),Array.from({length:i+1},(_,j)=>j+1));
+  assert.ok(visible.every(m=>!('ip' in m)&&!('enrollmentHash' in m)));
+ }
+}
+assert.equal((await device(path(a3,'messages'),{state},a2.key.privateKey)).status,401);
+assert.equal((await v2post('/api/v2/fleet/M-02/stock',{stock:3})).status,404);
+assert.equal((await admin('/api/v2/fleet/M-02/screen.png')).status,404);
+list[0].enrollmentUntil=new Date(Date.now()-1000).toISOString();cfg.FLEET_CABINETS=cfgFleet();
+assert.equal((await device(path(a2,'claim'),{pub:pubOf(a2)},a2.key.privateKey,null,a2.code)).status,200);
+assert.equal((await device(path(a2,'claim'),{pub:pubOf(a3)},a3.key.privateKey,null,a2.code)).status,409);
+assert.equal((await device(path(a2,'messages'),{state:{...state,age:4999}},a2.key.privateKey)).status,200);
+const fixed=Date.now;
+try {const t=Date.now();Date.now=()=>t+6000;const m=(await fleet()).find(m=>m.id===a2.id);assert.equal(m.state,'stale');assert.equal(m.stock,null)}finally{Date.now=fixed}
+cfg.FLEET_CABINETS='broken';
+assert.equal((await admin('/api/v2/fleet')).status,503);
+assert.equal((await admin('/api/v1/status')).status,200);
+console.log('PASS: four/six signed cabinets, old route retained, stale/isolated telemetry, no v2 write or screen commands');

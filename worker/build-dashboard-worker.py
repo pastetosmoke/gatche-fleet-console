@@ -33,6 +33,7 @@ const embeddedFleetAssets = {fetch(request) {
 """
 for before,after in (
  ("import consoleHTML from './console-html.js';",packed),
+ ("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML = "+json.dumps((a.worker_dir/'fleet-readonly-html.js').read_text(encoding='utf-8').split('`',1)[1].rsplit('`',1)[0],ensure_ascii=False)+";\n"),
  ("const sourceAssets=env.ASSETS;","const sourceAssets=env.ASSETS??embeddedFleetAssets;"),
  ("return env.ASSETS?fleetShell(route):html(consoleHTML);","return fleetShell(route);"),
  ("   if(!env.ASSETS)return error(404,'not_available');\n",""),

@@ -34,11 +34,16 @@ final class FleetPilot {
     private volatile boolean running=true;
     private final URL base;
     private final String reg;
+    private final String devicePath;
+    private final String deviceAlias;
     private boolean claimed;
     private JSONObject result;
 
-    private FleetPilot(GachaService service, URL url, String code) {
-        svc=service;base=url;reg=code;p=svc.getSharedPreferences("fleet-pilot",0);
+    private FleetPilot(GachaService service, URL url, String code, String cabinet) {
+        svc=service;base=url;reg=code;
+        devicePath=cabinet==null?"/device/v1/":"/device/v2/"+cabinet+"/";
+        deviceAlias=cabinet==null?ALIAS:ALIAS+"-"+cabinet;
+        p=svc.getSharedPreferences("fleet-pilot",0);
         worker=new Thread(this::loop,"FleetPilot");
         worker.setDaemon(true);
         worker.start();
@@ -51,7 +56,12 @@ final class FleetPilot {
             if (!"https".equals(u.getProtocol())||!HOST.matcher(u.getHost()).matches()||
                 (u.getPort()!=-1&&u.getPort()!=443)||u.getUserInfo()!=null||u.getQuery()!=null||u.getRef()!=null||
                 !(u.getPath().isEmpty()||"/".equals(u.getPath()))||!PROOF.matcher(code).matches()) return null;
-            return new FleetPilot(app,u,code);
+            String cabinet=null;
+            if(c.has("cabinet")) {
+                cabinet=c.getString("cabinet");
+                if(!cabinet.matches("M-(?:0[2-9]|1[0-9]|2[0-4])"))return null;
+            }
+            return new FleetPilot(app,u,code,cabinet);
         } catch(Exception e) { return null; }
     }
 
@@ -60,9 +70,9 @@ final class FleetPilot {
     private KeyStore loadKeys() throws Exception {
         KeyStore k=KeyStore.getInstance("AndroidKeyStore");
         k.load(null);
-        if(!k.containsAlias(ALIAS)){
+        if(!k.containsAlias(deviceAlias)){
             KeyPairGenerator g=KeyPairGenerator.getInstance("EC","AndroidKeyStore");
-            g.initialize(new KeyGenParameterSpec.Builder(ALIAS,KeyProperties.PURPOSE_SIGN|KeyProperties.PURPOSE_VERIFY)
+            g.initialize(new KeyGenParameterSpec.Builder(deviceAlias,KeyProperties.PURPOSE_SIGN|KeyProperties.PURPOSE_VERIFY)
                     .setAlgorithmParameterSpec(new ECGenParameterSpec("secp256r1"))
                     .setDigests(KeyProperties.DIGEST_SHA256).build());
             g.generateKeyPair();
@@ -225,16 +235,16 @@ final class FleetPilot {
                 if(delay>0)Thread.sleep(delay);
                 if(!running)return;
                 KeyStore k=loadKeys();
-                PrivateKey priv=(PrivateKey)k.getKey(ALIAS,null);
+                PrivateKey priv=(PrivateKey)k.getKey(deviceAlias,null);
                 if(!claimed){
-                    String pk=b64(k.getCertificate(ALIAS).getPublicKey().getEncoded());
-                    claimed=push("/device/v1/claim",new JSONObject().put("pub",pk),priv,true).optBoolean("ok");
+                    String pk=b64(k.getCertificate(deviceAlias).getPublicKey().getEncoded());
+                    claimed=push(devicePath+"claim",new JSONObject().put("pub",pk),priv,true).optBoolean("ok");
                     if(!claimed)throw new IOException("enrollment failed");
                 }
                 JSONObject msg=new JSONObject().put("state",state());
                 if(result!=null)msg.put("result",result);
                 long started=SystemClock.elapsedRealtime();
-                JSONObject response=push("/device/v1/messages",msg,priv,false);
+                JSONObject response=push(devicePath+"messages",msg,priv,false);
                 result=null;
                 JSONObject cmd=response.optJSONObject("command");
                 if(cmd!=null)result=apply(cmd,response.optLong("serverTime"),started);

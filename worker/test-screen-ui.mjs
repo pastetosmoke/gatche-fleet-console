@@ -4,7 +4,8 @@ import {runInNewContext} from 'node:vm';
 
 const raw=readFileSync(new URL('./worker.js',import.meta.url),'utf8')
   .replace("import { DurableObject } from 'cloudflare:workers';","class DurableObject {}")
-  .replace("import consoleHTML from './console-html.js';","const consoleHTML='base';");
+  .replace("import consoleHTML from './console-html.js';","const consoleHTML='base';")
+  .replace("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML='fleet';");
 const {default: worker}=await import('data:text/javascript;base64,'+Buffer.from(raw).toString('base64'));
 const origin='https://fixture.invalid';
 const cfg={
