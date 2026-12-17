@@ -44,3 +44,8 @@ QRは短時間かつ使い切り。QRに恒久鍵は含みません。閲覧／�
 - 管理APIは公開しません。登録と操作はブラウザー内だけで模擬し、実機・本番在庫・既存のWorkerとは分離しています。登録QRは同じブラウザープロファイル用で、別スマホと端末を登録する本番用ではありません。実際の店舗名・端末識別子は使わないでください。
 - Workerは期限をUTCで設定し、期限以降はHTML・静的ファイル・状態確認にHTTP 410を返します。期限を未設定・無効にした場合も非公開です。公開中・期限後の配信経路は `FLEET_BROWSER_MODE=preview node browser-multi.mjs` でローカル試験できます。
 - 新たに公開し直す際は承認された日時を明示してください。自動で期限を延長しません。
+
+### 公開済みのバージョン
+- [Cloudflare Pages 検証版](https://gacha-fleet-multicabinet-preview.pages.dev/console) ／ [在庫管理画面](https://gacha-fleet-multicabinet-preview.pages.dev/inventory)
+- 公開終了：2027-01-17 16:50 JST（2027-01-17T07:50:00Z）。この時刻は、Pagesにアップロードした配信コードに固定しています。
+- Pages用には `PREVIEW_PUBLIC_UNTIL=2027-01-17T07:50:00Z node preview/build.mjs` を実行し、`preview-dist` の中身をzip直下に入れます。管理画面から直接アップロードした方式です。 `_worker.js` と `_routes.json` を外さないでください。Workers用静的アセットと混在させないよう、出力がない新しい作業フォルダーでビルドしてください。

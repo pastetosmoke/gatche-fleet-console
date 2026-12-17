@@ -14,3 +14,13 @@ let html=src.replace('<script src="/app.js" defer>','<script src="/preview-clien
 if(html===src||!html.includes('ブラウザー内デモ'))throw Error('Preview page did not update');
 await writeFile(resolve(out,'index.html'),html);
 await build({entryPoints:['preview/client.mjs'],bundle:true,platform:'browser',outfile:resolve(out,'preview-client.js'),alias:{'node:crypto':resolve('preview/crypto.mjs')},legalComments:'eof'});
+
+const until=process.env.PREVIEW_PUBLIC_UNTIL;
+if(until!==undefined){
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(until)||!Number.isFinite(Date.parse(until)))throw Error('Use an explicit UTC publication deadline.');
+ const worker=await readFile('preview/worker.mjs','utf8');
+ const bundle=worker.replace('export default {async fetch','const previewWorker={async fetch');
+ if(bundle===worker)throw Error('Missing Pages worker entry point');
+ await writeFile(resolve(out,'_worker.js'),bundle+'\nexport default {fetch(req,env){return previewWorker.fetch(req,{ASSETS:env.ASSETS,PUBLIC_UNTIL:'+JSON.stringify(until)+'});}};\n');
+ await writeFile(resolve(out,'_routes.json'),JSON.stringify({version:1,include:['/*'],exclude:[]})+'\n');
+}
