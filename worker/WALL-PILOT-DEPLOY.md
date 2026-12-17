@@ -1,0 +1,11 @@
+# 連屏・実機1台の隔離試験
+- ブランチ: wall-single-cabinet-staging
+- アプリ名: gatche-fleet-console（本番 gacha-fleet-test-65bfab93ab とは別）
+- Root directory: worker
+- Build command: 空欄
+- Deploy command: npx wrangler@4.175.0 deploy --config wrangler.wall-pilot.json
+- 他のブランチのビルドは無効にする。本番ブランチやWorkerにこの構成を指さない。
+- Workerランタイム側に VIEW_SECRET と REG_CODE（別々の32〜96文字のランダムなシークレット）および PILOT_EXPIRES（試験終了のUTC ISO時刻）を設定する。ビルド変数やGitに入れない。
+- /healthz が 200 を返すまで機体登録しない。503 は未設定または期限切れ。
+- 実機はM-02のみ許可。M-03〜M-07は2×3レイアウトの仮想枠。販売・在庫・カメラ・本番機のAPIは公開しない。動画は3秒の合成検証素材に固定し、R2の課金設定や本番動画は使わない。
+- 実機の登録・割り当て・表示が確認できたら、検証用接続だけを外す。常設R2の検証や複数実機の同期を済ませたことにはならない。
