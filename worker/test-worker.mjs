@@ -325,6 +325,14 @@ for (let i=0;i<list.length;i++) {
 assert.equal((await device(path(a3,'messages'),{state},a2.key.privateKey)).status,401);
 assert.equal((await v2post('/api/v2/fleet/M-02/stock',{stock:3})).status,404);
 assert.equal((await admin('/api/v2/fleet/M-02/screen.png')).status,404);
+const stateForV2={connected:true,age:0,status:{ram:'0002',valid:15,display:'enabled',stock:2,counted:true}};
+const readV2=async()=> (await fleet()).find(m=>m.id===a2.id);
+assert.equal((await device(path(a2,'messages'),{state:{...stateForV2,connected:false}},a2.key.privateKey)).status,200);
+assert.deepEqual([ (await readV2()).state, (await readV2()).stock, (await readV2()).ram ],['stale',null,null]);
+assert.equal((await device(path(a2,'messages'),{state:{...stateForV2,status:{...stateForV2.status,counted:false,display:'disabled'}}},a2.key.privateKey)).status,200);
+assert.deepEqual([ (await readV2()).state, (await readV2()).stock, (await readV2()).ram ],['online',null,null]);
+assert.equal((await device(path(a2,'messages'),{state:stateForV2},a2.key.privateKey)).status,200);
+assert.deepEqual([ (await readV2()).stock, (await readV2()).ram ],[2,'0002']);
 list[0].enrollmentUntil=new Date(Date.now()-1000).toISOString();cfg.FLEET_CABINETS=cfgFleet();
 assert.equal((await device(path(a2,'claim'),{pub:pubOf(a2)},a2.key.privateKey,null,a2.code)).status,200);
 assert.equal((await device(path(a2,'claim'),{pub:pubOf(a3)},a3.key.privateKey,null,a2.code)).status,409);

@@ -36,11 +36,13 @@ final class FleetPilot {
     private final String reg;
     private final String devicePath;
     private final String deviceAlias;
+    private final boolean readOnly;
     private boolean claimed;
     private JSONObject result;
 
     private FleetPilot(GachaService service, URL url, String code, String cabinet) {
         svc=service;base=url;reg=code;
+        readOnly=cabinet!=null;
         devicePath=cabinet==null?"/device/v1/":"/device/v2/"+cabinet+"/";
         deviceAlias=cabinet==null?ALIAS:ALIAS+"-"+cabinet;
         p=svc.getSharedPreferences("fleet-pilot",0);
@@ -126,6 +128,15 @@ final class FleetPilot {
         long age=s.optLong("statusAgeMs",-1);
         boolean valid=st!=null&&age>=0&&age<5000;
         out.put("connected",valid).put("age",age);
+        if(readOnly){
+            if(valid){
+                JSONObject data=new JSONObject();
+                for(String k:new String[]{"fw","stock","counted","display","ram","valid","boot","mono"})
+                    if(st.has(k))data.put(k,st.get(k));
+                out.put("status",data);
+            }
+            return out;
+        }
         out.put("capabilities",new JSONObject().put("hidAuto",valid&&svc.fleetHidAutoCapable())
             .put("stock",valid&&svc.fleetCommandCapable("stock")).put("pause",valid&&svc.fleetCommandCapable("pause"))
             .put("done",valid&&svc.fleetCommandCapable("done")).put("events",true).put("configRead",valid));
@@ -198,6 +209,8 @@ final class FleetPilot {
         return ETV.matcher(new String(osRead("dumpsys window windows",600000),StandardCharsets.UTF_8)).find();
     }
     private JSONObject apply(JSONObject c,long serverTime,long requestStarted)throws Exception{
+        // Additional cabinets never execute cloud commands, even if a server sends one.
+        if(readOnly)return null;
         String id=c.optString("id"), kind=c.optString("kind");
         if(!COMMAND_ID.matcher(id).matches())return null;
         JSONObject r=new JSONObject().put("id",id);
@@ -246,8 +259,10 @@ final class FleetPilot {
                 long started=SystemClock.elapsedRealtime();
                 JSONObject response=push(devicePath+"messages",msg,priv,false);
                 result=null;
-                JSONObject cmd=response.optJSONObject("command");
-                if(cmd!=null)result=apply(cmd,response.optLong("serverTime"),started);
+                if(!readOnly){
+                    JSONObject cmd=response.optJSONObject("command");
+                    if(cmd!=null)result=apply(cmd,response.optLong("serverTime"),started);
+                }
                 delay=result!=null?250:4000;
             }catch(InterruptedException e){if(!running)return;delay=12000;}
              catch(Exception e){delay=12000;}

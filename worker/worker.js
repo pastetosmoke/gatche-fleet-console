@@ -485,12 +485,18 @@ export class PilotCabinet extends DurableObject {
    const old=await this.ctx.storage.get(STATE);
    const nonce=await verify(req,old?.pub,raw,n);
    if(!nonce)return error(401,'bad_device_proof');
-   const shot=b.result?.result==='screen_captured'?png(b.result.png||''):null;
+   const shot=!v2&&b.result?.result==='screen_captured'?png(b.result.png||''):null;
    const r=await this.tx(s=>{
     if(s.pub!==old.pub)return{code:401};
     s.seen=(s.seen||[]).filter(x=>n-x[1]<=120000);
     if(s.seen.some(x=>x[0]===nonce)||s.seen.length>=100)return{code:409};
-    s.seen.push([nonce,n]);s.received=n;s.snapshot=snapshot(b.state);
+    s.seen.push([nonce,n]);s.received=n;
+    if(v2){
+     const state=b.state;
+     s.snapshot=snapshot({connected:state?.connected,age:state?.age,
+      status:state?.status&&typeof state.status==='object'
+        ?subset(state.status,['fw','stock','counted','display','ram','valid','boot','mono']):null});
+    }else s.snapshot=snapshot(b.state);
     // The v2 rollout is read-only. No remote command may be delivered to new cabinets yet.
     if(v2)return {code:200,write:true,cmd:null,screenId:null};
     let screenId=null;
