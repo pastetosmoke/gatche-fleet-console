@@ -1,6 +1,6 @@
 # 連屏・実機1台の隔離試験
 - ブランチ: wall-single-cabinet-staging
-- アプリ名: gatche-fleet-console（本番 gacha-fleet-test-65bfab93ab とは別）
+- アプリ名: gacha-wall-cabinet-staging（本番 gacha-fleet-test-65bfab93ab とは別）
 - Root directory: worker
 - Build command: 空欄
 - Deploy command: npx wrangler@4.175.0 deploy --config wrangler.wall-pilot.json
