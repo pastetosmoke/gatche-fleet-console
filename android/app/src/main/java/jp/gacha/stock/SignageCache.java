@@ -13,7 +13,7 @@ final class SignageCache {
     private final String cabinet;
 
     SignageCache(File privateDirectory, String cabinet) throws IOException {
-        if (cabinet == null || !cabinet.matches("M-(?:0[1-9]|1[0-9]|2[0-4])"))
+        if (cabinet == null || !cabinet.matches("M-(?:0[1-9]|[1-9]\\d{1,3})"))
             throw new IllegalArgumentException("cabinet ID");
         this.cabinet = cabinet;
         root = new File(privateDirectory, cabinet);

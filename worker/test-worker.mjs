@@ -15,11 +15,12 @@ const profileMap=new Map(),profileStorage={
 };
 profileStorage.transaction=async f=>f(profileStorage);
 const profileObject=new PilotCabinet({storage:profileStorage},cfg);
-const cabinets=new Map();
+const cabinets=new Map(), requestedCabinets=[];
 cfg.PILOT={getByName:(name)=>{
+ requestedCabinets.push(name);
  if(name==='test-cabinet-1')return d;
  if(name==='fleet-display-profile-m01-lane1')return profileObject;
- if(/^fleet-v2:M-\d{2}$/.test(name)){
+ if(/^fleet-v2:M-\d{2,4}$/.test(name)){
   if(!cabinets.has(name)){
    const store=new Map(), storage={get:async k=>structuredClone(store.get(k)),put:async(k,v)=>store.set(k,structuredClone(v))};
    storage.transaction=async f=>f(storage);
@@ -343,3 +344,33 @@ cfg.FLEET_CABINETS='broken';
 assert.equal((await admin('/api/v2/fleet')).status,503);
 assert.equal((await admin('/api/v1/status')).status,200);
 console.log('PASS: four/six signed cabinets, old route retained, stale/isolated telemetry, no v2 write or screen commands');
+
+const large=Array.from({length:63},(_,i)=>{
+ const id='M-'+String(i===62?100:i+2).padStart(2,'0');
+ const code='enrollment-for-scaled-fleet-'+id;
+ return {id,name:'筐体 '+id,store:i<29?'西店':'東店',enrollmentHash:createHash('sha256').update(code).digest('hex'),enrollmentUntil:new Date(Date.now()+290000).toISOString(),code};
+});
+for(let i=0;i<3;i++)cfg[i===0?'FLEET_CABINETS':'FLEET_CABINETS_'+(i+1)]=JSON.stringify(large.slice(i*21,(i+1)*21).map(({code,...r})=>r));
+requestedCabinets.length=0;
+const firstPage=await (await admin('/api/v2/fleet')).json();
+assert.deepEqual([firstPage.total,firstPage.machines.length,firstPage.pages],[64,24,3]);
+assert.equal(new Set(requestedCabinets).size,24);
+assert.equal(requestedCabinets.length,24);
+const targets=firstPage.stores;
+assert.ok(targets.includes('東店')&&targets.includes('西店'));
+const storePage=await (await admin('/api/v2/fleet?page=2&store='+encodeURIComponent('東店'))).json();
+assert.equal(storePage.matched,34);
+assert.equal(storePage.machines.length,10);
+assert.ok(storePage.machines.every(r=>r.store==='東店'));
+assert.equal(new Set([...firstPage.machines,...storePage.machines].map(m=>m.id)).size,34);
+const last=large.at(-1); const k=generateKeyPairSync('ec',{namedCurve:'P-256'});
+assert.equal((await device(path(last,'claim'),{pub:pubOf({key:k})},k.privateKey,null,last.code)).status,200);
+assert.equal((await device(path(last,'messages'),{state:{connected:true,age:0,status:{ram:'0100',stock:7,counted:true,display:'enabled',valid:15}}},k.privateKey)).status,200);
+const page3=await (await admin('/api/v2/fleet?page=3')).json();
+assert.equal(page3.machines.length,16);
+assert.deepEqual(page3.machines.at(-1),{id:'M-100',store:'東店',name:'筐体 M-100',state:'online',stock:7,ram:'0100'});
+assert.equal((await admin('/api/v2/fleet?page=0')).status,400);
+cfg.FLEET_CABINETS_4=JSON.stringify([(({code,...r})=>r)(last)]);
+assert.equal((await admin('/api/v2/fleet?page=1')).status,503);
+assert.equal((await admin('/api/v1/status')).status,200);
+console.log('PASS: 64 configured cabinets, paged reads only, store filter across pages, M-100 signed enrollment, duplicate rejected across shards');

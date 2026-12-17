@@ -331,17 +331,24 @@ async function fleetView(req,env,{page,mobile}){
 }
 
 async function hasSecrets(env){return tokenRE.test(env.VIEW_SECRET||'')&&tokenRE.test(env.REG_CODE||'')&&!ct(env.VIEW_SECRET,env.REG_CODE)}
-const cabinetIdRE=/^M-(?:0[2-9]|1[0-9]|2[0-4])$/;
+const cabinetIdRE=/^M-(?:0[2-9]|[1-9]\d{1,3})$/;
+const FLEET_PAGE_SIZE=24,FLEET_TRIAL_LIMIT=256,FLEET_SHARDS=24;
+
 const legacy={id:'M-01',store:'既設',name:'1号機'};
 const cabinetName=id=>id===legacy.id?'test-cabinet-1':'fleet-v2:'+id;
-function configuredFleet(s){
- if(!s)return [];
+function configuredFleet(env){
  try{
-  const rows=JSON.parse(s);
-  if(!Array.isArray(rows)||rows.length>23)return null;
+  const rows=[];
+  for(let i=1;i<=FLEET_SHARDS;i++){
+   const raw=env[i===1?'FLEET_CABINETS':'FLEET_CABINETS_'+i];
+   if(raw===undefined||raw===null||raw==='')continue;
+   const slice=JSON.parse(raw);
+   if(!Array.isArray(slice)||rows.length+slice.length>=FLEET_TRIAL_LIMIT)return null;
+   rows.push(...slice);
+  }
   const found=new Set(), hashes=new Set();
   for(const r of rows){
-   if(!r||!cabinetIdRE.test(r.id)||found.has(r.id)||hashes.has(r.enrollmentHash)||!['name','store'].every(k=>typeof r[k]==='string'&&r[k].trim()&&r[k].length<=48&&!/[\u0000-\u001f]/.test(r[k]))||!/^[a-f0-9]{64}$/.test(r.enrollmentHash||'')||typeof r.enrollmentUntil!=='string'||!Number.isFinite(Date.parse(r.enrollmentUntil)))return null;
+   if(!r||typeof r.id!=='string'||!cabinetIdRE.test(r.id)||found.has(r.id)||hashes.has(r.enrollmentHash)||!['name','store'].every(k=>typeof r[k]==='string'&&r[k].trim()&&r[k].length<=48&&!/[\u0000-\u001f]/.test(r[k]))||!/^[a-f0-9]{64}$/.test(r.enrollmentHash||'')||typeof r.enrollmentUntil!=='string'||!Number.isFinite(Date.parse(r.enrollmentUntil)))return null;
    found.add(r.id);hashes.add(r.enrollmentHash);
   }
   return rows;
@@ -398,22 +405,33 @@ export default {async fetch(req,env){
  }
  if((p==='/fleet'||p==='/api/v2/fleet')&&g==='GET'){
   if(!await v())return p==='/fleet'?redirect('/login'):error(401,'login_required');
-  const rows=configuredFleet(env.FLEET_CABINETS);
+  const rows=configuredFleet(env);
   if(!rows)return error(503,'fleet_config_invalid');
   if(p==='/fleet')return html(fleetHTML);
-  const machines=await Promise.all([legacy,...rows].map(async r=>{
+  const store=u.searchParams.get('store')||'';
+  const rawPage=u.searchParams.get('page')??'1';
+  if(store.length>48||/[\u0000-\u001f]/.test(store)||!/^\d{1,5}$/.test(rawPage)||+rawPage<1)return error(400,'invalid_filter');
+  const configured=[legacy,...rows].sort((a,b)=>Number(a.id.slice(2))-Number(b.id.slice(2)));
+  const stores=[...new Set(configured.map(r=>r.store))].sort((a,b)=>a.localeCompare(b,'ja'));
+  const matches=configured.filter(x=>!store||x.store===store);
+  const pages=Math.max(1,Math.ceil(matches.length/FLEET_PAGE_SIZE));
+  const page=Math.min(+rawPage,pages),start=(page-1)*FLEET_PAGE_SIZE;
+  const selected=matches.slice(start,start+FLEET_PAGE_SIZE);
+  const fetchCard=async r=>{
    try{
     const reply=await env.PILOT.getByName(cabinetName(r.id)).fetch(new Request(u.origin+'/internal/fleet-card'));
     if(!reply.ok)return safeFleetCard(r,'unavailable');
     const {state,status}=await reply.json();
     return safeFleetCard(r,state,status);
    }catch{return safeFleetCard(r,'unavailable')}
-  }));
-  return json(200,{machines});
+  };
+  const machines=[];
+  for(let i=0;i<selected.length;i+=6)machines.push(...await Promise.all(selected.slice(i,i+6).map(fetchCard)));
+  return json(200,{machines,stores,total:configured.length,matched:matches.length,page,pages});
  }
- const scoped=/^\/device\/v2\/(M-\d{2})\/(claim|messages)$/.exec(p);
+ const scoped=/^\/device\/v2\/(M-\d{2,4})\/(claim|messages)$/.exec(p);
  if(g==='POST'&&scoped&&!u.search&&httpJSON(req)){
-  const row=configuredFleet(env.FLEET_CABINETS)?.find(x=>x.id===scoped[1]);
+  const row=configuredFleet(env)?.find(x=>x.id===scoped[1]);
   if(!row)return error(404,'not_available');
   const h=new Headers(req.headers);
   // Never forward caller-supplied validation results.
@@ -467,7 +485,7 @@ export class PilotCabinet extends DurableObject {
    if(!s.snapshot?.status||age+s.snapshot.statusAgeMs>=5000)return json(200,{state:'stale'});
    return json(200,{state:'online',status:s.snapshot.status});
   }
-  const v2=/^\/device\/v2\/M-\d{2}\/(?:claim|messages)$/.test(p);
+  const v2=/^\/device\/v2\/M-\d{2,4}\/(?:claim|messages)$/.test(p);
   if(v2||p==='/device/v1/claim'||p==='/device/v1/messages'){
    let raw,b;try{raw=await body(req,p.endsWith('/claim')?3000:MAX_BODY);b=JSON.parse(raw)}catch{return error(400,'invalid_payload')}
    if(!b||typeof b!=='object')return error(400,'invalid_payload');

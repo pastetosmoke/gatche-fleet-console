@@ -61,7 +61,7 @@ final class FleetPilot {
             String cabinet=null;
             if(c.has("cabinet")) {
                 cabinet=c.getString("cabinet");
-                if(!cabinet.matches("M-(?:0[2-9]|1[0-9]|2[0-4])"))return null;
+                if(!cabinet.matches("M-(?:0[2-9]|[1-9]\\d{1,3})"))return null;
             }
             return new FleetPilot(app,u,code,cabinet);
         } catch(Exception e) { return null; }
