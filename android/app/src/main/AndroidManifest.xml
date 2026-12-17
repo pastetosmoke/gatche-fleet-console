@@ -41,6 +41,8 @@
                 android:resource="@xml/device_filter" />
         </activity>
 
+        <activity android:name=".StorefrontActivity" android:exported="false" />
+
         <service
             android:name=".GachaService"
             android:exported="false"

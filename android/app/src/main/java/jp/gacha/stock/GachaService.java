@@ -59,6 +59,7 @@ public class GachaService extends Service implements EspLink.Listener {
     private long lastPermissionAsk;
 
     private final Object lock = new Object();
+    private final StorefrontState storefront=new StorefrontState();
     private JSONObject lastStatus;
     private JSONObject lastHello;
     private long lastStatusAt;
@@ -169,6 +170,7 @@ public class GachaService extends Service implements EspLink.Listener {
         if (d == null) {
             synchronized (lock) {
                 fleetStatusElapsed = -1;
+                storefront.reset();
                 if (link.isOpen()) link.close();
             }
             setLinkState("ESPが見つかりません（USBを確認）");
@@ -193,6 +195,7 @@ public class GachaService extends Service implements EspLink.Listener {
         String err;
         synchronized (lock) {
             fleetStatusElapsed = -1;
+            storefront.reset();
             err = link.open(d);
         }
         if (err != null) setLinkState(err);
@@ -211,7 +214,13 @@ public class GachaService extends Service implements EspLink.Listener {
         String t = j.optString("t");
         long now = System.currentTimeMillis();
         if ("st".equals(t)) {
-            synchronized (lock) { lastStatus = j; lastStatusAt = now; fleetStatusElapsed = android.os.SystemClock.elapsedRealtime(); }
+            synchronized (lock) {
+                lastStatus = j; lastStatusAt = now; fleetStatusElapsed = android.os.SystemClock.elapsedRealtime();
+                boolean blocked=!j.optBoolean("storage") || j.optBoolean("paused",true) || j.optBoolean("menu",true)
+                        || j.optBoolean("audit",true) || j.optBoolean("reconcile",true) || !j.optBoolean("gate");
+                storefront.status(fleetStatusElapsed,j.optLong("boot",-1),j.optString("sale"),
+                        j.optBoolean("ready") && j.optBoolean("counted"),j.optBoolean("pending",true),blocked);
+            }
             return;
         }
         if ("hello".equals(t)) { onHello(j, now); return; }
@@ -225,6 +234,10 @@ public class GachaService extends Service implements EspLink.Listener {
             try { j.put("phone", now); } catch (Exception ignored) { }
             addEvent(j);
             if ("ev".equals(t)) {
+                synchronized(lock) {
+                    storefront.event(android.os.SystemClock.elapsedRealtime(),j.optLong("boot",-1),j.optLong("seq",-1),
+                            j.optString("ev"),j.optString("detail"));
+                }
                 final JSONObject ev = j;
                 main.post(() -> EtvBridge.onEvent(this, ev));
                 postWebhook(ev);
@@ -342,6 +355,12 @@ public class GachaService extends Service implements EspLink.Listener {
     }
 
     // ---------------------------------------------------------------- state for UI / web
+    StorefrontState.View storefrontView() {
+        synchronized(lock) {
+            return link.isOpen()?storefront.view(android.os.SystemClock.elapsedRealtime()):StorefrontState.View.UNKNOWN;
+        }
+    }
+
     public JSONObject snapshot() {
         JSONObject o = new JSONObject();
         try {
