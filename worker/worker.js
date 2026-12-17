@@ -1,6 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import consoleHTML from './console-html.js';
 import fleetHTML from './fleet-readonly-html.js';
+import wallAdminHTML from './wall-admin-html.js';
+import wallQr from './wall-qr.js';
 const enc=new TextEncoder(), STATE='pilot-v1';
 const MAX_SNAP=2_000_000, MAX_BODY=2_700_000;
 const COOKIE='__Host-gacha_pilot';
@@ -354,6 +356,102 @@ function configuredFleet(env){
   return rows;
  }catch{return null;}
 }
+
+// A single isolated Durable Object publishes a group atomically; it never stores keys or media.
+const wallPath='/api/v2/signage', wallPlanPath='/internal/wall/plan', wallPlanKey='wall-plan-v1';
+const wallObject='fleet-wall-controller-v1', wallMax=64*1024*1024;
+const wallEffectsPath='/internal/wall/effects',wallEffectsKey='wall-effects-v1';
+const effectKinds=['paymentApproved','dispensing'];
+const wallHash=/^[a-f0-9]{64}$/;
+const wallMediaPrefix='fleet-wall/v1/';
+function wallDo(env){return env.PILOT.getByName(wallObject)}
+function cleanWall(b,configured,n){
+ if(!b||typeof b!=='object'||!wallHash.test(b.sha256||'')||!Number.isSafeInteger(b.epochMs)||b.epochMs<n+15000||b.epochMs>n+86400000||
+   !Number.isSafeInteger(b.durationMs)||b.durationMs<1000||b.durationMs>3600000||!Array.isArray(b.members)||!b.members.length||b.members.length>24||
+   !Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<0)return null;
+ const roster=new Set(configured.map(x=>x.id)),ids=new Set(),tiles=new Set();
+ const {cols,rows}=b.members[0]||{};
+ if(!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||cols>8||rows<1||rows>8||cols*rows!==b.members.length)return null;
+ const members=[];
+ for(const x of b.members){
+  if(!x||!roster.has(x.id)||ids.has(x.id)||x.cols!==cols||x.rows!==rows||!Number.isInteger(x.col)||!Number.isInteger(x.row)||x.col<0||x.col>=cols||x.row<0||x.row>=rows)return null;
+  const tile=x.row*cols+x.col;if(tiles.has(tile))return null;
+  tiles.add(tile);ids.add(x.id);members.push({id:x.id,cols,rows,col:x.col,row:x.row});
+ }
+ return {sha256:b.sha256,epochMs:b.epochMs,durationMs:b.durationMs,expectedRevision:b.expectedRevision,members};
+}
+function cleanEffect(b,configured){
+ if(!b||!effectKinds.includes(b.kind)||!Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<0)return null;
+ if(b.sha256===null)return {kind:b.kind,sha256:null,expectedRevision:b.expectedRevision};
+ if(!wallHash.test(b.sha256||'')||!Number.isSafeInteger(b.durationMs)||b.durationMs<100||b.durationMs>120000||
+    !Array.isArray(b.members)||!b.members.length||b.members.length>=FLEET_TRIAL_LIMIT)return null;
+ const roster=new Set(configured.map(x=>x.id)), ids=new Set(b.members);
+ if(ids.size!==b.members.length||!b.members.every(x=>typeof x==='string'&&roster.has(x)))return null;
+ return {kind:b.kind,sha256:b.sha256,durationMs:b.durationMs,members:[...ids],expectedRevision:b.expectedRevision};
+}
+async function wallCurrent(env,origin,id){
+ const r=await wallDo(env).fetch(new Request(origin+wallPlanPath));if(!r.ok)throw Error('wall_plan');
+ const {plan,effects: effectPlans}=await r.json(), m=plan?.members?.find(x=>x.id===id);
+ const mediaPath=sha=>'/device/v2/'+id+'/media/'+sha;
+ let signage=null;
+ if(m){
+  const {revision,sha256,bytes,epochMs,durationMs}=plan;
+  signage={cabinet:id,revision,sha256,bytes,epochMs,durationMs,cols:m.cols,rows:m.rows,col:m.col,row:m.row,downloadPath:mediaPath(sha256)};
+ }
+ const effects={paymentApproved:null,dispensing:null};
+ for(const kind of effectKinds){
+  const effect=effectPlans?.[kind];
+  if(!effect?.sha256||!effect.members?.includes(id))continue;
+  const {revision,sha256,bytes,durationMs}=effect;
+  effects[kind]={cabinet:id,revision,sha256,bytes,durationMs,downloadPath:mediaPath(sha256)};
+ }
+ return {signage,effects};
+}
+async function wallUpload(req,env){
+ if((req.headers.get('Content-Type')||'').toLowerCase().trim()!=='video/mp4')return error(415,'mp4_required');
+ const rawSize=req.headers.get('Content-Length');
+ if(!rawSize||!/^\d{1,8}$/.test(rawSize)||+rawSize<16||+rawSize>wallMax)return error(413,'media_size');
+ const n=+rawSize, reader=req.body?.getReader();if(!reader)return error(400,'bad_media');
+ const claimed=req.headers.get('X-Wall-SHA256');
+ if(claimed!==null&&!wallHash.test(claimed)){await reader.cancel();return error(400,'checksum_invalid')}
+ if(n>1048576&&!claimed){await reader.cancel();return error(400,'checksum_required')}
+ if(claimed){
+  // Check just the header before streaming; R2 verifies SHA-256 on the complete object.
+  const chunks=[], prefix=new Uint8Array(8);let seen=0;
+  while(seen<8){
+   const d=await reader.read();if(d.done||seen+d.value.byteLength>n){await reader.cancel();return error(400,'media_size')}
+   prefix.set(d.value.subarray(0,8-seen),seen);chunks.push(d.value);seen+=d.value.byteLength;
+  }
+  if(String.fromCharCode(...prefix.subarray(4,8))!=='ftyp'){await reader.cancel();return error(400,'mp4_required')}
+  const stream=new ReadableStream({
+   async pull(c){
+    if(chunks.length){c.enqueue(chunks.shift());return}
+    const next=await reader.read();if(next.done){c.close();return} c.enqueue(next.value);
+   },
+   cancel(reason){return reader.cancel(reason)}
+  });
+  const fixed=new FixedLengthStream(n);
+  try{
+   const [written]=await Promise.all([
+    env.WALL_MEDIA.put(wallMediaPrefix+claimed,fixed.readable,{sha256:claimed,httpMetadata:{contentType:'video/mp4'}}),
+    stream.pipeTo(fixed.writable)
+   ]);
+   if(!written||written.size!==n)return error(400,'upload_verification_failed');
+   return json(201,{sha256:claimed,bytes:n});
+  }catch{return error(400,'upload_verification_failed')}
+ }
+ const all=new Uint8Array(n);
+ let offset=0;
+ while(true){
+  const d=await reader.read();if(d.done)break;
+  if(offset+d.value.length>n){await reader.cancel();return error(413,'media_size')}
+  all.set(d.value,offset);offset+=d.value.length;
+ }
+ if(offset!==n||String.fromCharCode(...all.subarray(4,8))!=='ftyp')return error(400,'mp4_required');
+ const hash=hex(await crypto.subtle.digest('SHA-256',all));
+ await env.WALL_MEDIA.put(wallMediaPrefix+hash,all,{sha256:hash,httpMetadata:{contentType:'video/mp4'}});
+ return json(201,{sha256:hash,bytes:n});
+}
 function safeFleetCard(r,state,st=null){
  return {id:r.id,store:r.store,name:r.name,state,stock:st?.counted===true&&Number.isInteger(st.stock)&&st.stock>=0?st.stock:null,ram:st?.valid===15&&st.display==='enabled'&&/^[A-Z0-9 _-]{4}$/.test(st.ram||'')?st.ram:null};
 }
@@ -429,6 +527,66 @@ export default {async fetch(req,env){
   for(let i=0;i<selected.length;i+=6)machines.push(...await Promise.all(selected.slice(i,i+6).map(fetchCard)));
   return json(200,{machines,stores,total:configured.length,matched:matches.length,page,pages});
  }
+
+ if(!u.search&&p==='/signage'&&g==='GET')return await v()?html(wallAdminHTML):redirect('/login');
+ if(!u.search&&(p===wallPath||p===wallPath+'/upload'||p===wallPath+'/provision'||p===wallPath+'/effects')){
+  if(!await v())return error(401,'login_required');
+  if(g==='POST'&&!origin())return error(403,'origin_required');
+  const rows=configuredFleet(env);if(!rows)return error(503,'fleet_config_invalid');
+  if(g==='POST'&&p===wallPath+'/provision'&&httpJSON(req)){
+   let b;try{b=JSON.parse(await body(req,256))}catch{return error(400,'invalid_registration')}
+   if(!b||typeof b.cabinet!=='string'||!rows.some(x=>x.id===b.cabinet))return error(404,'not_available');
+   const code=hex(crypto.getRandomValues(new Uint8Array(24))),expiresAt=Date.now()+300000;
+   const saved=await env.PILOT.getByName(cabinetName(b.cabinet)).fetch(new Request(u.origin+'/internal/wall/provision',{
+    method:'POST',body:JSON.stringify({hash:await sha(code),expiresAt})}));
+   if(!saved.ok)return error(saved.status,saved.status===409?'already_enrolled':'registration_unavailable');
+   const qr='gachafleet://enroll?'+new URLSearchParams({url:u.origin,cabinet:b.cabinet,code,expires:String(expiresAt)});
+   const {modules}=wallQr.create([{data:qr,mode:'byte'}],{errorCorrectionLevel:'M'});
+   let marks='';
+   for(let y=0;y<modules.size;y++)for(let x=0;x<modules.size;x++)if(modules.get(y,x))marks+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+   const side=modules.size+8;
+   const qrSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+side+' '+side+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+marks+'"/></svg>';
+   return json(201,{v:1,url:u.origin,cabinet:b.cabinet,code,expiresAt,qr,qrSvg});
+  }
+  if(!env.WALL_MEDIA)return error(503,'signage_not_configured');
+  try{
+   if(g==='GET'&&p===wallPath)return wallDo(env).fetch(new Request(u.origin+wallPlanPath));
+   if(g==='POST'&&p===wallPath+'/upload')return await wallUpload(req,env);
+   if(g==='POST'&&p===wallPath+'/effects'&&httpJSON(req)){
+    let b;try{b=JSON.parse(await body(req,8192))}catch{return error(400,'invalid_effect')}
+    const effect=cleanEffect(b,rows);if(!effect)return error(400,'invalid_effect');
+    if(effect.sha256!==null){
+     const asset=await env.WALL_MEDIA.head(wallMediaPrefix+effect.sha256);
+     if(!asset||asset.size<16||asset.size>wallMax)return error(404,'media_not_found');
+     effect.bytes=asset.size;
+    }
+    return wallDo(env).fetch(new Request(u.origin+wallEffectsPath,{method:'POST',body:JSON.stringify(effect)}));
+   }
+   if(g==='POST'&&p===wallPath&&httpJSON(req)){
+    let b;try{b=JSON.parse(await body(req,8192))}catch{return error(400,'invalid_plan')}
+    const plan=cleanWall(b,rows,Date.now());if(!plan)return error(400,'invalid_plan');
+    const asset=await env.WALL_MEDIA.head(wallMediaPrefix+plan.sha256);
+    if(!asset||asset.size<16||asset.size>wallMax)return error(404,'media_not_found');
+    return wallDo(env).fetch(new Request(u.origin+wallPlanPath,{method:'POST',body:JSON.stringify({...plan,bytes:asset.size})}));
+   }
+   return error(405,'method_not_allowed');
+  }catch{return error(503,'signage_unavailable')}
+ }
+ const media=/^\/device\/v2\/(M-\d{2,4})\/media\/([a-f0-9]{64})$/.exec(p);
+ if(media&&g==='GET'&&!u.search&&env.WALL_MEDIA){
+  const [_,id,hash]=media;
+  if(!configuredFleet(env)?.some(r=>r.id===id))return error(404,'not_available');
+  const auth=await env.PILOT.getByName(cabinetName(id)).fetch(req);
+  if(!auth.ok)return auth;
+  try{
+   const {signage,effects}=await wallCurrent(env,u.origin,id);
+   const assignment=[signage,...Object.values(effects)].find(x=>x?.sha256===hash);
+   if(!assignment)return error(404,'not_available');
+   const file=await env.WALL_MEDIA.get(wallMediaPrefix+hash);
+   if(!file||file.size!==assignment.bytes)return error(404,'not_available');
+   return new Response(file.body,{headers:headers('video/mp4',{'Content-Length':String(file.size)})});
+  }catch{return error(503,'signage_unavailable')}
+ }
  const scoped=/^\/device\/v2\/(M-\d{2,4})\/(claim|messages)$/.exec(p);
  if(g==='POST'&&scoped&&!u.search&&httpJSON(req)){
   const row=configuredFleet(env)?.find(x=>x.id===scoped[1]);
@@ -440,7 +598,16 @@ export default {async fetch(req,env){
   h.delete('X-Fleet-Registration');
   const remaining=Date.parse(row.enrollmentUntil)-Date.now();
   if(scoped[2]==='claim'&&remaining>0&&remaining<=300000&&tokenRE.test(code)&&ct(await sha(code),row.enrollmentHash))h.set('X-Fleet-Enroll-Allowed','1');
-  return env.PILOT.getByName(cabinetName(row.id)).fetch(new Request(req,{headers:h}));
+  if(scoped[2]==='claim'&&tokenRE.test(code))h.set('X-Fleet-Provision-Code',code);
+  else h.delete('X-Fleet-Provision-Code');
+  const answer=await env.PILOT.getByName(cabinetName(row.id)).fetch(new Request(req,{headers:h}));
+  if(scoped[2]!=='messages'||!answer.ok||!env.WALL_MEDIA)return answer;
+  try {
+   const manifest=await wallCurrent(env,u.origin,row.id);
+   const payload=await answer.json();
+   return json(200,{...payload,...manifest});
+  }catch{return answer;}
+
  }
  const readers=['/api/v1/status','/api/v1/display','/api/v1/events','/api/v1/config','/api/v1/screen.png'];
  const controls=Object.keys(relayRoutes);
@@ -461,6 +628,50 @@ export class PilotCabinet extends DurableObject {
  })}
  async fetch(req){
   const p=new URL(req.url).pathname, n=Date.now();
+  if(p===wallPlanPath){
+   if(req.method==='GET')return json(200,{ok:true,plan:await this.ctx.storage.get(wallPlanKey)||null,effects:await this.ctx.storage.get(wallEffectsKey)||{}});
+   if(req.method!=='POST')return error(405,'method_not_allowed');
+   const {expectedRevision,...plan}=await req.json();
+   return this.ctx.storage.transaction(async tx=>{
+    const prior=await tx.get(wallPlanKey);
+    const revision=prior?.revision||0;
+    if(expectedRevision!==revision)return error(409,'plan_changed');
+    const next={...plan,revision:revision+1};
+    await tx.put(wallPlanKey,next);return json(201,{ok:true,plan:next});
+   });
+  }
+  if(p===wallEffectsPath&&req.method==='POST'){
+   const {kind,expectedRevision,...effect}=await req.json();
+   if(!effectKinds.includes(kind))return error(400,'invalid_effect');
+   return this.ctx.storage.transaction(async tx=>{
+    const effects=await tx.get(wallEffectsKey)||{};
+    const revision=effects[kind]?.revision||0;
+    if(expectedRevision!==revision)return error(409,'effect_changed');
+    effects[kind]={...effect,revision:revision+1};
+    await tx.put(wallEffectsKey,effects);
+    return json(201,{ok:true,effects});
+   });
+  }
+  if(p==='/internal/wall/provision'&&req.method==='POST'){
+   const provision=await req.json();
+   const r=await this.tx(s=>{
+    if(s.pub)return {code:409};
+    s.provision=provision;return {code:201,write:true};
+   });
+   return json(r.code,{ok:r.code===201});
+  }
+  if(req.method==='GET'&&/^\/device\/v2\/M-\d{2,4}\/media\/[a-f0-9]{64}$/.test(p)){
+   const current=await this.ctx.storage.get(STATE);
+   const nonce=await verify(req,current?.pub,'',n);
+   if(!nonce)return error(401,'bad_device_proof');
+   const r=await this.tx(s=>{
+    if(s.pub!==current.pub)return {code:401};
+    s.seen=(s.seen||[]).filter(x=>n-x[1]<=120000);
+    if(s.seen.some(x=>x[0]===nonce)||s.seen.length>=100)return {code:409};
+    s.seen.push([nonce,n]);return {code:200,write:true};
+   });
+   return json(r.code,{ok:r.code===200});
+  }
   if(p===laneProfilePath){
    if(req.method==='GET')return json(200,{ok:true,profile:await this.ctx.storage.get(laneProfileKey)||emptyLaneProfile()});
    if(req.method!=='POST')return error(405,'method_not_allowed');
@@ -491,10 +702,14 @@ export class PilotCabinet extends DurableObject {
    if(!b||typeof b!=='object')return error(400,'invalid_payload');
    if(p.endsWith('/claim')){
     if(!await verify(req,b.pub,raw,n))return error(401,'bad_device_proof');
+    const provisionCode=req.headers.get('X-Fleet-Provision-Code')||'';
+    const offered=v2&&tokenRE.test(provisionCode)?await sha(provisionCode):null;
     const r=await this.tx(s=>{
      if(s.pub&&s.pub!==b.pub)return {code:409};
      if(v2&&s.pub===b.pub)return {code:200}; // same key can confirm after restart
-     if(v2&&req.headers.get('X-Fleet-Enroll-Allowed')!=='1')return {code:401};
+     const qrOk=offered&&s.provision?.expiresAt>n&&ct(s.provision.hash,offered);
+     if(v2&&(s.provision?!qrOk:req.headers.get('X-Fleet-Enroll-Allowed')!=='1'))return {code:401};
+     delete s.provision;
      s.pub=b.pub;return {code:200,write:true};
 
     });

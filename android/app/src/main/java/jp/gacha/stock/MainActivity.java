@@ -135,6 +135,7 @@ public class MainActivity extends Activity {
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setPadding(0, 0, 0, dp(10));
         root.addView(title);
+        button(row(root), "QRで機体を登録", v -> startActivity(new Intent(this, ProvisionActivity.class)));
         button(row(root), "店頭表示を開く（検証用）", v -> startActivity(new Intent(this, StorefrontActivity.class)));
 
         // stock

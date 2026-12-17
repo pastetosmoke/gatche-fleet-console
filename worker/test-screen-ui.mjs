@@ -5,6 +5,8 @@ import {runInNewContext} from 'node:vm';
 const raw=readFileSync(new URL('./worker.js',import.meta.url),'utf8')
   .replace("import { DurableObject } from 'cloudflare:workers';","class DurableObject {}")
   .replace("import consoleHTML from './console-html.js';","const consoleHTML='base';")
+  .replace("import wallAdminHTML from './wall-admin-html.js';","const wallAdminHTML='<p>wall admin</p>'")
+  .replace("import wallQr from './wall-qr.js';","import wallQr from '"+new URL('./wall-qr.js',import.meta.url).href+"';")
   .replace("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML='fleet';");
 const {default: worker}=await import('data:text/javascript;base64,'+Buffer.from(raw).toString('base64'));
 const origin='https://fixture.invalid';

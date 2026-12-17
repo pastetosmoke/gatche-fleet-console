@@ -41,6 +41,7 @@
                 android:resource="@xml/device_filter" />
         </activity>
 
+        <activity android:name=".ProvisionActivity" android:exported="false" />
         <activity android:name=".StorefrontActivity" android:exported="false" />
 
         <service

@@ -4,7 +4,9 @@ import { generateKeyPairSync,sign,createHash } from 'node:crypto';
 const raw=readFileSync(new URL('./worker.js',import.meta.url),'utf8')
  .replace("import { DurableObject } from 'cloudflare:workers';","class DurableObject {constructor(c,e){this.ctx=c;this.env=e}}")
  .replace("import consoleHTML from './console-html.js';","const consoleHTML='<p>test console</p>'")
- .replace("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML='<p>test fleet</p>'");
+ .replace("import wallAdminHTML from './wall-admin-html.js';","const wallAdminHTML='<p>wall admin</p>'")
+  .replace("import wallQr from './wall-qr.js';","import wallQr from '"+new URL('./wall-qr.js',import.meta.url).href+"';")
+  .replace("import fleetHTML from './fleet-readonly-html.js';","const fleetHTML='<p>test fleet</p>'");
 const {default: w,PilotCabinet}=await import('data:text/javascript;base64,'+Buffer.from(raw).toString('base64'));
 const m=new Map(), st={get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.set(k,structuredClone(v))};
 st.transaction=async f=>f(st);
@@ -15,11 +17,15 @@ const profileMap=new Map(),profileStorage={
 };
 profileStorage.transaction=async f=>f(profileStorage);
 const profileObject=new PilotCabinet({storage:profileStorage},cfg);
+const wallData=new Map(), wallMockStorage={get:async k=>structuredClone(wallData.get(k)),put:async(k,v)=>wallData.set(k,structuredClone(v))};
+wallMockStorage.transaction=async f=>f(wallMockStorage);
+const wallTestObject=new PilotCabinet({storage:wallMockStorage},cfg);
 const cabinets=new Map(), requestedCabinets=[];
 cfg.PILOT={getByName:(name)=>{
  requestedCabinets.push(name);
  if(name==='test-cabinet-1')return d;
  if(name==='fleet-display-profile-m01-lane1')return profileObject;
+ if(name==='fleet-wall-controller-v1')return wallTestObject;
  if(/^fleet-v2:M-\d{2,4}$/.test(name)){
   if(!cabinets.has(name)){
    const store=new Map(), storage={get:async k=>structuredClone(store.get(k)),put:async(k,v)=>store.set(k,structuredClone(v))};
@@ -374,3 +380,112 @@ cfg.FLEET_CABINETS_4=JSON.stringify([(({code,...r})=>r)(last)]);
 assert.equal((await admin('/api/v2/fleet?page=1')).status,503);
 assert.equal((await admin('/api/v1/status')).status,200);
 console.log('PASS: 64 configured cabinets, paged reads only, store filter across pages, M-100 signed enrollment, duplicate rejected across shards');
+delete cfg.FLEET_CABINETS_4;
+const assets=new Map(), baseWall='/api/v2/signage';
+globalThis.FixedLengthStream=class {
+ constructor(length){let size=0;const {readable,writable}=new TransformStream({
+  transform(b,c){size+=b.length;if(size>length)throw Error('length exceeded');c.enqueue(b)},
+  flush(){if(size!==length)throw Error('incomplete')}
+ });this.readable=readable;this.writable=writable}
+};
+cfg.WALL_MEDIA={put:async(k,b,o)=>{
+ const buffer=b instanceof ReadableStream?new Uint8Array(await new Response(b).arrayBuffer()):new Uint8Array(b);
+ if(o.sha256!==createHash('sha256').update(buffer).digest('hex'))throw Error('bad checksum');
+ assets.set(k,buffer);return {size:buffer.length};
+},head:async k=>assets.has(k)?{size:assets.get(k).length}:null,
+ get:async k=>assets.has(k)?{size:assets.get(k).length,body:assets.get(k)}:null};
+const securePost=(p,b)=>req(p,{method:'POST',headers:{Origin:origin,Cookie:auth,'Content-Type':'application/json'},body:JSON.stringify(b)});
+const unsigned=await req('/signage');assert.equal(unsigned.status,303);
+assert.equal((await admin('/signage')).status,200);
+assert.equal((await req(baseWall+'/upload',{method:'POST'})).status,401);
+assert.equal((await req(baseWall+'/upload',{method:'POST',headers:{Origin:'https://outside.example',Cookie:auth}})).status,403);
+const mediaBytes=Buffer.from('0000ftyp0000media');
+const upload=await req(baseWall+'/upload',{method:'POST',headers:{Cookie:auth,Origin:origin,'Content-Type':'video/mp4','Content-Length':mediaBytes.length},body:mediaBytes});
+assert.equal(upload.status,201);
+const asset=await upload.json();
+assert.deepEqual(asset,{sha256:createHash('sha256').update(mediaBytes).digest('hex'),bytes:mediaBytes.length});
+const qCabinet='M-07', qKey=generateKeyPairSync('ec',{namedCurve:'P-256'});
+const issue=async()=>{const r=await securePost(baseWall+'/provision',{cabinet:qCabinet});assert.equal(r.status,201);return r.json()};
+const issue1=await issue(), issue2=await issue();
+const qr=new URL(issue2.qr);
+assert.equal(qr.protocol,'gachafleet:');assert.equal(qr.hostname,'enroll');
+assert.equal(qr.searchParams.get('cabinet'),qCabinet);assert.equal(qr.searchParams.get('url'),origin);
+assert.equal(qr.searchParams.get('expires'),String(issue2.expiresAt));assert.match(issue2.qrSvg,/<svg/);
+const qrClaim=path({id:qCabinet},'claim'), qBody={pub:pubOf({key:qKey})};
+assert.equal((await device(qrClaim,qBody,qKey.privateKey,null,issue1.code)).status,401);
+assert.equal((await device(qrClaim,qBody,qKey.privateKey,null,issue2.code)).status,200);
+assert.equal((await device(qrClaim,qBody,qKey.privateKey,null,'')).status,200);
+assert.equal((await device(qrClaim,{pub:pubOf(a2)},a2.key.privateKey,null,issue2.code)).status,409);
+assert.equal((await securePost(baseWall+'/provision',{cabinet:qCabinet})).status,409);
+const expiredKey=generateKeyPairSync('ec',{namedCurve:'P-256'});
+const expired=await (await securePost(baseWall+'/provision',{cabinet:'M-08'})).json();
+try{
+ const t=Date.now();Date.now=()=>t+301000;
+ assert.equal((await device(path({id:'M-08'},'claim'),{pub:pubOf({key:expiredKey})},expiredKey.privateKey,null,expired.code)).status,401);
+}finally{Date.now=fixed}
+const members=Array.from({length:6},(_,i)=>({id:'M-0'+(i+2),cols:2,rows:3,col:i%2,row:Math.floor(i/2)}));
+const plan={...asset,members,epochMs:Date.now()+32000,durationMs:3000,expectedRevision:0};
+assert.equal((await securePost(baseWall,{...plan,members:members.map((m,i)=>i===1?{...m,col:0}:m)})).status,400);
+assert.equal((await securePost(baseWall,{...plan,epochMs:Date.now()-1000})).status,400);
+assert.equal((await securePost(baseWall,plan)).status,201);
+assert.equal((await securePost(baseWall,plan)).status,409);
+const devices=[...list.map(x=>({id:x.id,key:x.key})),{id:qCabinet,key:qKey}];
+function signedMedia(p,key,nonce=null){
+ const ts=String(Date.now()),n=nonce||String(++i).padStart(32,'0');
+ const h=createHash('sha256').update('').digest('hex');
+ const proof=sign('sha256',Buffer.from(['fleet-pilot-v1','test.example',p,ts,n,h].join('\n')),key).toString('base64');
+ return req(p,{headers:{'X-Fleet-Time':ts,'X-Fleet-Nonce':n,'X-Fleet-Signature':proof}});
+}
+for(const [j,d] of devices.entries()){
+ const r=await device(path(d,'messages'),{state},d.key.privateKey);
+ const b=await r.json();
+ assert.equal(r.status,200);assert.equal(b.command,null);assert.ok(Number.isSafeInteger(b.serverTime));
+ assert.deepEqual(b.signage,{cabinet:d.id,revision:1,...asset,epochMs:plan.epochMs,durationMs:3000,cols:2,rows:3,col:j%2,row:Math.floor(j/2),downloadPath:path(d,'media/'+asset.sha256)});
+ assert.equal((await req(b.signage.downloadPath)).status,401);
+ assert.equal((await signedMedia(b.signage.downloadPath,expiredKey.privateKey)).status,401);
+ const got=await signedMedia(b.signage.downloadPath,d.key.privateKey);
+ assert.equal(got.status,200);assert.equal(got.headers.get('cache-control'),'private,no-store');
+ assert.deepEqual(Buffer.from(await got.arrayBuffer()),mediaBytes);
+ assert.equal((await signedMedia(path(d,'media/'+'0'.repeat(64)),d.key.privateKey)).status,404);
+}
+const replayNonce='b'.repeat(32), replayPath=path(a2,'media/'+asset.sha256);
+assert.equal((await signedMedia(replayPath,a2.key.privateKey,replayNonce)).status,200);
+assert.equal((await signedMedia(replayPath,a2.key.privateKey,replayNonce)).status,409);
+assert.equal((await admin('/internal/wall/plan')).status,404);
+assert.equal((await req('/'+asset.sha256)).status,404);
+assert.equal((await device(path(last,'messages'),{state},k.privateKey).then(r=>r.json())).signage,null);
+assert.equal((await device(msg,{state}).then(r=>r.json())).signage,undefined);
+console.log('PASS: private upload, atomic six-cabinet wall publication, signed device downloads, nonce replay and scope, one-use/rotating/expired provisioning, unchanged M-01');
+const largeMedia=Buffer.alloc(1048577);largeMedia.write('ftyp',4);
+const largeHeaders={Cookie:auth,Origin:origin,'Content-Type':'video/mp4','Content-Length':largeMedia.length};
+const uploadLarge=(headers)=>req(baseWall+'/upload',{method:'POST',headers,body:largeMedia});
+assert.equal((await uploadLarge(largeHeaders)).status,400);
+assert.equal((await uploadLarge({...largeHeaders,'X-Wall-SHA256':'a'.repeat(64)})).status,400);
+const largeSha=createHash('sha256').update(largeMedia).digest('hex');
+const largeResult=await uploadLarge({...largeHeaders,'X-Wall-SHA256':largeSha});
+assert.equal(largeResult.status,201);
+assert.deepEqual(await largeResult.json(),{sha256:largeSha,bytes:largeMedia.length});
+assert.equal((await uploadLarge({...largeHeaders,'Content-Length':String(64*1024*1024+1),'X-Wall-SHA256':largeSha})).status,413);
+console.log('PASS: fixed-length R2 stream, mismatch rejected, explicit 64 MiB cap');
+const effectBytes=Buffer.from('0000ftyppayment0000000000');
+const effectUpload=await req(baseWall+'/upload',{method:'POST',headers:{Cookie:auth,Origin:origin,'Content-Type':'video/mp4','Content-Length':effectBytes.length},body:effectBytes});
+assert.equal(effectUpload.status,201);
+const effectAsset=await effectUpload.json(),effectApi=baseWall+'/effects';
+const effectPayload={kind:'paymentApproved',sha256:effectAsset.sha256,durationMs:1700,members:[a2.id],expectedRevision:0};
+assert.equal((await securePost(effectApi,{...effectPayload,members:['M-01']})).status,400);
+assert.equal((await securePost(effectApi,effectPayload)).status,201);
+assert.equal((await securePost(effectApi,effectPayload)).status,409);
+assert.equal((await securePost(effectApi,{...effectPayload,kind:'dispensing',members:[a3.id]})).status,201);
+const effectsA=await device(path(a2,'messages'),{state},a2.key.privateKey).then(r=>r.json());
+const effectsB=await device(path(a3,'messages'),{state},a3.key.privateKey).then(r=>r.json());
+assert.equal(effectsA.signage.sha256,asset.sha256);
+assert.equal(effectsA.effects.dispensing,null);
+assert.equal(effectsB.effects.paymentApproved,null);
+assert.deepEqual(effectsA.effects.paymentApproved,{...effectAsset,cabinet:a2.id,revision:1,durationMs:1700,downloadPath:path(a2,'media/'+effectAsset.sha256)});
+assert.equal(effectsB.effects.dispensing.sha256,effectAsset.sha256);
+assert.deepEqual(Buffer.from(await (await signedMedia(effectsA.effects.paymentApproved.downloadPath,a2.key.privateKey)).arrayBuffer()),effectBytes);
+assert.equal((await signedMedia(path({id:qCabinet},'media/'+effectAsset.sha256),qKey.privateKey)).status,404);
+assert.equal((await securePost(effectApi,{kind:'paymentApproved',expectedRevision:1,sha256:null})).status,201);
+assert.equal((await signedMedia(effectsA.effects.paymentApproved.downloadPath,a2.key.privateKey)).status,404);
+assert.equal((await signedMedia(effectsB.effects.dispensing.downloadPath,a3.key.privateKey)).status,200);
+console.log('PASS: independent payment and dispensing effects, unchanged wall schedule, assignment REVOKE, stale revisions and M-01 isolation');

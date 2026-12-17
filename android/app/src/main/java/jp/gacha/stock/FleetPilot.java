@@ -37,12 +37,16 @@ final class FleetPilot {
     private final String devicePath;
     private final String deviceAlias;
     private final boolean readOnly;
+    private final WallPlaylist wall;
     private boolean claimed;
     private JSONObject result;
 
     private FleetPilot(GachaService service, URL url, String code, String cabinet) {
         svc=service;base=url;reg=code;
         readOnly=cabinet!=null;
+        WallPlaylist playlist=null;
+        if(readOnly)try {playlist=new WallPlaylist(svc.getFilesDir(),cabinet);}catch(IOException ignored){}
+        wall=playlist;
         devicePath=cabinet==null?"/device/v1/":"/device/v2/"+cabinet+"/";
         deviceAlias=cabinet==null?ALIAS:ALIAS+"-"+cabinet;
         p=svc.getSharedPreferences("fleet-pilot",0);
@@ -67,7 +71,8 @@ final class FleetPilot {
         } catch(Exception e) { return null; }
     }
 
-    void stop() {running=false;worker.interrupt();timeouts.shutdownNow();}
+    void stop() {running=false;worker.interrupt();timeouts.shutdownNow();if(wall!=null)wall.stop();}
+    WallPlaylist wall(){return wall;}
 
     private KeyStore loadKeys() throws Exception {
         KeyStore k=KeyStore.getInstance("AndroidKeyStore");
@@ -122,6 +127,23 @@ final class FleetPilot {
                 return new JSONObject(new String(limited(in,8192),StandardCharsets.UTF_8));
             }
         }finally{c.disconnect();}
+    }
+    private InputStream fetchWall(String path,PrivateKey key)throws Exception{
+        byte[] empty=new byte[0], nonce=new byte[16];
+        RAND.nextBytes(nonce);
+        String n=hex(nonce),time=Long.toString(System.currentTimeMillis());
+        String msg="fleet-pilot-v1\n"+base.getHost()+"\n"+path+"\n"+time+"\n"+n+"\n"+hex(MessageDigest.getInstance("SHA-256").digest(empty));
+        Signature proof=Signature.getInstance("SHA256withECDSA");proof.initSign(key);proof.update(msg.getBytes(StandardCharsets.UTF_8));
+        final HttpsURLConnection c=(HttpsURLConnection)new URL(base,path).openConnection();
+        c.setInstanceFollowRedirects(false);c.setConnectTimeout(5000);c.setReadTimeout(7000);
+        c.setRequestProperty("X-Fleet-Time",time);c.setRequestProperty("X-Fleet-Nonce",n);
+        c.setRequestProperty("X-Fleet-Signature",b64(proof.sign()));
+        try{
+            if(c.getResponseCode()!=200||!"video/mp4".equals(c.getContentType()))throw new IOException("media unavailable");
+            return new FilterInputStream(c.getInputStream()) {
+                @Override public void close()throws IOException {try{super.close();}finally{c.disconnect();}}
+            };
+        }catch(Exception e){c.disconnect();throw e;}
     }
     private JSONObject state()throws Exception{
         JSONObject out=new JSONObject(), s=svc.snapshot(), st=s.optJSONObject("status");
@@ -259,6 +281,7 @@ final class FleetPilot {
                 long started=SystemClock.elapsedRealtime();
                 JSONObject response=push(devicePath+"messages",msg,priv,false);
                 result=null;
+                if(wall!=null)wall.observe(response.optJSONObject("signage"),response.optJSONObject("effects"),response.optLong("serverTime"),started,SystemClock.elapsedRealtime(),path->fetchWall(path,priv));
                 if(!readOnly){
                     JSONObject cmd=response.optJSONObject("command");
                     if(cmd!=null)result=apply(cmd,response.optLong("serverTime"),started);

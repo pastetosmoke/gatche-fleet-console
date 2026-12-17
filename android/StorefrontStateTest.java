@@ -10,8 +10,8 @@ public class StorefrontStateTest {
         eq(r,0,unknown);
         r.status(10,1,"idle",true,false,false); eq(r,10,idle);
         r.event(11,1,1,"dispensed","display"); eq(r,11,idle);
-        r.event(12,1,2,"sale_started","paid"); eq(r,12,StorefrontState.View.BUSY);
-        r.event(13,1,3,"countdown_end","turned"); eq(r,13,verify);
+        r.event(12,1,2,"sale_started","paid"); eq(r,12,StorefrontState.View.APPROVED);
+        r.event(13,1,3,"countdown_end","turned"); eq(r,13,StorefrontState.View.DISPENSING);
         r.event(14,1,4,"countdown_end","timeout"); eq(r,14,verify);
         r.event(15,1,5,"dispensed","display"); eq(r,15,reported);
         r.event(16,1,5,"dispense_failed","duplicate"); eq(r,16,reported);

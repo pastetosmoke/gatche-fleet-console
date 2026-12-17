@@ -65,11 +65,20 @@ final class SignageCache {
                 file.getFD().sync();
             }
             if (!next.renameTo(pointer)) throw new IOException("cannot activate media");
+            File[] oldFiles=root.listFiles((d,n)->n.matches("[a-f0-9]{64}\\.mp4")&&!n.equals(target.getName()));
+            if(oldFiles!=null)for(File old:oldFiles)old.delete();
             return true;
         } finally {
             tmp.delete();
             next.delete();
         }
+    }
+
+    synchronized File selected(Asset expected) throws IOException {
+        Installed i=current();
+        if(i==null || i.revision()!=expected.revision() || i.bytes()!=expected.bytes() || !i.sha256().equals(expected.sha256()))return null;
+        File f=blob(i.sha256());
+        return f.isFile() && f.length()==i.bytes()?f:null;
     }
 
     synchronized File playable(Visibility screen) throws IOException {

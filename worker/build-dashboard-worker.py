@@ -40,4 +40,11 @@ for before,after in (
 ):
     assert s.count(before)==1, before
     s=s.replace(before,after)
+qr=(a.worker_dir/'wall-qr.js').read_text(encoding='utf-8')
+before_default,sep,default=qr.rpartition('export default ')
+assert sep and re.fullmatch(r'[\w$]+\(\);\s*',default), default
+qr='const wallQr=(()=>{'+before_default+'return '+default+'})();'
+admin=(a.worker_dir/'wall-admin-html.js').read_text(encoding='utf-8')
+s=s.replace("import wallQr from './wall-qr.js';",qr)
+s=s.replace("import wallAdminHTML from './wall-admin-html.js';",'const wallAdminHTML='+json.dumps(admin.split('`',1)[1].rsplit('`',1)[0],ensure_ascii=False)+';')
 a.output.write_text(s,encoding='utf-8')

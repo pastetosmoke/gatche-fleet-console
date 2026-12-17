@@ -2,7 +2,7 @@ package jp.gacha.stock;
 
 /** Read-only display state. Never acknowledges, sends commands or changes stock. */
 final class StorefrontState {
-    enum View { UNKNOWN, IDLE, BUSY, VERIFYING, REPORTED, FAILED }
+    enum View { UNKNOWN, IDLE, BUSY, APPROVED, DISPENSING, VERIFYING, REPORTED, FAILED }
     private long boot=-1, seq=-1, lastStatus=-1, resultUntil=-1;
     private boolean started;
     private View status=View.UNKNOWN, eventView=View.UNKNOWN;
@@ -34,8 +34,8 @@ final class StorefrontState {
         }
         seq=sequence;
         if(("sale_started".equals(type) || "sale".equals(type)) && "paid".equals(detail)) {
-            started=true; eventView=View.BUSY; resultUntil=-1;
-        } else if("countdown_end".equals(type) && started) eventView=View.VERIFYING;
+            started=true; eventView=View.APPROVED; resultUntil=-1;
+        } else if("countdown_end".equals(type) && started) eventView="turned".equals(detail)?View.DISPENSING:View.VERIFYING;
         else if("dispense_failed".equals(type) || "drop_error".equals(type)) {
             started=false; eventView=View.FAILED; resultUntil=now+5000;
         } else if("dispensed".equals(type) && started) {

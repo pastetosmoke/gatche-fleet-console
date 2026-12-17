@@ -54,7 +54,7 @@ public class GachaService extends Service implements EspLink.Listener {
     private UsbManager usb;
     private EspLink link;
     private WebServer web;
-    private FleetPilot fleetPilot;
+    private volatile FleetPilot fleetPilot;
     private PowerManager.WakeLock wake;
     private long lastPermissionAsk;
 
@@ -355,6 +355,8 @@ public class GachaService extends Service implements EspLink.Listener {
     }
 
     // ---------------------------------------------------------------- state for UI / web
+    WallPlaylist wallPlaylist(){return fleetPilot==null?null:fleetPilot.wall();}
+
     StorefrontState.View storefrontView() {
         synchronized(lock) {
             return link.isOpen()?storefront.view(android.os.SystemClock.elapsedRealtime()):StorefrontState.View.UNKNOWN;
