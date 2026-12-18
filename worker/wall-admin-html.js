@@ -1,7 +1,7 @@
 export default `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>連屏配信と登録</title>
 <style>body{margin:24px auto;max-width:52rem;padding:0 16px;font:16px/1.6 system-ui,sans-serif;background:#101c2c;color:#eef4ff}a{color:#b3dbff}section{padding:18px;margin:18px 0;border:1px solid #6b8fb2;border-radius:12px}label{display:block;margin:.5rem 0}input,button,textarea{font:inherit;max-width:100%}textarea{width:99%;min-height:8rem}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}img{width:250px;max-width:100%;height:auto}[hidden]{display:none}</style>
 <a href="/fleet">実機一覧に戻る</a><h1>連屏配信と登録</h1><p>既設1号機の決済・排出・起動設定は扱いません。</p>
-<section><h2>筐体アプリのQRを登録</h2><p>筐体の「連屏の機体登録」で表示したQRを読み取ります。読み取り後に機体IDを確認して承認してください。</p><button id="scan">カメラで読む</button> <button id="stopScan" hidden>カメラを停止</button><video id="pairVideo" playsinline muted hidden style="max-width:100%;max-height:14rem"></video><label>QR画像から読む <input id="qrFile" type="file" accept="image/*"></label><label>機体ID <input id="cabinet" placeholder="M-22" maxlength="6"></label><label>筐体に表示された登録コード <input id="pair" maxlength="32" autocomplete="off" spellcheck="false"></label><button id="provision">この筐体を承認</button><p id="qstate" aria-live="polite"></p></section>
+<section><h2>筐体アプリのQRを登録</h2><p>筐体の「連屏の機体登録」で表示したQRを読み取ります。読み取り後に機体IDを確認して承認してください。</p><button id="scan">カメラで読む</button> <button id="stopScan" hidden>カメラを停止</button><video id="pairVideo" playsinline muted hidden style="max-width:100%;max-height:14rem"></video><label>スマホのカメラで撮影 <input id="qrCamera" type="file" accept="image/*" capture="environment"></label><label>保存済みQR画像から読む <input id="qrFile" type="file" accept="image/*"></label><label>機体ID <input id="cabinet" placeholder="M-22" maxlength="6"></label><label>筐体に表示された登録コード <input id="pair" maxlength="32" autocomplete="off" spellcheck="false"></label><button id="provision">この筐体を承認</button><p id="qstate" aria-live="polite"></p></section>
 <section><h2>共通MP4の配信</h2><label>MP4（上限64 MiB、H.264推奨） <input type="file" id="file" accept="video/mp4,.mp4"></label><button id="upload">アップロード</button><label>動画のSHA-256 <input id="hash" maxlength="64" size="38"></label><label>ループ時間（ミリ秒） <input id="duration" type="number" value="3000" min="1000" max="3600000"></label><label>開始までの秒数 <input id="lead" type="number" value="60" min="20" max="3600"></label><label>配置（左上を列0・行0として記入）<textarea id="layout">[
  {"id":"M-22","cols":2,"rows":1,"col":0,"row":0},
  {"id":"M-23","cols":2,"rows":1,"col":1,"row":0}
@@ -31,10 +31,20 @@ function decodeImage(image,w,h){
  return window.jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height)?.data;
 }
 f('stopScan').onclick=stopScan;window.addEventListener('pagehide',stopScan);
-f('qrFile').onchange=async()=>{stopScan();const file=f('qrFile').files[0];f('qrFile').value='';if(!file)return;let img;
- try{if(file.size>8*1024*1024)throw Error('画像は8 MiB以下にしてください');img=await createImageBitmap(file,{resizeWidth:800,resizeHeight:800,resizeQuality:'high'});acceptQr(decodeImage(img,img.width,img.height));}
- catch(e){f('qstate').textContent=e.message}finally{img?.close()}
-};
+async function readQrPhoto(event){
+ stopScan();const input=event.currentTarget,file=input.files?.[0];input.value='';if(!file)return;
+ const seq=scanGeneration;f('qstate').textContent='写真を読み取り中…';
+ let img,url;
+ try{
+  if(file.size>24*1024*1024)throw Error('画像は24 MiB以下にしてください');
+  if(typeof createImageBitmap==='function')try{img=await createImageBitmap(file)}catch{}
+  if(!img){url=URL.createObjectURL(file);img=await new Promise((resolve,reject)=>{const node=new Image();node.onload=()=>resolve(node);node.onerror=()=>reject(Error('画像を開けません。別の写真か手入力を使ってください。'));node.src=url})}
+  if(seq!==scanGeneration)return;
+  acceptQr(decodeImage(img,img.naturalWidth||img.width,img.naturalHeight||img.height));
+ }catch(e){if(seq===scanGeneration)f('qstate').textContent=e.message}
+ finally{img?.close?.();if(url)URL.revokeObjectURL(url)}
+}
+f('qrCamera').onchange=f('qrFile').onchange=readQrPhoto;
 f('scan').onclick=async()=>{stopScan();const seq=scanGeneration;const v=f('pairVideo');
  try{if(!window.jsQR||!navigator.mediaDevices?.getUserMedia)throw Error('カメラを使えません。画像または手入力を使ってください。');
  const got=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
