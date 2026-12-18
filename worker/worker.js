@@ -3,6 +3,7 @@ import consoleHTML from './console-html.js';
 import fleetHTML from './fleet-readonly-html.js';
 import wallAdminHTML from './wall-admin-html.js';
 import wallQr from './wall-qr.js';
+import scannerJs from './jsqr-browser.js';
 const enc=new TextEncoder(), STATE='pilot-v1';
 const MAX_SNAP=2_000_000, MAX_BODY=2_700_000;
 const COOKIE='__Host-gacha_pilot';
@@ -12,7 +13,7 @@ const cmdRE=/^[0-9a-f-]{36}$/;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(c=>c.toString(16).padStart(2,'0')).join('');
 const sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-const policy="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+const policy="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 function headers(type,extra={}){return {'Content-Type':type,'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':policy,...extra}}
 function json(code,obj){return new Response(JSON.stringify(obj),{status:code,headers:headers('application/json; charset=utf-8')})}
 function error(code,e){return json(code,{ok:false,error:e})}
@@ -175,7 +176,7 @@ function fleetPage(url,prefix){
  if(url.search&&(!mobile||page==='upload'))return null;
  return {page,mobile};
 }
-const fleetShellPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src 'self'; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+const fleetShellPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src blob:; connect-src 'self'; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 const fleetViewPolicy="default-src 'none'; style-src 'unsafe-inline' blob:; script-src 'unsafe-inline' 'unsafe-eval' blob:; img-src data: blob:; font-src data: blob:; media-src data: blob:; frame-src about: blob:; connect-src blob:; form-action 'none'; frame-ancestors 'self'; base-uri 'none'; sandbox allow-scripts";
 function fleetBroker(validateRelay){
  const frame=document.getElementById('fleet-console-view');
@@ -528,12 +529,35 @@ export default {async fetch(req,env){
   return json(200,{machines,stores,total:configured.length,matched:matches.length,page,pages});
  }
 
+ if(env.DEVICE_PAIRING==='1'&&!u.search&&p==='/signage/qr-reader.js'&&g==='GET'){
+  if(!await v())return error(401,'login_required');
+  return new Response(scannerJs,{headers:headers('text/javascript; charset=utf-8')});
+ }
+ if(env.DEVICE_PAIRING==='1'&&!u.search&&g==='POST'&&(p===wallPath+'/pair'||p===wallPath+'/pair-check')){
+  const admin=p.endsWith('/pair');
+  if(admin&&!await v())return error(401,'login_required');
+  if(admin&&!origin())return error(403,'origin_required');
+  if(!httpJSON(req))return error(415,'invalid_registration');
+  let b;try{b=JSON.parse(await body(req,256))}catch{return error(400,'invalid_registration')}
+  if(!b||Object.keys(b).length!==2||typeof b.cabinet!=='string'||(env.PAIR_CABINET&&b.cabinet!==env.PAIR_CABINET)||!configuredFleet(env)?.some(x=>x.id===b.cabinet))return error(404,'not_available');
+  const cabinet=env.PILOT.getByName(cabinetName(b.cabinet));
+  if(admin){
+   if(typeof b.pair!=='string'||!/^[a-f0-9]{32}$/.test(b.pair))return error(400,'invalid_registration');
+   const reply=await cabinet.fetch(new Request(u.origin+'/internal/wall/pair',{method:'POST',body:JSON.stringify({pair:b.pair,expiresAt:Date.now()+180000})}));
+   return reply.ok?json(202,{ok:true,cabinet:b.cabinet}):error(reply.status,'registration_unavailable');
+  }
+  if(typeof b.secret!=='string'||!/^[a-f0-9]{64}$/.test(b.secret))return error(400,'invalid_registration');
+  const digest=await sha(b.secret);
+  const reply=await cabinet.fetch(new Request(u.origin+'/internal/wall/pair-check',{method:'POST',body:JSON.stringify({pair:digest.slice(0,32)})}));
+  return reply.ok?json(200,{ok:true,cabinet:b.cabinet}):error(404,'awaiting_approval');
+ }
  if(!u.search&&p==='/signage'&&g==='GET')return await v()?html(wallAdminHTML):redirect('/login');
  if(!u.search&&(p===wallPath||p===wallPath+'/upload'||p===wallPath+'/provision'||p===wallPath+'/effects')){
   if(!await v())return error(401,'login_required');
   if(g==='POST'&&!origin())return error(403,'origin_required');
   const rows=configuredFleet(env);if(!rows)return error(503,'fleet_config_invalid');
   if(g==='POST'&&p===wallPath+'/provision'&&httpJSON(req)){
+   if(env.DEVICE_PAIRING==='1')return error(410,'use_device_qr');
    let b;try{b=JSON.parse(await body(req,256))}catch{return error(400,'invalid_registration')}
    if(!b||typeof b.cabinet!=='string'||!rows.some(x=>x.id===b.cabinet))return error(404,'not_available');
    const code=hex(crypto.getRandomValues(new Uint8Array(24))),expiresAt=Date.now()+300000;
@@ -652,6 +676,19 @@ export class PilotCabinet extends DurableObject {
     return json(201,{ok:true,effects});
    });
   }
+  if(p==='/internal/wall/pair'&&req.method==='POST'){
+   const {pair,expiresAt}=await req.json();
+   const r=await this.tx(s=>{
+    if(s.pub)return {code:409};
+    if(s.provision?.expiresAt>n)return {code:s.provision.pair===pair?202:409};
+    s.provision={pair,expiresAt};return {code:202,write:true};
+   });
+   return json(r.code,{ok:r.code===202});
+  }
+  if(p==='/internal/wall/pair-check'&&req.method==='POST'){
+   const {pair}=await req.json(),s=await this.ctx.storage.get(STATE);
+   return !s?.pub&&s?.provision?.expiresAt>n&&s.provision.pair===pair?json(200,{ok:true}):error(404,'awaiting_approval');
+  }
   if(p==='/internal/wall/provision'&&req.method==='POST'){
    const provision=await req.json();
    const r=await this.tx(s=>{
@@ -707,7 +744,7 @@ export class PilotCabinet extends DurableObject {
     const r=await this.tx(s=>{
      if(s.pub&&s.pub!==b.pub)return {code:409};
      if(v2&&s.pub===b.pub)return {code:200}; // same key can confirm after restart
-     const qrOk=offered&&s.provision?.expiresAt>n&&ct(s.provision.hash,offered);
+     const qrOk=offered&&s.provision?.expiresAt>n&&(typeof s.provision.pair==='string'?ct(s.provision.pair,offered.slice(0,32)):typeof s.provision.hash==='string'&&ct(s.provision.hash,offered));
      if(v2&&(s.provision?!qrOk:req.headers.get('X-Fleet-Enroll-Allowed')!=='1'))return {code:401};
      delete s.provision;
      s.pub=b.pub;return {code:200,write:true};

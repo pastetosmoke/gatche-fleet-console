@@ -1,0 +1,11 @@
+{
+  "name": "gacha-wall-qr-staging",
+  "main": "wall-pilot.js",
+  "compatibility_date": "2026-08-06",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{"name": "PILOT", "class_name": "PilotCabinet"}]
+  },
+  "migrations": [{"tag": "wall-qr-v17-v1", "new_sqlite_classes": ["PilotCabinet"]}]
+}

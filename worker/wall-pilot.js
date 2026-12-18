@@ -9,7 +9,7 @@ const wallMedia = Object.freeze({
   put: async () => { throw new Error("Pilot asset is immutable"); },
 });
 const FLEET_CABINETS = JSON.stringify(Array.from({length:6}, (_, i) => ({
-  id: "M-0" + (i+2), store: "signage-pilot", name: i===0?"Physical cabinet":"Virtual tile "+(i+1),
+  id: "M-" + (i+22), store: "signage-pilot", name: i===0?"Physical cabinet":"Virtual tile "+(i+1),
   enrollmentHash: (i+1).toString(16).padStart(64,"0"), enrollmentUntil: "1970-01-01T00:00:00.000Z",
 })));
 const secretRE = /^[A-Za-z0-9_-]{32,96}$/;
@@ -22,24 +22,18 @@ export default {
     const path = url.pathname;
     if (path === "/healthz" && request.method === "GET" && !url.search) {
       const ready=armed(env);
-      return new Response(ready ? "signage-pilot ready" : "signage-pilot not armed",
+      return new Response(ready ? "qr-v17 staging ready" : "qr-v17 staging not armed",
         {status:ready?200:503,headers:noStore});
     }
     const allowed = path === "/login" || path === "/signage" ||
-      path === "/api/v2/signage" || path === "/api/v2/signage/provision" ||
-      /^\/device\/v2\/M-02\/(claim|messages|media\/[a-f0-9]{64})$/.test(path);
+      path === "/api/v2/signage" || path === "/api/v2/signage/provision" || path === "/signage/qr-reader.js" ||
+      path === "/api/v2/signage/pair" || path === "/api/v2/signage/pair-check" ||
+      /^\/device\/v2\/M-22\/(claim|messages|media\/[a-f0-9]{64})$/.test(path);
     if(!allowed || url.search) return new Response("not found",{status:404,headers:noStore});
     if (!armed(env)) {
-      return new Response("signage-pilot not armed",{status:503,headers:noStore});
+      return new Response("qr-v17 staging not armed",{status:503,headers:noStore});
     }
-    if (path === "/api/v2/signage/provision" && request.method === "POST") {
-      let selection;
-      const length=Number(request.headers.get("Content-Length"));
-      if(!Number.isSafeInteger(length)||length<1||length>256) return new Response(null,{status:400});
-      try { selection = await request.clone().json(); } catch { return new Response(null,{status:400}); }
-      if(selection?.cabinet !== "M-02") return new Response(null,{status:404});
-    }
-    const response=await service.fetch(request, {...env,FLEET_CABINETS,WALL_MEDIA:wallMedia});
+    const response=await service.fetch(request, {...env,DEVICE_PAIRING:"1",PAIR_CABINET:"M-22",FLEET_CABINETS,WALL_MEDIA:wallMedia});
     if(path==="/login" && request.method==="POST" && response.status===303) {
       const headers=new Headers(response.headers);
       headers.set("Location","/signage");
