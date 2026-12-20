@@ -1,28 +1,25 @@
-# WEB100 A2: 4層HDI配線レビュー（発注不可）
+# WEB100 A2 · 4-layer RP2040 board
 
-2026-12-17 JST。32 × 56 mm、USBから給電。WEB100側の5 V給電は接続しない。元のA2配置レビューとは別の配線候補。
+This directory contains the KiCad source and manufacturing files for the WEB100 A2 RP2040 daughterboard. The KiCad source reflects the 2026-12-20 board revision. The earlier `WEB100-A2-HDI-KiCad-REVIEW-NOT-FOR-FAB.zip` is kept as a historical 2026-12-17 review snapshot; use the `KiCad/` folder and the source ZIP below for the newer revision.
 
-- U5の3.3 VパッドからU6の5番ピンまで、In1.Cuを通して約2.22 mmで接続。K2_IN・K3_INは変更なし。
-- 表面→第1内層のレーザービア2か所。完成穴径0.10 mm、ランド径0.30 mm。U5側1か所はパッド内。通常貫通穴では代用しない。
-- KiCad：未配線0・その他DRCエラー0・回路図との差異0。警告88件は残存。
-- ZIPは回路図・PCB・プロジェクト・カスタムルールのレビュー用原本。Gerber、ドリル、量産用BOM/CPLは含まない。
-- PCBのSHA-256: `0f50f120aff780bcb7732c0f8a8149cdf4c0d08b923443aa359c39483d245b1a`
+## Files
 
-## 価格（日本円・2026-12-17時点の概算）
+- `KiCad/`: editable project, board, schematics, project rules, custom symbols, and custom footprints. Open `KiCad/WEB100-A2-HDI-USB-REFINED-REVIEW.kicad_pro`.
+- `WEB100-A2-HDI-KiCad-SOURCE-20261220.zip`: convenient archive of the complete curated KiCad folder.
+- `manufacturing/WEB100-A2-JLC-gerber-20261220.zip`: PCB-only Gerber and drill package exported on 2026-12-20. It is the available upload candidate for a board-only quote.
+- `manufacturing/BOM-JLC-PCBA-PRELIMINARY-NOT-ORDER-READY.csv` and `CPL-JLC-PCBA-TOP-PRELIMINARY-NOT-ORDER-READY.csv`: raw KiCad exports for review only. They are not a JLCPCB PCBA order package.
+- `checks/PRODUCTION-STATUS.md`: verification status and open items.
 
-| 数量 | 通常4層（裸基板・比較用） | 4層HDI裸基板（暫定Web表示） | 部品・標準実装・検査込みの予算 |
-|---|---:|---:|---:|
-| 50 | $81.84 / 約13,300円 | $198.64 / 約32,200円 | 約8〜10万円（1,600〜2,000円/台） |
-| 100 | $133.40 / 約21,600円 | $218.56 / 約35,400円 | 約11〜14万円（1,100〜1,400円/台） |
+## Verification and limits
 
-- 1 USD ≈ 162円。鉛フリーHASL、同寸法。通常4層は0.20 mmドリルでの価格比較のみで、同条件での配線済み代替案は未確認。
-- 実装込みの内訳：50台は部品2.35〜3.48万円、実装・検査2.27〜2.92万円。100台は部品4.37〜6.64万円、実装・検査2.92〜3.73万円。片面SMT・端子はんだ付け・RP2040のX線検査を仮定。
-- 送料、税、HDI積層の個別審査追加費用、実機検証、書込みは含めない。発注なし。メーカーへの設計ファイル提出や確定見積もりなし。
-- [JLCPCB公開見積もり](https://cart.jlcpcb.com/quote) / [HDI製造条件](https://jlcpcb.com/pcb-fabrication/hdi-pcb) / [実装料金](https://jlcpcb.com/help/article/pcb-assembly-price) / [RP2040参考単価](https://www.lcsc.com/product-detail/C2040.html)
+The project record reports KiCad GUI DRC with zero errors, zero warnings, zero unconnected items, and zero schematic parity issues on 2026-12-20. The latest Gerber export was created afterward from the same board file; the KiCad board file hash is recorded in `checks/PRODUCTION-STATUS.md`. A new DRC was not run as part of this publication.
 
-## 製造判断前の確認
+The Gerber package is for bare PCB fabrication only. JLCPCB's online DFM check has not been completed. Eight plated through vias are inside SMD pads; assess via filling/capping or move them before PCBA. The PCBA BOM export has 72 rows and all 72 LCSC part-number fields are blank. The placement export has 70 top-side rows; J1 and J2 are omitted as through-hole connectors. Component sourcing, BOM mapping, assembly exclusions, and final CPL alignment still require review. Do not use the preliminary BOM/CPL for assembly ordering.
 
-1. 実際のHDI層構成（第1絶縁層とレーザービアの深さ／穴径）、パッド内ビアの充填・平坦化、USB差動配線と連続したGND参照面を確認。
-2. USBプラグ差し込み空間、実物のJ1→J2寸法、SWDプローブアクセスおよび基板の取り付けを確認。
-3. USB給電停止時にWEB100/Nayax信号経由で逆給電しないこと、実際のハーネスと連携動作を確認。
-4. U4のW25Q16JVSNIQは[Winbondの生産終了通知](https://www.anglia.com/registration/pcn_ptn/docs/ptn/PTNW25Q16J280126.pdf#page=2)の対象。代替品の調達性・ピン・電気仕様とRP2040の起動を検証してから部品表を確定。
+Historical notes call the project “HDI”, but the 2026-12-20 board review found zero microvias; all 110 vias are through vias. The filename retains the historical project name.
+
+## Board overview
+
+- 4 copper layers, 32 × 56 mm outline, 1.6 mm target thickness.
+- USB-C powered RP2040 daughterboard for WEB100; WEB100 5 V is not connected.
+- No production order is represented by these files.

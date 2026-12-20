@@ -1,0 +1,7 @@
+(version 1)
+(rule "Unchanged width outside debug and clock escape"
+ (condition "A.Type == 'Track' && A.NetName != '/SWDIO' && A.NetName != '/SWCLK' && A.NetName != '/RUN' && A.NetName != 'CP_IN'")
+ (constraint track_width (min 0.15mm)))
+(rule "Trace clearance for local debug and input escape; pad spacing unchanged"
+ (condition "(A.Type == 'Track' && (A.NetName == '/SWDIO' || A.NetName == '/SWCLK' || A.NetName == '/RUN' || A.NetName == 'CP_IN')) || (B.Type == 'Track' && (B.NetName == '/SWDIO' || B.NetName == '/SWCLK' || B.NetName == '/RUN' || B.NetName == 'CP_IN'))")
+ (constraint clearance (min 0.12mm)))
