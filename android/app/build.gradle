@@ -10,8 +10,9 @@ android {
         applicationId 'jp.gacha.stock'
         minSdk 23
         targetSdk 36
-        versionCode 19
-        versionName '0.19-wall4'
+        testInstrumentationRunner 'jp.gacha.stock.OfflineStandbyInstrumentation'
+        versionCode 20
+        versionName '0.20-wall4-offline'
     }
     buildTypes {
         release { minifyEnabled false }

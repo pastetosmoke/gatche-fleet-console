@@ -63,6 +63,7 @@ public final class StorefrontActivity extends Activity implements TextureView.Su
             }
         }else if(screen==StorefrontState.View.IDLE&&wall!=null){
             id=0;selected=wall.frame(0);
+            if(selected!=null&&selected.equals(rejected)&&now-rejectedAt<15000)selected=wall.offlineFrame();
         }
         if(selected==null){
             releasePlayback();
@@ -102,7 +103,12 @@ public final class StorefrontActivity extends Activity implements TextureView.Su
         releasePlayback();current=frame;crop();
         Surface surface=new Surface(video.getSurfaceTexture());
         WallDecoder.Listener listener=new WallDecoder.Listener(){
-            @Override public void onFirstFrame(){if(active&&frame.equals(current))prepared=true;}
+            @Override public void onFirstFrame(){
+                if(active&&frame.equals(current)){
+                    prepared=true;
+                    if(id==0)wall.aired(frame);
+                }
+            }
             @Override public void onError(Exception e){
                 android.util.Log.w("GachaWall","decoder error",e);
                 if(frame.equals(current))reject(frame);

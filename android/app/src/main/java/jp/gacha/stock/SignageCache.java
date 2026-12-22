@@ -55,8 +55,7 @@ final class SignageCache {
                 if (!verify(source, out, asset.bytes(), asset.sha256())) throw new IOException("invalid media length or hash");
                 out.getFD().sync();
             }
-            if (!matches(target, asset.bytes(), asset.sha256()) && !tmp.renameTo(target))
-                throw new IOException("cannot stage media");
+            if (!matches(target, asset.bytes(), asset.sha256())) replace(tmp,target);
             try (FileOutputStream file = new FileOutputStream(next); DataOutputStream out = new DataOutputStream(file)) {
                 out.writeLong(asset.revision());
                 out.writeUTF(asset.sha256());
@@ -64,7 +63,7 @@ final class SignageCache {
                 out.flush();
                 file.getFD().sync();
             }
-            if (!next.renameTo(pointer)) throw new IOException("cannot activate media");
+            replace(next,pointer);
             File[] oldFiles=root.listFiles((d,n)->n.matches("[a-f0-9]{64}\\.mp4")&&!n.equals(target.getName()));
             if(oldFiles!=null)for(File old:oldFiles)old.delete();
             return true;
@@ -89,12 +88,27 @@ final class SignageCache {
         return asset.isFile() && asset.length() == i.bytes() ? asset : null;
     }
 
-    private static boolean matches(File file, long bytes, String hash) throws IOException {
+    /** Keep the previous file intact if same-directory atomic replacement fails. */
+    static void replace(File source,File destination) throws IOException{
+        try{NioReplace.run(source,destination);}
+        catch(LinkageError legacyAndroid){
+            // java.nio.file arrived in API 26; Android's legacy rename uses POSIX rename(2).
+            if(!source.renameTo(destination))throw new IOException("cannot replace cached file",legacyAndroid);
+        }
+    }
+    private static final class NioReplace {
+        static void run(File source,File destination)throws IOException{
+            java.nio.file.Files.move(source.toPath(),destination.toPath(),
+                java.nio.file.StandardCopyOption.ATOMIC_MOVE,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    static boolean matches(File file, long bytes, String hash) throws IOException {
         if (!file.isFile() || file.length() != bytes) return false;
         try (FileInputStream in = new FileInputStream(file)) { return verify(in, null, bytes, hash); }
     }
 
-    private static boolean verify(InputStream in, OutputStream out, long bytes, String expected) throws IOException {
+    static boolean verify(InputStream in, OutputStream out, long bytes, String expected) throws IOException {
         MessageDigest digest;
         try { digest = MessageDigest.getInstance("SHA-256"); }
         catch (java.security.NoSuchAlgorithmException ex) { throw new IOException(ex); }

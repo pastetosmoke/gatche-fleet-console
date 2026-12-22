@@ -21,6 +21,11 @@ final class WallTiming {
     }
     synchronized long position(long now,long epoch,long duration){
         if(sampled<0||now<sampled||now-sampled>600000||epoch<=0||duration<1000||duration>3600000)return -1;
+        return continuingPosition(now,epoch,duration);
+    }
+    /** Once a slot has aired, keep its phase through a temporary loss of heartbeats. */
+    synchronized long continuingPosition(long now,long epoch,long duration){
+        if(sampled<0||now<sampled||epoch<=0||duration<1000||duration>3600000)return -1;
         long elapsed=server+(now-anchor)-epoch;
         return elapsed<0?-1:elapsed%duration;
     }

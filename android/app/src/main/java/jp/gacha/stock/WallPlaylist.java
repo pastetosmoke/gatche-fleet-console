@@ -15,14 +15,35 @@ final class WallPlaylist {
     private final ExecutorService download=new java.util.concurrent.ThreadPoolExecutor(1,1,0,
             java.util.concurrent.TimeUnit.MILLISECONDS,new java.util.concurrent.ArrayBlockingQueue<>(6));
     private final java.util.concurrent.atomic.AtomicReferenceArray<Slot> slots=new java.util.concurrent.atomic.AtomicReferenceArray<>(3);
+    private final WallStandby standby;
+    private final ExecutorService disk=java.util.concurrent.Executors.newSingleThreadExecutor();
+    private final long bootElapsed=SystemClock.elapsedRealtime(), bootWall=System.currentTimeMillis();
+    private volatile Frame lastGood;
+    private volatile boolean standbyCleared;
+    private Slot saving;
+    // All clear/save requests are serialized; generation prevents a late task from reviving the UI.
+    private long generation;
     private volatile boolean closed;
     private final long[] retryAfter=new long[3];
 
-    WallPlaylist(File privateDir,String cabinet)throws IOException{
+    WallPlaylist(File privateDir,String host,String cabinet)throws IOException{
         this.cabinet=cabinet;cache=new SignageCache[3];
         for(int i=0;i<3;i++)cache[i]=new SignageCache(new File(privateDir,"wall-cache-"+i),cabinet);
+        standby=new WallStandby(privateDir,host,cabinet);
+        disk.execute(()->{
+            try{
+                Slot s=parse(standby.manifest(),false);
+                File f=s==null?null:standby.restore(s);
+                synchronized(this){if(!closed&&generation==0&&f!=null)lastGood=new Frame(s,f);}
+            }catch(Exception ignored){/* First boot or invalid snapshot: wait for a live assignment. */}
+        });
     }
-    void stop(){closed=true;for(int i=0;i<3;i++)slots.set(i,null);download.shutdownNow();}
+    synchronized void stop(){
+        closed=true;
+        for(int i=0;i<3;i++)slots.set(i,null);
+        download.shutdownNow();
+        disk.shutdown();
+    }
     private Slot parse(JSONObject j,boolean effect){
         if(j==null||!cabinet.equals(j.optString("cabinet")))return null;
         long rev=j.optLong("revision",-1),bytes=j.optLong("bytes",-1),epoch=j.optLong("epochMs",-1),duration=j.optLong("durationMs",-1);
@@ -35,12 +56,23 @@ final class WallPlaylist {
             !path.equals("/device/v2/"+cabinet+"/media/"+hash))return null;
         return new Slot(new SignageCache.Asset(cabinet,rev,hash,bytes),epoch,duration,cols,rows,col,row,path);
     }
-    synchronized void observe(JSONObject data,JSONObject effects,long server,long before,long after,Fetch fetch){
+    synchronized void observe(JSONObject data,boolean removed,JSONObject effects,long server,long before,long after,Fetch fetch){
         if(closed)return;
         long shift=clock.shift(before,after,server);
         clock.sample(before,after,server);
         android.util.Log.i("GachaWall","clock rtt "+(after-before)+"ms shift "+shift+"ms");
-        observeSlot(0,parse(data,false),after,fetch);
+        Slot next=parse(data,false);
+        if(removed){
+            slots.set(0,null);
+            if(!standbyCleared){
+                standbyCleared=true;lastGood=null;saving=null;generation++;
+                disk.execute(standby::clear);
+            }
+        }else if(next!=null){
+            standbyCleared=false;
+            Frame prior=lastGood;
+            if(prior==null||next.asset().revision()>=prior.slot().asset().revision())observeSlot(0,next,after,fetch);
+        }
         observeSlot(1,parse(effects==null?null:effects.optJSONObject("paymentApproved"),true),after,fetch);
         observeSlot(2,parse(effects==null?null:effects.optJSONObject("dispensing"),true),after,fetch);
     }
@@ -62,9 +94,49 @@ final class WallPlaylist {
         });}catch(java.util.concurrent.RejectedExecutionException ignored){}
     }
     Frame frame(int i){
+        if(closed)return null;
         Slot s=slots.get(i);
-        if(closed||s==null||(i==0&&position(s)<0))return null;
-        try{File f=cache[i].selected(s.asset());return f==null?null:new Frame(s,f);}catch(IOException e){return null;}
+        Frame fallback=i==0?offlineFrame():null;
+        if(s!=null&&(i!=0||(fallback!=null&&s.equals(fallback.slot()))||
+                clock.position(SystemClock.elapsedRealtime(),s.epoch(),s.duration())>=0)){
+            try{
+                File f=cache[i].selected(s.asset());
+                if(f!=null)return new Frame(s,f);
+            }catch(IOException ignored){}
+        }
+        return fallback;
     }
-    long position(Slot s){return clock.position(SystemClock.elapsedRealtime(),s.epoch(),s.duration());}
+
+    Frame offlineFrame(){
+        Frame f=lastGood;
+        return closed||standbyCleared||f==null||!f.file().isFile()?null:f;
+    }
+
+    /** Only a standby frame actually decoded to the display may replace the last-good snapshot. */
+    synchronized void aired(Frame frame){
+        Slot s=frame.slot();
+        Frame prior=lastGood;
+        if(closed||standbyCleared||!s.equals(slots.get(0))||s.equals(saving)||
+                (prior!=null&&s.equals(prior.slot())))return;
+        saving=s;
+        long acceptedGeneration=generation;
+        disk.execute(()->{
+            try{
+                synchronized(this){if(acceptedGeneration!=generation)return;}
+                File f=standby.save(frame);
+                synchronized(this){if(acceptedGeneration==generation)lastGood=new Frame(s,f);}
+                android.util.Log.i("GachaWall","saved standby revision "+s.asset().revision());
+            }catch(Exception e){android.util.Log.w("GachaWall","could not save offline standby",e);}
+            finally{synchronized(this){if(s.equals(saving)&&acceptedGeneration==generation)saving=null;}}
+        });
+    }
+
+    long position(Slot s){
+        long now=SystemClock.elapsedRealtime();
+        long synced=clock.continuingPosition(now,s.epoch(),s.duration());
+        if(synced>=0)return synced;
+        // After an offline cold boot, anchor to the device RTC once; never depend on it ticking smoothly.
+        long wall=bootWall+now-bootElapsed;
+        return wall>=s.epoch()&&wall<=4200000000000L?(wall-s.epoch())%s.duration():(now-bootElapsed)%s.duration();
+    }
 }

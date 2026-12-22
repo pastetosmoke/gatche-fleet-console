@@ -46,7 +46,7 @@ final class FleetPilot {
         svc=service;base=url;reg=code;
         readOnly=cabinet!=null;
         WallPlaylist playlist=null;
-        if(readOnly)try {playlist=new WallPlaylist(svc.getFilesDir(),cabinet);}catch(IOException ignored){}
+        if(readOnly)try {playlist=new WallPlaylist(svc.getFilesDir(),url.getHost(),cabinet);}catch(IOException ignored){}
         wall=playlist;
         devicePath=cabinet==null?"/device/v1/":"/device/v2/"+cabinet+"/";
         deviceAlias=cabinet==null?ALIAS:ALIAS+"-"+cabinet;
@@ -290,7 +290,7 @@ final class FleetPilot {
                 long started=SystemClock.elapsedRealtime();
                 JSONObject response=push(devicePath+"messages",msg,priv,false);
                 result=null;
-                if(wall!=null)wall.observe(response.optJSONObject("signage"),response.optJSONObject("effects"),response.optLong("serverTime"),sentAt,SystemClock.elapsedRealtime(),path->fetchWall(path,priv));
+                if(wall!=null)wall.observe(response.optJSONObject("signage"),response.has("signage")&&response.isNull("signage"),response.optJSONObject("effects"),response.optLong("serverTime"),sentAt,SystemClock.elapsedRealtime(),path->fetchWall(path,priv));
                 if(!readOnly){
                     JSONObject cmd=response.optJSONObject("command");
                     if(cmd!=null)result=apply(cmd,response.optLong("serverTime"),started);
