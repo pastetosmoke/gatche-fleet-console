@@ -217,22 +217,7 @@ def garage():
         swap('value="{{%s}}"' % key)
     swap('value="{{wz.isDone}}" hint-placeholder-val="{{ false }}">\n', '''<span class="sub">{{seenText}}</span>
       <div class="fc-form"><sc-for list="{{fields}}" as="f" hint-placeholder-count="8"><label class="fld"><span class="fld-l">{{f.label}}</span><input class="inp" type="{{f.type}}" value="{{f.val}}" sc-camel-on-change="{{f.on}}"></label></sc-for></div>
-      <button class="bt bt-y" sc-camel-on-click="{{save}}">保存する</button>
-      <div class="fc-wall-group" aria-label="待機映像グループ">
-        <h3>待機映像グループ <span class="chip">{{groupCabinet}}</span></h3>
-        <p>保存済み：{{groupCurrent}}。所属の保存だけでは映像は切り替わりません。</p>
-        <sc-if value="{{groupReady}}" hint-placeholder-val="{{ false }}">
-          <div class="fc-wall-options"><sc-for list="{{groupChoices}}" as="g" hint-placeholder-count="0">
-            <button type="button" class="{{g.cls}}" aria-pressed="{{g.pressed}}" sc-camel-on-click="{{g.choose}}">{{g.label}}</button>
-          </sc-for></div>
-        </sc-if>
-        <div class="fc-wall-options">
-          <sc-if value="{{groupDirty}}" hint-placeholder-val="{{ false }}"><button type="button" class="bt bt-y bt-sm" sc-camel-on-click="{{saveGroupChoice}}">所属を保存</button></sc-if>
-          <button type="button" class="bt bt-sm" sc-camel-on-click="{{reloadGroups}}">割り当てを再読み込み</button>
-          <a href="/groups" class="bt bt-sm">グループ設定・映像配信</a>
-        </div>
-        <p role="status">{{groupNote}}</p>
-      </div>''')
+      <button class="bt bt-y" sc-camel-on-click="{{save}}">保存する</button>''')
 
 def upload():
     pass
@@ -277,8 +262,7 @@ for current, guid in [('home', ORDER[0]), ('restock', ORDER[1]), ('ledger', ORDE
     t, n = re.subn(r'(<head[^>]*>)', lambda m: m[1] + head, t, count=1)
     if n != 1:
         raise SystemExit(current + ': no head')
-    garage_style = '<style>.fc-wall-group{margin-top:14px;padding:12px;border:2px solid #1e1b3a;border-radius:14px;background:#fff;color:#1e1b3a;min-width:0}.fc-wall-group h3,.fc-wall-group p{margin:0 0 8px;overflow-wrap:anywhere}.fc-wall-group p:empty{display:none}.fc-wall-options{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.fc-wall-options .bt{white-space:normal;text-align:left;max-width:100%}</style>' if current == 'garage' else ''
-    PAGES[current] = t.replace('</head>', EXTRA + garage_style + '</head>', 1)
+    PAGES[current] = t.replace('</head>', EXTRA + '</head>', 1)
     print(current, len(PAGES[current]))
 
 (HERE / 'wall4-pages.js').write_text('export default ' + json.dumps(PAGES, ensure_ascii=False) + ';\n', encoding='utf-8', newline='\n')

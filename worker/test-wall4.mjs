@@ -178,7 +178,15 @@ assert.deepEqual((await groupState()).layout,{revision:0,groups:[]});
 assert.equal((await groupApi("")).status,401);
 assert.equal((await call("/groups")).status,303);
 assert.equal((await call("/garage")).status,303);
-assert.match(await (await call("/garage",{headers:admin})).text(),/fc-wall-group/);
+for(const path of ["/home","/restock","/ledger","/settle","/garage","/upload","/groups"]){
+  const page=await (await call(path,{headers:admin})).text();
+  assert.match(page,/<nav class="dock" aria-label="画面切替">[\s\S]*?href="\/groups"/);
+  if(path==="/groups")assert.match(page,/href="\/groups" aria-current="page"/);
+  if(path==="/garage"){
+    assert.match(page,/id="garageQr"/);
+    assert.doesNotMatch(page,/aria-label="待機映像グループ"/);
+  }
+}
 assert.match(await (await call("/groups",{headers:admin})).text(),/window\.wallKit=/);
 assert.equal((await saveGroups(groupSpec,0,{Origin:"https://else.example"})).status,403);
 assert.equal((await saveGroups([{id:"g1",name:"Diagonal",members:["M-33","M-31"]}],0)).status,400);
@@ -280,3 +288,41 @@ if(!beforeSlot.enabled){
   assert.equal((await (await send(privateKey,"/device/v2/M-35/messages",{state:{connected:false,age:-1}})).json()).signage,null);
   console.log("PASS: garage QR approval, one isolated slot, signed claim, unchanged original four");
 }
+
+// Arbitrary member selection and explicit tile placement are independent of the physical map.
+const mirror={id:'g1',name:'Any three',mode:'mirror',members:['M-33','M-32','M-31']};
+const arrange={id:'g1',name:'3 with missing panel',mode:'tiles',members:mirror.members,cols:3,rows:2,tiles:[
+  {id:'M-31',col:0,row:0},{id:'M-33',col:2,row:0},{id:'M-32',col:1,row:1}
+]};
+const layoutRev=(await groupState()).layout.revision;
+const flexibleBefore=await readAll();
+const unordered=[...arrange.tiles];
+const bad=[{...arrange,tiles:[unordered[0],{...unordered[1],col:0},unordered[2]]},{...arrange,cols:1},{...arrange,tiles:unordered.slice(1)},{...arrange,cols:5},{...mirror,tiles:unordered}];
+for(const x of bad)assert.equal((await saveGroups([x],layoutRev)).status,400);
+const diagonal={...mirror,id:'g2',members:['M-33','M-31']};
+assert.equal((await saveGroups([diagonal],layoutRev)).status,200);
+assert.deepEqual(await readAll(),flexibleBefore);
+assert.equal((await saveGroups([mirror],layoutRev+1)).status,200);
+const mirrorBlob=clip(4112), tileBlob=clip(8224);
+assert.equal((await groupPut('g1',mirrorBlob,layoutRev+2)).status,201);
+const mirrorPlan=await readAll();
+for(const mid of mirror.members){
+ const p=mirrorPlan[mid];
+ assert.deepEqual([p.cols,p.rows,p.col,p.row,p.sha256],[1,1,0,0,sha(mirrorBlob)]);
+ assert.equal(p.epochMs,mirrorPlan['M-33'].epochMs);
+}
+assert.deepEqual(mirrorPlan['M-34'],flexibleBefore['M-34']);
+assert.equal((await saveGroups([arrange],layoutRev+2)).status,200);
+assert.deepEqual(await readAll(),mirrorPlan);
+assert.equal((await groupPut('g1',tileBlob,layoutRev+2,mirrorPlan['M-33'].revision)).status,409);
+assert.equal((await groupPut('g1',tileBlob,layoutRev+3,mirrorPlan['M-33'].revision)).status,201);
+const tiled=await readAll();
+for(const {id,col,row} of arrange.tiles){
+ const p=tiled[id];
+ assert.deepEqual([p.cols,p.rows,p.col,p.row,p.sha256],[3,2,col,row,sha(tileBlob)]);
+ assert.equal(p.epochMs,tiled['M-33'].epochMs);
+}
+assert.deepEqual(tiled['M-34'],flexibleBefore['M-34']);
+assert.deepEqual((await groupState()).active[0].tiles,arrange.tiles);
+assert.deepEqual((await from('M-31')).effects,effectsBefore);
+console.log("PASS: diagonal membership, three mirrored cabinets, blank tiles and manual positions, save is not republish");

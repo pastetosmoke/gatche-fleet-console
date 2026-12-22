@@ -16,6 +16,29 @@ export function makeTiles(ids){
  if(cols*rows!==found.length)return null;
  return found.map(({id,col,row})=>({id,cols,rows,col:col-left,row:row-top}));
 }
+export function groupTiles(group){
+ const ids=group?.members;
+ if(!Array.isArray(ids)||!ids.length||ids.length>cabinets.length||new Set(ids).size!==ids.length||
+    ids.some(id=>!cabinets.some(c=>c.id===id)))return null;
+ if(group.mode===undefined)return makeTiles(ids);
+ if(group.mode==="mirror"){
+  if(group.tiles!==undefined||group.cols!==undefined||group.rows!==undefined)return null;
+  return ids.map(id=>({id,cols:1,rows:1,col:0,row:0}));
+ }
+ const {cols,rows,tiles}=group;
+ if(group.mode!=="tiles"||!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||rows<1||cols>4||rows>4||
+    !Array.isArray(tiles)||tiles.length!==ids.length)return null;
+ const usedIds=new Set(), usedCells=new Set(), result=[];
+ for(const t of tiles){
+  if(!t||!ids.includes(t.id)||usedIds.has(t.id)||!Number.isInteger(t.col)||!Number.isInteger(t.row)||
+     t.col<0||t.col>=cols||t.row<0||t.row>=rows)return null;
+  const key=t.row*cols+t.col;
+  if(usedCells.has(key))return null;
+  usedIds.add(t.id);usedCells.add(key);
+  result.push({id:t.id,cols,rows,col:t.col,row:t.row});
+ }
+ return result.sort((a,b)=>a.row-b.row||a.col-b.col);
+}
 function cleanGroups(list){
  if(!Array.isArray(list)||list.length>4)return null;
  const used=new Set(), keys=new Set(), result=[];
@@ -23,11 +46,14 @@ function cleanGroups(list){
   if(!row||typeof row.id!=="string"||!idRE.test(row.id)||keys.has(row.id)||typeof row.name!=="string")return null;
   const name=row.name.trim();
   if(!name||name.length>36||/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(name))return null;
-  const tiles=makeTiles(row.members);
+  const tiles=groupTiles(row);
   if(!tiles||tiles.some(x=>used.has(x.id)))return null;
   const members=tiles.map(x=>x.id);
   members.forEach(x=>used.add(x));
-  keys.add(row.id);result.push({id:row.id,name,members});
+  keys.add(row.id);
+  const config=row.mode==="tiles"?{mode:row.mode,cols:row.cols,rows:row.rows,tiles:tiles.map(({id,col,row})=>({id,col,row}))}:
+    row.mode==="mirror"?{mode:row.mode}:{};
+  result.push({id:row.id,name,members,...config});
  }
  return result.sort((a,b)=>a.id.localeCompare(b.id));
 }
@@ -81,7 +107,7 @@ export async function handleGroupStorage(storage,req){
    if(state.layout.revision!==body.expectedRevision)return fail(409,"layout_changed");
    for(const active of Object.values(state.active)){
     const row=next.find(x=>x.id===active.id);
-    if(!row||row.members.join()!==active.members.map(m=>m.id).join())return fail(409,"reset_active_group_first");
+    if(!row||[...row.members].sort().join()!==active.members.map(m=>m.id).sort().join())return fail(409,"reset_active_group_first");
    }
    state.layout={revision:state.layout.revision+1,groups:next};
    await t.put(groupKey,state);
@@ -119,14 +145,17 @@ export async function handleGroupStorage(storage,req){
   const revision=nextRevision(state,plan);
   state.seq=revision;
   if(upload){
-   const members=makeTiles(group.members);
+   const members=groupTiles(group);
+   if(!members)return fail(400,"invalid_groups");
+   const config=group.mode==="tiles"?{mode:group.mode,cols:group.cols,rows:group.rows,tiles:group.tiles}:
+     group.mode==="mirror"?{mode:group.mode}:{};
    const epochMs=Date.now()+KEEP;
    const existing=await t.get(sizeKey(sha));
    if(!existing){
     for(let i=0;i*CHUNK<bytes.length;i++)await t.put(chunkKey(sha,i),bytes.slice(i*CHUNK,(i+1)*CHUNK));
     await t.put(sizeKey(sha),{size:bytes.length});
    }
-   state.active[id]={id,name:group.name,sha256:sha,bytes:bytes.length,durationMs:duration,epochMs,revision,members,nameOnDisk:filename};
+   state.active[id]={id,name:group.name,sha256:sha,bytes:bytes.length,durationMs:duration,epochMs,revision,members,nameOnDisk:filename,...config};
   }else{
    delete state.active[id];
    for(const {id:mid} of prior.members)state.fallback[mid]=revision;

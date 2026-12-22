@@ -8,6 +8,7 @@ import { slots, panel, assets as liveAssets } from "./wall4-live-media.js";
 import { UNITS } from "./wall4-ops.js";
 import { groupsPath } from "./wall4-group-store.js";
 import { groupsPage } from "./wall4-groups-page.js";
+import { fleetDock, nativeGroupsDock } from "./wall4-fleet-dock.js";
 import { garageEnrollment } from "./wall4-garage-enrollment.js";
 // The existing upload page is generated with the same encoder the group editor uses.
 const kitStart = PAGES.upload.indexOf("window.wallKit=");
@@ -112,7 +113,8 @@ export default {
       return service.fetch(request,{...inner,DEVICE_PAIRING:"0",FLEET_CABINETS:roster(IDS)});
     }
     const ops = (p, init) => env.OPS.getByName("wall4").fetch(new Request("https://store" + p, init));
-    const page = path === "/groups" ? groupsPage.replace("<!--WALL_KIT-->", () => "<script>" + packedKit + "</script>") : PAGES[path.slice(1)];
+    const page = path === "/groups" ? groupsPage.replace("<!--WALL_KIT-->", () => "<script>" + packedKit + "</script>")
+      .replace("<!--FLEET_NAV-->", () => nativeGroupsDock(PAGES.garage)) : PAGES[path.slice(1)];
     if (path === "/api/groups" || path.startsWith("/api/groups/")) {
       const session = await admin();
       if (!session.ok) return session;
@@ -174,7 +176,7 @@ export default {
       if (!(await admin()).ok) return new Response(null, {status: 303, headers: {Location: "/login"}});
       const html = path === "/upload" ? page.replace("</head>", () => liveAssets + "</head>")
         .replace(/(<main [^>]+>)/, (_, tag) => tag + panel) : path === "/garage" ? garageEnrollment(page) : page;
-      return new Response(html, {headers: {
+      return new Response(path === "/groups" ? html : fleetDock(html), {headers: {
         "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private,no-store", "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "same-origin", "Content-Security-Policy": "default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
           "style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; " +
