@@ -44,6 +44,9 @@ public class GachaService extends Service implements EspLink.Listener {
     private static final String CHANNEL = "gacha";
     private static final String ACTION_USB_PERMISSION = "jp.gacha.stock.USB_PERMISSION";
     private static final int MAX_EVENTS = 300;
+    private static final String ACTION_TEST_SCREEN = "jp.gacha.stock.TEST_SCREEN";
+    private StorefrontState.View testView;
+    private long testUntil;
     /** Commands the app and the admin page may send. Everything else is refused. */
     static final Pattern ALLOWED = Pattern.compile(
             "^(STATUS|HELLO|MREAD (A00[1-9A-E]|[1-9]|1[0-4])|MWRITE (A00[47]|[47]) \\d{1,4}|DROP|COUNT \\d{1,4}|ADD \\d{1,4}|RECONCILE \\d{1,4}|PAUSE [01]|DONE \\d{1,3}|PRESS [1-4]( \\d{2,4})?|KEY [0-9A-Z]|HIDAUTO [01])$");
@@ -54,14 +57,16 @@ public class GachaService extends Service implements EspLink.Listener {
     private UsbManager usb;
     private EspLink link;
     private WebServer web;
-    private FleetPilot fleetPilot;
+    private volatile FleetPilot fleetPilot;
     private PowerManager.WakeLock wake;
     private long lastPermissionAsk;
 
     private final Object lock = new Object();
+    private final StorefrontState storefront=new StorefrontState();
     private JSONObject lastStatus;
     private JSONObject lastHello;
     private long lastStatusAt;
+    private long fleetStatusElapsed = -1;
     private String linkState = "未接続";
     private final ArrayDeque<JSONObject> events = new ArrayDeque<>();
 
@@ -91,11 +96,23 @@ public class GachaService extends Service implements EspLink.Listener {
         loadEventsFromDisk();
         main.post(tick);
         fleetPilot = FleetPilot.start(this);
+        // A wall cabinet shows the screen itself, including after boot.
+        if (fleetPilot != null && fleetPilot.wall() != null)
+            startActivity(new Intent(this, StorefrontActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         main.post(this::ensureConnected);
+        // Screen rehearsal from adb (this service is not exported). Display only: no USB, stock or sales.
+        if(intent!=null&&ACTION_TEST_SCREEN.equals(intent.getAction())){
+            String view=intent.getStringExtra("view");
+            synchronized(lock){
+                testView=null;
+                for(StorefrontState.View v:StorefrontState.View.values())if(v.name().equals(view))testView=v;
+                testUntil=android.os.SystemClock.elapsedRealtime()+Math.max(0,Math.min(intent.getIntExtra("ms",0),60000));
+            }
+        }
         return START_STICKY;
     }
 
@@ -166,7 +183,11 @@ public class GachaService extends Service implements EspLink.Listener {
     private void ensureConnected() {
         UsbDevice d = EspLink.find(usb);
         if (d == null) {
-            if (link.isOpen()) link.close();
+            synchronized (lock) {
+                fleetStatusElapsed = -1;
+                storefront.reset();
+                if (link.isOpen()) link.close();
+            }
             setLinkState("ESPが見つかりません（USBを確認）");
             return;
         }
@@ -186,7 +207,12 @@ public class GachaService extends Service implements EspLink.Listener {
             }
             return;
         }
-        String err = link.open(d);
+        String err;
+        synchronized (lock) {
+            fleetStatusElapsed = -1;
+            storefront.reset();
+            err = link.open(d);
+        }
         if (err != null) setLinkState(err);
         else { setLinkState("接続中（応答待ち）"); link.send("STATUS"); link.send("HELLO"); }
     }
@@ -203,7 +229,13 @@ public class GachaService extends Service implements EspLink.Listener {
         String t = j.optString("t");
         long now = System.currentTimeMillis();
         if ("st".equals(t)) {
-            synchronized (lock) { lastStatus = j; lastStatusAt = now; }
+            synchronized (lock) {
+                lastStatus = j; lastStatusAt = now; fleetStatusElapsed = android.os.SystemClock.elapsedRealtime();
+                boolean blocked=!j.optBoolean("storage") || j.optBoolean("paused",true) || j.optBoolean("menu",true)
+                        || j.optBoolean("audit",true) || j.optBoolean("reconcile",true) || !j.optBoolean("gate");
+                storefront.status(fleetStatusElapsed,j.optLong("boot",-1),j.optString("sale"),
+                        j.optBoolean("ready") && j.optBoolean("counted"),j.optBoolean("pending",true),blocked);
+            }
             return;
         }
         if ("hello".equals(t)) { onHello(j, now); return; }
@@ -217,6 +249,10 @@ public class GachaService extends Service implements EspLink.Listener {
             try { j.put("phone", now); } catch (Exception ignored) { }
             addEvent(j);
             if ("ev".equals(t)) {
+                synchronized(lock) {
+                    storefront.event(android.os.SystemClock.elapsedRealtime(),j.optLong("boot",-1),j.optLong("seq",-1),
+                            j.optString("ev"),j.optString("detail"));
+                }
                 final JSONObject ev = j;
                 main.post(() -> EtvBridge.onEvent(this, ev));
                 postWebhook(ev);
@@ -290,7 +326,61 @@ public class GachaService extends Service implements EspLink.Listener {
         return null;
     }
 
+    boolean fleetHidAutoCapable() {
+        synchronized (lock) {
+            JSONObject st = lastStatus;
+            return st != null && HidAutoPolicy.capable(link.isOpen(), fleetStatusAge(),
+                st.opt("fw"), st.opt("hidAuto"), st.opt("sale"), st.opt("pending"),
+                st.opt("credit"), st.opt("menu"));
+        }
+    }
+
+    /** Only the explicit signed Cloudflare action can enter this path. */
+    boolean sendFleetHidAuto(Object enabled) {
+        synchronized (lock) {
+            JSONObject st = lastStatus;
+            if (st == null) return false;
+            String cmd = HidAutoPolicy.command(enabled, link.isOpen(), fleetStatusAge(),
+                st.opt("fw"), st.opt("hidAuto"), st.opt("sale"), st.opt("pending"),
+                st.opt("credit"), st.opt("menu"));
+            return cmd != null && sendCommand(cmd, "Cloudflare") == null;
+        }
+    }
+
+    boolean fleetCommandCapable(String kind) {
+        synchronized (lock) {
+            JSONObject st=lastStatus;
+            return FleetCommandPolicy.capable(kind,link.isOpen(),fleetStatusAge(),st==null?null:st::opt);
+        }
+    }
+
+    /** Policy and queue replay checks do not constitute an ESP acknowledgement. */
+    String sendFleetCommand(String kind, JSONObject params) {
+        synchronized (lock) {
+            JSONObject st=lastStatus;
+            FleetCommandPolicy.Decision d=FleetCommandPolicy.command(kind,params::opt,link.isOpen(),fleetStatusAge(),
+                st==null?null:st::opt);
+            if(d.result!=null)return d.result;
+            return sendCommand(d.command,"Cloudflare")==null?"usb_sent":"usb_failed";
+        }
+    }
+
+    private long fleetStatusAge() {
+        return fleetStatusElapsed < 0 ? -1 : android.os.SystemClock.elapsedRealtime() - fleetStatusElapsed;
+    }
+
     // ---------------------------------------------------------------- state for UI / web
+    WallPlaylist wallPlaylist(){return fleetPilot==null?null:fleetPilot.wall();}
+
+    StorefrontState.View storefrontView() {
+        synchronized(lock) {
+            if(testView!=null&&android.os.SystemClock.elapsedRealtime()<testUntil)return testView;
+            StorefrontState.View view=link.isOpen()?storefront.view(android.os.SystemClock.elapsedRealtime()):StorefrontState.View.UNKNOWN;
+            // A signage screen keeps playing without a usable ESP; known transaction states still win.
+            return view==StorefrontState.View.UNKNOWN&&fleetPilot!=null&&fleetPilot.signageOnly()?StorefrontState.View.IDLE:view;
+        }
+    }
+
     public JSONObject snapshot() {
         JSONObject o = new JSONObject();
         try {

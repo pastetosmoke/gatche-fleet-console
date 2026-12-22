@@ -10,8 +10,8 @@ android {
         applicationId 'jp.gacha.stock'
         minSdk 23
         targetSdk 36
-        versionCode 7
-        versionName '0.7-fleet-pilot'
+        versionCode 19
+        versionName '0.19-wall4'
     }
     buildTypes {
         release { minifyEnabled false }
@@ -22,3 +22,5 @@ android {
         encoding 'UTF-8'
     }
 }
+
+dependencies { implementation 'com.google.zxing:core:3.5.3' }

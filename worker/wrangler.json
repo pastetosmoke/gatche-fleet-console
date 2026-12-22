@@ -1,1 +1,30 @@
-{"name":"gacha-fleet-pilot","main":"worker.js","compatibility_date":"2026-12-13","workers_dev":true,"preview_urls":false,"durable_objects":{"bindings":[{"name":"PILOT","class_name":"PilotCabinet"}]},"migrations":[{"tag":"v1","new_sqlite_classes":["PilotCabinet"]}]}
+{
+  "name": "gacha-fleet-pilot",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PILOT",
+        "class_name": "PilotCabinet"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PilotCabinet"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

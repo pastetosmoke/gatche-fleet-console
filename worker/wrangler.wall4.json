@@ -1,0 +1,10 @@
+{
+  "name": "gacha-wall4-screensaver",
+  "main": "wall4.js",
+  "compatibility_date": "2026-08-06",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{"type": "Data", "globs": ["**/*.mp4"], "fallthrough": true}],
+  "durable_objects": {"bindings": [{"name": "PILOT", "class_name": "PilotCabinet"}, {"name": "MEDIA", "class_name": "MediaStore"}, {"name": "OPS", "class_name": "OpsStore"}]},
+  "migrations": [{"tag": "wall4-v1", "new_sqlite_classes": ["PilotCabinet"]}, {"tag": "wall4-v2", "new_sqlite_classes": ["MediaStore"]}, {"tag": "wall4-v3", "new_sqlite_classes": ["OpsStore"]}]
+}
