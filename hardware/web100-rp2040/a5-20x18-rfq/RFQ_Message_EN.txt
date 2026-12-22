@@ -1,0 +1,5 @@
+Subject: WEB100 A5 (20 x 18 mm) USB-C interface board — engineering review and turnkey PCBA RFQ
+
+Please review the attached KiCad placement draft and quote separately for completion of routing and DFM, turnkey four-layer double-sided PCBA, WEB100 connector assembly, firmware programming, and USB testing. Please quote 5 / 10 / 50 / 100 finished boards with unit prices, one-time charges, lead time and shipping terms.
+
+This is an engineering/RFQ draft, not a manufacturing release. Please identify any mating-header, underside clearance, mounting screw or USB plug-access issues, and propose panelization, board thickness and test plan. Do not fabricate, purchase parts or start production before written approval. Thank you.

@@ -1,0 +1,4822 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T17:54:29",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.99.0",
+    "schematic_parity": [
+        {
+            "description": "WEB100:USB_C_HRO_TYPE-C-31-M-12_EdgeSilk はシンボルのフットプリント フィルター ( USB*C*Receptacle* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 114.25,
+                        "y": 114.35
+                    },
+                    "uuid": "b5926409-96e0-5082-9d62-c8665d0d0572"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm はシンボルのフットプリント フィルター ( *SOIC*5.3x5.3mm*P1.27mm* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U4",
+                    "pos": {
+                        "x": 104.12,
+                        "y": 110.76
+                    },
+                    "uuid": "a7e53690-c856-5be0-a3c5-8514be4b132c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WEB100:J1_WEB100_Directfit はシンボルのフットプリント フィルター ( Connector*:*_2x??_* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "536a8d2d-7da9-5f15-8501-705d33843fbd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WEB100:J2_WEB100_Directfit はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "8fe3b42e-1f1a-5dd4-83db-58bd110bde0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WEB100:Nayax_Service_Solder_Lands_1x03 はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J4",
+                    "pos": {
+                        "x": 114.52,
+                        "y": 108.11
+                    },
+                    "uuid": "74810f9d-1d46-5e1c-a86a-35ae1ab874f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q1",
+                    "pos": {
+                        "x": 104.81,
+                        "y": 101.52
+                    },
+                    "uuid": "8043e923-abe7-50b1-978f-fa940bc9e21b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q2",
+                    "pos": {
+                        "x": 101.87,
+                        "y": 101.52
+                    },
+                    "uuid": "87e5e210-8574-538f-aac3-2b93377aa3fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q3",
+                    "pos": {
+                        "x": 116.48,
+                        "y": 115.66
+                    },
+                    "uuid": "56ffd553-7c33-50ef-aa81-4cc44923824d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q4",
+                    "pos": {
+                        "x": 111.65,
+                        "y": 116.01
+                    },
+                    "uuid": "c79ccb7b-d9c3-5dd3-9302-19c7637279db"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q5",
+                    "pos": {
+                        "x": 116.32,
+                        "y": 113.42
+                    },
+                    "uuid": "5d40e372-58fd-522b-b843-d14381cd0a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q6",
+                    "pos": {
+                        "x": 115.07,
+                        "y": 101.52
+                    },
+                    "uuid": "89336b78-134c-5fc5-b291-ed322c644c83"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "WEB100-A5-20x18-USB-C-REVIEW.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 43 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 109.7
+                    },
+                    "uuid": "b16540d4-3c92-53e1-85f0-df78ddd6bdeb"
+                },
+                {
+                    "description": "パッド 44 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 110.1
+                    },
+                    "uuid": "02876ff9-bc71-53f4-bfff-0b1786ca44da"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 44 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 110.1
+                    },
+                    "uuid": "02876ff9-bc71-53f4-bfff-0b1786ca44da"
+                },
+                {
+                    "description": "パッド 48 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 111.7
+                    },
+                    "uuid": "33bac402-ff3d-5f52-aeb4-946401c3aaa0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 48 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 111.7
+                    },
+                    "uuid": "33bac402-ff3d-5f52-aeb4-946401c3aaa0"
+                },
+                {
+                    "description": "パッド 49 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 112.1
+                    },
+                    "uuid": "041a94cc-b7f3-52b4-856b-d1eb630ee9d3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 42 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.98,
+                        "y": 108.8625
+                    },
+                    "uuid": "b9a0cb5c-3152-5087-b5cd-4f1fd64a2cfc"
+                },
+                {
+                    "description": "パッド 43 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 109.7
+                    },
+                    "uuid": "b16540d4-3c92-53e1-85f0-df78ddd6bdeb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 42 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.98,
+                        "y": 108.8625
+                    },
+                    "uuid": "b9a0cb5c-3152-5087-b5cd-4f1fd64a2cfc"
+                },
+                {
+                    "description": "パッド 33 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.58,
+                        "y": 108.8625
+                    },
+                    "uuid": "c25e42f1-ce11-5009-b91a-c1082d472a0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.98,
+                        "y": 115.7375
+                    },
+                    "uuid": "9ab34ba5-84de-567e-9e8f-0ab48e46f49d"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.24,
+                        "y": 116.8
+                    },
+                    "uuid": "24b810ee-fee3-5cbb-873e-82e4deebaed5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C18 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.68,
+                        "y": 116.8
+                    },
+                    "uuid": "555b68fe-ea2c-5ba8-8ad3-c85f32046a44"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.24,
+                        "y": 116.8
+                    },
+                    "uuid": "24b810ee-fee3-5cbb-873e-82e4deebaed5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.12,
+                        "y": 116.8
+                    },
+                    "uuid": "2e72cc4b-cfb6-5007-8e12-b025535e2b4d"
+                },
+                {
+                    "description": "パッド 10 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.58,
+                        "y": 115.7375
+                    },
+                    "uuid": "9545cc08-04a7-545c-834a-f6805c93294f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.12,
+                        "y": 116.8
+                    },
+                    "uuid": "2e72cc4b-cfb6-5007-8e12-b025535e2b4d"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C18 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.68,
+                        "y": 116.8
+                    },
+                    "uuid": "555b68fe-ea2c-5ba8-8ad3-c85f32046a44"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 33 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.58,
+                        "y": 108.8625
+                    },
+                    "uuid": "c25e42f1-ce11-5009-b91a-c1082d472a0b"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - TP1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.86,
+                        "y": 109.06
+                    },
+                    "uuid": "fce9ed63-9350-5828-93fc-80fc0d45a240"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 10 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.58,
+                        "y": 115.7375
+                    },
+                    "uuid": "9545cc08-04a7-545c-834a-f6805c93294f"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 107.8475,
+                        "y": 116.83
+                    },
+                    "uuid": "0ec01466-44a1-58bc-9115-2fd3d3c3f706"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 8 [+3V3] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 106.595,
+                        "y": 112.665
+                    },
+                    "uuid": "4de0bb82-3c81-5de9-90b6-02cf3c70bb99"
+                },
+                {
+                    "description": "パッド 10 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.58,
+                        "y": 115.7375
+                    },
+                    "uuid": "9545cc08-04a7-545c-834a-f6805c93294f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C7 ( F.Cu 上)",
+                    "pos": {
+                        "x": 107.89,
+                        "y": 117.23
+                    },
+                    "uuid": "e3f6bc03-2d47-5c4e-97e3-92f09d86ece3"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 107.8475,
+                        "y": 116.83
+                    },
+                    "uuid": "0ec01466-44a1-58bc-9115-2fd3d3c3f706"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 22 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.1
+                    },
+                    "uuid": "d1aae84f-8b1a-5c28-b365-c2e1151dd420"
+                },
+                {
+                    "description": "パッド 8 [+3V3] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 106.595,
+                        "y": 112.665
+                    },
+                    "uuid": "4de0bb82-3c81-5de9-90b6-02cf3c70bb99"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - TP1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.86,
+                        "y": 109.06
+                    },
+                    "uuid": "fce9ed63-9350-5828-93fc-80fc0d45a240"
+                },
+                {
+                    "description": "パッド 22 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.1
+                    },
+                    "uuid": "d1aae84f-8b1a-5c28-b365-c2e1151dd420"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 113.71
+                    },
+                    "uuid": "5f022f6d-25a5-5dbc-bfa9-ca07e5f70db5"
+                },
+                {
+                    "description": "パッド 22 [+3V3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.1
+                    },
+                    "uuid": "d1aae84f-8b1a-5c28-b365-c2e1151dd420"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 113.71
+                    },
+                    "uuid": "5f022f6d-25a5-5dbc-bfa9-ca07e5f70db5"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.31,
+                        "y": 114.17
+                    },
+                    "uuid": "bc7742df-a221-5e0d-be91-9d170428d8eb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 110.87,
+                        "y": 108.41
+                    },
+                    "uuid": "bdb0a592-78ed-5cfc-9c0b-a419b3d1381d"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - R6 ( B.Cu 上)",
+                    "pos": {
+                        "x": 110.87,
+                        "y": 109.73
+                    },
+                    "uuid": "16daf103-8b10-5f15-a006-d982df154134"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 110.87,
+                        "y": 108.41
+                    },
+                    "uuid": "bdb0a592-78ed-5cfc-9c0b-a419b3d1381d"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - TP1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.86,
+                        "y": 109.06
+                    },
+                    "uuid": "fce9ed63-9350-5828-93fc-80fc0d45a240"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 110.87,
+                        "y": 108.41
+                    },
+                    "uuid": "bdb0a592-78ed-5cfc-9c0b-a419b3d1381d"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.8475,
+                        "y": 101.88
+                    },
+                    "uuid": "20508df9-886b-5615-b5d9-aba7515a63cb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.31,
+                        "y": 114.17
+                    },
+                    "uuid": "bc7742df-a221-5e0d-be91-9d170428d8eb"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 115.1725
+                    },
+                    "uuid": "a8983364-5e48-5b62-ad6e-d6cf3bcb86e4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.31,
+                        "y": 114.17
+                    },
+                    "uuid": "bc7742df-a221-5e0d-be91-9d170428d8eb"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.2175,
+                        "y": 112.6
+                    },
+                    "uuid": "df63ed49-0eb6-5ea0-9722-fafef7720491"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C6 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.25,
+                        "y": 111.93
+                    },
+                    "uuid": "47ada681-b706-571f-b54d-c4f545793ec6"
+                },
+                {
+                    "description": "パッド 5 [+3V3] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.2175,
+                        "y": 112.6
+                    },
+                    "uuid": "df63ed49-0eb6-5ea0-9722-fafef7720491"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 116.91,
+                        "y": 117.15
+                    },
+                    "uuid": "6ec9bdfb-a985-5376-9e1d-3ee55bbb1199"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 114.1
+                    },
+                    "uuid": "721ea852-70a9-5128-a8de-aaba0d091177"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 110.475
+                    },
+                    "uuid": "fb332ade-f8d4-5db9-8d88-2bbeed540e70"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C6 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.25,
+                        "y": 111.93
+                    },
+                    "uuid": "47ada681-b706-571f-b54d-c4f545793ec6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 110.475
+                    },
+                    "uuid": "fb332ade-f8d4-5db9-8d88-2bbeed540e70"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C9 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 106.95
+                    },
+                    "uuid": "e2f66378-5873-5998-8b3c-a46a16425395"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 114.1
+                    },
+                    "uuid": "721ea852-70a9-5128-a8de-aaba0d091177"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C19 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 114.1
+                    },
+                    "uuid": "b564f274-f4c4-56f7-a0eb-b445e9f9638b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - R8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.56,
+                        "y": 112.67
+                    },
+                    "uuid": "0576817b-f0e0-5cf1-a822-12beb864db00"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 114.1
+                    },
+                    "uuid": "721ea852-70a9-5128-a8de-aaba0d091177"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - R8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.56,
+                        "y": 112.67
+                    },
+                    "uuid": "0576817b-f0e0-5cf1-a822-12beb864db00"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 110.475
+                    },
+                    "uuid": "fb332ade-f8d4-5db9-8d88-2bbeed540e70"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [+3V3] - C9 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 106.95
+                    },
+                    "uuid": "e2f66378-5873-5998-8b3c-a46a16425395"
+                },
+                {
+                    "description": "パッド 1 [+3V3] - C10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.07,
+                        "y": 103.69
+                    },
+                    "uuid": "d0609721-a635-5fe5-bab6-37cd66f54029"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.9825,
+                        "y": 102.17
+                    },
+                    "uuid": "9f6223ce-3493-52e4-8049-0d965980de54"
+                },
+                {
+                    "description": "パッド 2 [GND] - R18 ( B.Cu 上)",
+                    "pos": {
+                        "x": 100.77,
+                        "y": 100.9
+                    },
+                    "uuid": "6df5b919-135d-51aa-8909-cb5cb7188676"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.9825,
+                        "y": 102.17
+                    },
+                    "uuid": "9f6223ce-3493-52e4-8049-0d965980de54"
+                },
+                {
+                    "description": "パッド 2 [GND] - C13 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.77,
+                        "y": 105.92
+                    },
+                    "uuid": "0d9280d5-e588-590e-b355-d7adaf7f0cdd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 4 [GND] - Y1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.42,
+                        "y": 116.1
+                    },
+                    "uuid": "3758a08d-fd9e-5e74-959f-85bb83d8a88f"
+                },
+                {
+                    "description": "パッド 2 [GND] - R17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.44,
+                        "y": 116.8
+                    },
+                    "uuid": "00e5bf0f-3a12-5ee1-b765-2af149e70ae5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.44,
+                        "y": 116.8
+                    },
+                    "uuid": "00e5bf0f-3a12-5ee1-b765-2af149e70ae5"
+                },
+                {
+                    "description": "パッド 2 [GND] - C3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.88,
+                        "y": 116.8
+                    },
+                    "uuid": "675a0bc8-ad98-536f-a1fc-2c6228e1e7bd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 4 [GND] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.645,
+                        "y": 108.855
+                    },
+                    "uuid": "5c9dff18-b72b-5dfd-8d30-bed625b2688a"
+                },
+                {
+                    "description": "パッド 2 [GND] - C13 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.77,
+                        "y": 105.92
+                    },
+                    "uuid": "0d9280d5-e588-590e-b355-d7adaf7f0cdd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.88,
+                        "y": 116.8
+                    },
+                    "uuid": "675a0bc8-ad98-536f-a1fc-2c6228e1e7bd"
+                },
+                {
+                    "description": "パッド 2 [GND] - C18 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.32,
+                        "y": 116.8
+                    },
+                    "uuid": "e211985b-5b9c-5384-bbd9-48963fdc53cf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Y1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 103.62,
+                        "y": 114.4
+                    },
+                    "uuid": "8d75328a-eb70-53d4-8e09-34c56315efab"
+                },
+                {
+                    "description": "パッド 2 [GND] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 105.5725,
+                        "y": 115.88
+                    },
+                    "uuid": "319a4f6f-e773-55a1-a363-358e3747d571"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.9225,
+                        "y": 102.17
+                    },
+                    "uuid": "95c2f98c-13de-5c40-a9c2-4f8564712cb6"
+                },
+                {
+                    "description": "パッド 2 [GND] - Q2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.9825,
+                        "y": 102.17
+                    },
+                    "uuid": "9f6223ce-3493-52e4-8049-0d965980de54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.9225,
+                        "y": 102.17
+                    },
+                    "uuid": "95c2f98c-13de-5c40-a9c2-4f8564712cb6"
+                },
+                {
+                    "description": "パッド 1 [GND] - TP2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 101.63
+                    },
+                    "uuid": "6cde6b5c-a974-5008-b872-af5c01169592"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 57 [GND] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.58,
+                        "y": 112.3
+                    },
+                    "uuid": "60ea511c-54cf-567a-8e35-b47692a10786"
+                },
+                {
+                    "description": "パッド 2 [GND] - Y1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 103.62,
+                        "y": 114.4
+                    },
+                    "uuid": "8d75328a-eb70-53d4-8e09-34c56315efab"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.76,
+                        "y": 116.8
+                    },
+                    "uuid": "ddc270b7-391a-5008-b7ea-15487b71a5ce"
+                },
+                {
+                    "description": "パッド 2 [GND] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 105.5725,
+                        "y": 115.88
+                    },
+                    "uuid": "319a4f6f-e773-55a1-a363-358e3747d571"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.76,
+                        "y": 116.8
+                    },
+                    "uuid": "ddc270b7-391a-5008-b7ea-15487b71a5ce"
+                },
+                {
+                    "description": "パッド 2 [GND] - C18 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.32,
+                        "y": 116.8
+                    },
+                    "uuid": "e211985b-5b9c-5384-bbd9-48963fdc53cf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.76,
+                        "y": 116.8
+                    },
+                    "uuid": "ddc270b7-391a-5008-b7ea-15487b71a5ce"
+                },
+                {
+                    "description": "パッド 2 [GND] - C7 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.53,
+                        "y": 117.23
+                    },
+                    "uuid": "98d0892d-7963-552a-808c-f4197ffc8909"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.14,
+                        "y": 107.72
+                    },
+                    "uuid": "aa66acaa-1738-5083-8d7f-72b66201a5b4"
+                },
+                {
+                    "description": "パッド 2 [GND] - R10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.04,
+                        "y": 108.71
+                    },
+                    "uuid": "1e148805-162b-5448-b186-fd55c0916dff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.43,
+                        "y": 112.75
+                    },
+                    "uuid": "be016bae-4e61-547f-93b1-c7f1c6528a25"
+                },
+                {
+                    "description": "パッド 19 [GND] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 113.3
+                    },
+                    "uuid": "d2407c63-a98e-56ad-bf86-06ba72da34a5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C7 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.53,
+                        "y": 117.23
+                    },
+                    "uuid": "98d0892d-7963-552a-808c-f4197ffc8909"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 115.4
+                    },
+                    "uuid": "b88ebf18-97f6-5da2-9d6e-9ac1cf9ddef0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 109.1725,
+                        "y": 101.88
+                    },
+                    "uuid": "e8f19960-cd16-5e86-8944-5d68d16d064e"
+                },
+                {
+                    "description": "パッド 1 [GND] - TP2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 101.63
+                    },
+                    "uuid": "6cde6b5c-a974-5008-b872-af5c01169592"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 112.75
+                    },
+                    "uuid": "b39de198-d9a5-57e8-9ff8-494204b9de54"
+                },
+                {
+                    "description": "パッド 2 [GND] - C15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.43,
+                        "y": 112.75
+                    },
+                    "uuid": "be016bae-4e61-547f-93b1-c7f1c6528a25"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 112.75
+                    },
+                    "uuid": "b39de198-d9a5-57e8-9ff8-494204b9de54"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 115.4
+                    },
+                    "uuid": "b88ebf18-97f6-5da2-9d6e-9ac1cf9ddef0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 111.22
+                    },
+                    "uuid": "cc5de730-72ad-500e-8073-d28e3345fbcd"
+                },
+                {
+                    "description": "パッド 2 [GND] - C11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 112.75
+                    },
+                    "uuid": "b39de198-d9a5-57e8-9ff8-494204b9de54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 111.22
+                    },
+                    "uuid": "cc5de730-72ad-500e-8073-d28e3345fbcd"
+                },
+                {
+                    "description": "パッド 2 [GND] - C16 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.32,
+                        "y": 110.89
+                    },
+                    "uuid": "329b1ed4-879c-5244-b820-65f3b89a77c5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 115.4
+                    },
+                    "uuid": "b88ebf18-97f6-5da2-9d6e-9ac1cf9ddef0"
+                },
+                {
+                    "description": "パッド 2 [GND] - Q4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 116.8975
+                    },
+                    "uuid": "c7513f6d-ca6a-5d9f-aa6e-395a3aa1cbb5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.04,
+                        "y": 108.71
+                    },
+                    "uuid": "1e148805-162b-5448-b186-fd55c0916dff"
+                },
+                {
+                    "description": "パッド 2 [GND] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.51,
+                        "y": 108.41
+                    },
+                    "uuid": "9d5d1312-3246-531a-b506-acb6d0366348"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A1 [GND] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 110.305
+                    },
+                    "uuid": "a68c7582-6de4-5f50-a171-59984c68e90e"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 109.93,
+                        "y": 111.22
+                    },
+                    "uuid": "cc5de730-72ad-500e-8073-d28e3345fbcd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A1 [GND] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 110.305
+                    },
+                    "uuid": "a68c7582-6de4-5f50-a171-59984c68e90e"
+                },
+                {
+                    "description": "パッド 2 [GND] - R10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.04,
+                        "y": 108.71
+                    },
+                    "uuid": "1e148805-162b-5448-b186-fd55c0916dff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R32 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.44,
+                        "y": 106.0
+                    },
+                    "uuid": "d620e949-e43d-5e9f-8a67-e4a8313ddcf4"
+                },
+                {
+                    "description": "パッド 2 [GND] - R1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.48,
+                        "y": 104.83
+                    },
+                    "uuid": "978097ed-88a3-5038-bfce-e40e7c6609f6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.48,
+                        "y": 104.83
+                    },
+                    "uuid": "978097ed-88a3-5038-bfce-e40e7c6609f6"
+                },
+                {
+                    "description": "パッド 2 [GND] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 109.1725,
+                        "y": 101.88
+                    },
+                    "uuid": "e8f19960-cd16-5e86-8944-5d68d16d064e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.51,
+                        "y": 108.41
+                    },
+                    "uuid": "9d5d1312-3246-531a-b506-acb6d0366348"
+                },
+                {
+                    "description": "パッド 2 [GND] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.8425,
+                        "y": 109.76
+                    },
+                    "uuid": "d59c30a5-cc1b-56a5-a6c2-cfc2eb08e3af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.51,
+                        "y": 108.41
+                    },
+                    "uuid": "9d5d1312-3246-531a-b506-acb6d0366348"
+                },
+                {
+                    "description": "パッド 2 [GND] - R32 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.44,
+                        "y": 106.0
+                    },
+                    "uuid": "d620e949-e43d-5e9f-8a67-e4a8313ddcf4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.5425,
+                        "y": 112.6
+                    },
+                    "uuid": "918b4307-261a-557f-96f9-151ff341f9b0"
+                },
+                {
+                    "description": "パッド A1 [GND] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 110.305
+                    },
+                    "uuid": "a68c7582-6de4-5f50-a171-59984c68e90e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.95,
+                        "y": 114.17
+                    },
+                    "uuid": "5cbbb65e-8134-5e20-bfbd-ba0cd095b02a"
+                },
+                {
+                    "description": "パッド 2 [GND] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.5425,
+                        "y": 112.6
+                    },
+                    "uuid": "918b4307-261a-557f-96f9-151ff341f9b0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.1825,
+                        "y": 102.17
+                    },
+                    "uuid": "05b33130-469e-5550-af6f-3874cbea6578"
+                },
+                {
+                    "description": "パッド 1 [GND] - D1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.2525,
+                        "y": 101.9
+                    },
+                    "uuid": "ed63d232-9c61-5849-9173-05284d21a487"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.4325,
+                        "y": 112.77
+                    },
+                    "uuid": "ff00b483-3e07-5478-b275-b1e269ea4f60"
+                },
+                {
+                    "description": "パッド 2 [GND] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.5925,
+                        "y": 115.01
+                    },
+                    "uuid": "6dba6f26-b7d1-50ff-b63b-1f7bc5351a03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.5925,
+                        "y": 115.01
+                    },
+                    "uuid": "6dba6f26-b7d1-50ff-b63b-1f7bc5351a03"
+                },
+                {
+                    "description": "パッド 2 [GND] - C4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.95,
+                        "y": 114.17
+                    },
+                    "uuid": "5cbbb65e-8134-5e20-bfbd-ba0cd095b02a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [GND] - J4 ( F.Cu 上)",
+                    "pos": {
+                        "x": 115.82,
+                        "y": 108.11
+                    },
+                    "uuid": "734ab6d9-2e80-5b89-b816-42cdf16b5104"
+                },
+                {
+                    "description": "パッド 2 [GND] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 108.925
+                    },
+                    "uuid": "4f4530de-d044-5691-b8bd-ad9e500d894f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C6 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.89,
+                        "y": 111.93
+                    },
+                    "uuid": "be7cc2ca-4a12-51e9-82c2-c95568fe8904"
+                },
+                {
+                    "description": "パッド 2 [GND] - Q5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.4325,
+                        "y": 112.77
+                    },
+                    "uuid": "ff00b483-3e07-5478-b275-b1e269ea4f60"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C14 ( B.Cu 上)",
+                    "pos": {
+                        "x": 116.05,
+                        "y": 117.23
+                    },
+                    "uuid": "3fda19dd-1241-50c8-8156-3d40410658a3"
+                },
+                {
+                    "description": "パッド 2 [GND] - C5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.55,
+                        "y": 117.15
+                    },
+                    "uuid": "b56245c7-8ad6-5566-aa0a-99ab22c84098"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C14 ( B.Cu 上)",
+                    "pos": {
+                        "x": 116.05,
+                        "y": 117.23
+                    },
+                    "uuid": "3fda19dd-1241-50c8-8156-3d40410658a3"
+                },
+                {
+                    "description": "パッド 2 [GND] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 116.8475
+                    },
+                    "uuid": "f10a5cf5-deaf-5a8e-ae72-7e51e818f6f9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C14 ( B.Cu 上)",
+                    "pos": {
+                        "x": 116.05,
+                        "y": 117.23
+                    },
+                    "uuid": "3fda19dd-1241-50c8-8156-3d40410658a3"
+                },
+                {
+                    "description": "パッド 2 [GND] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.5925,
+                        "y": 115.01
+                    },
+                    "uuid": "6dba6f26-b7d1-50ff-b63b-1f7bc5351a03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [GND] - D1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.2525,
+                        "y": 101.9
+                    },
+                    "uuid": "ed63d232-9c61-5849-9173-05284d21a487"
+                },
+                {
+                    "description": "パッド 2 [GND] - R15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.75,
+                        "y": 100.8
+                    },
+                    "uuid": "b67d23fa-ca57-5ccc-8417-a24cb14283fb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド B1 [GND] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 110.305
+                    },
+                    "uuid": "aa87d4b8-f30c-53f5-abf8-035106a0a9d6"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 118.57,
+                        "y": 111.22
+                    },
+                    "uuid": "8d7f8e7b-1d9c-5bb3-ae5b-228c811325d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド B1 [GND] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 110.305
+                    },
+                    "uuid": "aa87d4b8-f30c-53f5-abf8-035106a0a9d6"
+                },
+                {
+                    "description": "パッド 2 [GND] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 108.925
+                    },
+                    "uuid": "4f4530de-d044-5691-b8bd-ad9e500d894f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.55,
+                        "y": 117.15
+                    },
+                    "uuid": "b56245c7-8ad6-5566-aa0a-99ab22c84098"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 118.57,
+                        "y": 115.4
+                    },
+                    "uuid": "95ae2c30-5b5f-5891-9960-29f36a4735f0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 2 [GND] (J2)",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 103.73
+                    },
+                    "uuid": "2e778343-5e04-539e-99c2-4488dd5d4dfa"
+                },
+                {
+                    "description": "パッド 1 [GND] - D1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.2525,
+                        "y": 101.9
+                    },
+                    "uuid": "ed63d232-9c61-5849-9173-05284d21a487"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 2 [GND] (J2)",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 103.73
+                    },
+                    "uuid": "2e778343-5e04-539e-99c2-4488dd5d4dfa"
+                },
+                {
+                    "description": "PTHパッド 1 [GND] (J2)",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "3571e932-c8a5-594e-8c94-8042cb10ac3b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 1 [GND] (J2)",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "3571e932-c8a5-594e-8c94-8042cb10ac3b"
+                },
+                {
+                    "description": "パッド 2 [GND] - C9 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 106.31
+                    },
+                    "uuid": "d9d4bdc1-e2fa-5773-a78a-c8b11ab2dcc6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 113.46
+                    },
+                    "uuid": "a98cb37a-358e-553e-bca0-7a41496124b5"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 118.57,
+                        "y": 115.4
+                    },
+                    "uuid": "95ae2c30-5b5f-5891-9960-29f36a4735f0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 113.46
+                    },
+                    "uuid": "a98cb37a-358e-553e-bca0-7a41496124b5"
+                },
+                {
+                    "description": "PTHパッド S1 [GND] (J3)",
+                    "pos": {
+                        "x": 118.57,
+                        "y": 111.22
+                    },
+                    "uuid": "8d7f8e7b-1d9c-5bb3-ae5b-228c811325d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 118.875,
+                        "y": 108.1
+                    },
+                    "uuid": "4a7b061a-9f6a-5c1a-9256-c3ad91ae49d1"
+                },
+                {
+                    "description": "パッド 2 [GND] - C2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 108.925
+                    },
+                    "uuid": "4f4530de-d044-5691-b8bd-ad9e500d894f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.07,
+                        "y": 103.05
+                    },
+                    "uuid": "8d4ca2e9-e8e6-5bad-ab06-2d4ce9e244e0"
+                },
+                {
+                    "description": "PTHパッド 2 [GND] (J2)",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 103.73
+                    },
+                    "uuid": "2e778343-5e04-539e-99c2-4488dd5d4dfa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C12 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.12,
+                        "y": 108.69
+                    },
+                    "uuid": "020991e1-9798-5266-81f6-6446047d1ac1"
+                },
+                {
+                    "description": "パッド 2 [GND] - C1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 118.875,
+                        "y": 108.1
+                    },
+                    "uuid": "4a7b061a-9f6a-5c1a-9256-c3ad91ae49d1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - R16 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.2,
+                        "y": 100.77
+                    },
+                    "uuid": "bd651969-5ea3-53a8-974c-c36cd70ee193"
+                },
+                {
+                    "description": "パッド 2 [GND] - R15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.75,
+                        "y": 100.8
+                    },
+                    "uuid": "b67d23fa-ca57-5ccc-8417-a24cb14283fb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C9 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 106.31
+                    },
+                    "uuid": "d9d4bdc1-e2fa-5773-a78a-c8b11ab2dcc6"
+                },
+                {
+                    "description": "パッド 2 [GND] - C1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 118.875,
+                        "y": 108.1
+                    },
+                    "uuid": "4a7b061a-9f6a-5c1a-9256-c3ad91ae49d1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [GND] - C19 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 113.46
+                    },
+                    "uuid": "fe5f3c8e-648b-5087-9953-2a0c54a63f8b"
+                },
+                {
+                    "description": "パッド 2 [GND] - C20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 113.46
+                    },
+                    "uuid": "a98cb37a-358e-553e-bca0-7a41496124b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [VBUS] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 105.5725,
+                        "y": 114.93
+                    },
+                    "uuid": "9f09d171-933f-5005-b785-5d85de13b702"
+                },
+                {
+                    "description": "パッド 1 [VBUS] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 105.5725,
+                        "y": 116.83
+                    },
+                    "uuid": "ed53a448-9012-5a4c-bc1f-5ada4b2d5744"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A4 [VBUS] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 110.305
+                    },
+                    "uuid": "76316598-f199-5886-975f-163c26c26d54"
+                },
+                {
+                    "description": "パッド 3 [VBUS] - U3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 105.5725,
+                        "y": 114.93
+                    },
+                    "uuid": "9f09d171-933f-5005-b785-5d85de13b702"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 5 [VBUS] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.1175,
+                        "y": 109.76
+                    },
+                    "uuid": "5d71314e-6d67-511f-bd43-3334019c5d44"
+                },
+                {
+                    "description": "パッド A4 [VBUS] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 110.305
+                    },
+                    "uuid": "76316598-f199-5886-975f-163c26c26d54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A9 [VBUS] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 116.7,
+                        "y": 110.305
+                    },
+                    "uuid": "d276a836-ab9b-5b1e-8c11-dde9157a2c41"
+                },
+                {
+                    "description": "パッド 5 [VBUS] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.1175,
+                        "y": 109.76
+                    },
+                    "uuid": "5d71314e-6d67-511f-bd43-3334019c5d44"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A9 [VBUS] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 116.7,
+                        "y": 110.305
+                    },
+                    "uuid": "d276a836-ab9b-5b1e-8c11-dde9157a2c41"
+                },
+                {
+                    "description": "パッド 1 [VBUS] - C1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.325,
+                        "y": 108.1
+                    },
+                    "uuid": "1ee40771-9d66-58df-b9ec-364efba37c70"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/+1V1] - C13 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.77,
+                        "y": 106.56
+                    },
+                    "uuid": "b9bd40f0-32cb-5640-bf71-1bbdfc25fe5a"
+                },
+                {
+                    "description": "パッド 45 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 110.5
+                    },
+                    "uuid": "e3d2a63b-a5c2-5996-b7e8-3417a170e739"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 45 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 110.5
+                    },
+                    "uuid": "e3d2a63b-a5c2-5996-b7e8-3417a170e739"
+                },
+                {
+                    "description": "パッド 50 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 112.5
+                    },
+                    "uuid": "458f7e5c-3e8d-5d60-8393-38d07b27f075"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 50 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 112.5
+                    },
+                    "uuid": "458f7e5c-3e8d-5d60-8393-38d07b27f075"
+                },
+                {
+                    "description": "パッド 23 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 111.7
+                    },
+                    "uuid": "46be5fb7-0d34-5cc7-b579-3a36e7cf3ac6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/+1V1] - C14 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.41,
+                        "y": 117.23
+                    },
+                    "uuid": "88d9a2ad-7bcf-515d-bcc0-233669ffc5a2"
+                },
+                {
+                    "description": "パッド 1 [/+1V1] - C12 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.12,
+                        "y": 109.65
+                    },
+                    "uuid": "f436abce-6aab-52a1-aa28-4f647fcde8d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/+1V1] - C14 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.41,
+                        "y": 117.23
+                    },
+                    "uuid": "88d9a2ad-7bcf-515d-bcc0-233669ffc5a2"
+                },
+                {
+                    "description": "パッド 23 [/+1V1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 111.7
+                    },
+                    "uuid": "46be5fb7-0d34-5cc7-b579-3a36e7cf3ac6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K4_D] - R23 ( F.Cu 上)",
+                    "pos": {
+                        "x": 106.06,
+                        "y": 107.72
+                    },
+                    "uuid": "4c045f72-7581-5259-be2e-44ca90c9e6b6"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K4_D] - Q4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.65,
+                        "y": 115.1225
+                    },
+                    "uuid": "b52e0a34-9de4-53f4-9844-9d055c90e27e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 4 [/WEB100 I/O/K4] (J1)",
+                    "pos": {
+                        "x": 104.92,
+                        "y": 103.73
+                    },
+                    "uuid": "4769c4fd-41ba-5b49-846c-9155948e720e"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K4] - R27 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.8,
+                        "y": 107.72
+                    },
+                    "uuid": "6efa6714-0983-58a8-a2a1-e3b9d3199f7f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K4] - R23 ( F.Cu 上)",
+                    "pos": {
+                        "x": 106.7,
+                        "y": 107.72
+                    },
+                    "uuid": "54cee65b-826b-5206-af3d-31894d85645a"
+                },
+                {
+                    "description": "PTHパッド 4 [/WEB100 I/O/K4] (J1)",
+                    "pos": {
+                        "x": 104.92,
+                        "y": 103.73
+                    },
+                    "uuid": "4769c4fd-41ba-5b49-846c-9155948e720e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K1_D] - R20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.51,
+                        "y": 101.44
+                    },
+                    "uuid": "2f853e69-4707-5b89-a314-35c5ef24490a"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K1_D] - Q1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.6975,
+                        "y": 101.52
+                    },
+                    "uuid": "c25cc2a8-d808-58e4-8f73-2dbd59a66959"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K1] - R20 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.51,
+                        "y": 100.8
+                    },
+                    "uuid": "e1feedd6-b99c-5d29-bbb8-7ba68f6e8484"
+                },
+                {
+                    "description": "PTHパッド 1 [/WEB100 I/O/K1] (J1)",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "2b812916-3ba6-5dcf-a112-927b450f14c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 1 [/WEB100 I/O/K1] (J1)",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "2b812916-3ba6-5dcf-a112-927b450f14c0"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K1] - R24 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 101.44
+                    },
+                    "uuid": "78d67685-851c-5dc0-bca4-156c38c11d8b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q4_G] - R18 ( B.Cu 上)",
+                    "pos": {
+                        "x": 100.77,
+                        "y": 101.54
+                    },
+                    "uuid": "132fe1af-b56e-53c8-96f0-8083ff4fa11f"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q4_G] - R14 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.93,
+                        "y": 104.48
+                    },
+                    "uuid": "1737142c-baf7-5ea0-99fd-cc9adc3439e2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q4_G] - R14 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.93,
+                        "y": 104.48
+                    },
+                    "uuid": "1737142c-baf7-5ea0-99fd-cc9adc3439e2"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q4_G] - Q4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.3,
+                        "y": 116.8975
+                    },
+                    "uuid": "90f44fc3-3942-5b50-9d28-33fe0b372cbb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K3] - R22 ( B.Cu 上)",
+                    "pos": {
+                        "x": 102.25,
+                        "y": 100.9
+                    },
+                    "uuid": "2385bcef-e0e8-5dcb-9e05-a8bec57bd51b"
+                },
+                {
+                    "description": "PTHパッド 3 [/WEB100 I/O/K3] (J1)",
+                    "pos": {
+                        "x": 104.92,
+                        "y": 106.27
+                    },
+                    "uuid": "b871a1e9-3e83-5456-bef7-6343841a34f4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTHパッド 3 [/WEB100 I/O/K3] (J1)",
+                    "pos": {
+                        "x": 104.92,
+                        "y": 106.27
+                    },
+                    "uuid": "b871a1e9-3e83-5456-bef7-6343841a34f4"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K3] - R26 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.98,
+                        "y": 105.12
+                    },
+                    "uuid": "ce1d03c7-f5b5-5327-8b33-f13c340cd297"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K3_B] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 109.1725,
+                        "y": 101.23
+                    },
+                    "uuid": "0cc05d1d-b07c-5d7b-b80a-01875cd6e3ff"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K3_B] - R26 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.98,
+                        "y": 104.48
+                    },
+                    "uuid": "cede9b24-058a-563d-aa51-f28380b9357b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 26 [/RUN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 110.5
+                    },
+                    "uuid": "9f45d42a-bfc8-5376-ad40-27e9c5d218ea"
+                },
+                {
+                    "description": "パッド 2 [/RUN] - R6 ( B.Cu 上)",
+                    "pos": {
+                        "x": 111.51,
+                        "y": 109.73
+                    },
+                    "uuid": "933c227e-e7d2-52e5-8cd1-e6542e20eab5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K4_B] - R27 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.44,
+                        "y": 107.72
+                    },
+                    "uuid": "35698293-f617-5db9-a7cb-ffba0dcfb27c"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K4_B] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 109.1725,
+                        "y": 102.53
+                    },
+                    "uuid": "6c60f392-97f7-51a9-86cb-3969d6b597df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [/XOUT_X] - Y1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 103.62,
+                        "y": 116.1
+                    },
+                    "uuid": "a01823d3-eee7-5ff3-845f-0110f82ff09a"
+                },
+                {
+                    "description": "パッド 1 [/XOUT_X] - C16 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.32,
+                        "y": 111.85
+                    },
+                    "uuid": "d49ef6f6-910a-5338-8801-39e0a9d8b644"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/XOUT_X] - C16 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.32,
+                        "y": 111.85
+                    },
+                    "uuid": "d49ef6f6-910a-5338-8801-39e0a9d8b644"
+                },
+                {
+                    "description": "パッド 2 [/XOUT_X] - R5 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.93,
+                        "y": 103.04
+                    },
+                    "uuid": "4f9a06e1-bde9-599e-b79a-37464b1fd003"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 20 [/XIN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.9
+                    },
+                    "uuid": "8c577632-7be4-552c-8cbb-8429738a0594"
+                },
+                {
+                    "description": "パッド 1 [/XIN] - Y1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.42,
+                        "y": 114.4
+                    },
+                    "uuid": "8e5c6b59-8212-579a-adab-f392e4f90fd0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/XIN] - C15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 108.43,
+                        "y": 113.71
+                    },
+                    "uuid": "8f73dd65-7a8f-5536-931e-cf0065b46c46"
+                },
+                {
+                    "description": "パッド 20 [/XIN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.9
+                    },
+                    "uuid": "8c577632-7be4-552c-8cbb-8429738a0594"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K1_B] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.5425,
+                        "y": 113.25
+                    },
+                    "uuid": "2d397bf3-4983-55f8-8a40-94953008cda3"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K1_B] - R24 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 100.8
+                    },
+                    "uuid": "b7832c18-a71b-557f-b19f-3825830c22df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K2_B] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.5425,
+                        "y": 111.95
+                    },
+                    "uuid": "d8c2f327-9abe-5e05-a571-6d51a291e948"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K2_B] - R25 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 104.49
+                    },
+                    "uuid": "baeaa0a0-4e66-5b02-a8c8-669aab5c5180"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 14 [K2_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 107.18,
+                        "y": 115.7375
+                    },
+                    "uuid": "88c515dc-7337-5fc8-a2ab-e1e700c827be"
+                },
+                {
+                    "description": "パッド 4 [K2_IN] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.2175,
+                        "y": 111.95
+                    },
+                    "uuid": "c6683ccf-fe5f-57f8-acf8-d8be3aa11996"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 13 [K1_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 106.78,
+                        "y": 115.7375
+                    },
+                    "uuid": "a455b90a-1df3-556d-bb5f-a01db18cb43b"
+                },
+                {
+                    "description": "パッド 6 [K1_IN] - U5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.2175,
+                        "y": 113.25
+                    },
+                    "uuid": "ff1d9c6f-4468-5830-9c79-9ce45f5e8a30"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q3_G] - R17 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.8,
+                        "y": 116.8
+                    },
+                    "uuid": "70c0b3f9-1fd9-51bf-9782-bca04b7b55a6"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q3_G] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.5925,
+                        "y": 116.31
+                    },
+                    "uuid": "272eee77-f415-587d-8add-bb61494e4848"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q3_G] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.5925,
+                        "y": 116.31
+                    },
+                    "uuid": "272eee77-f415-587d-8add-bb61494e4848"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q3_G] - R13 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.44,
+                        "y": 103.42
+                    },
+                    "uuid": "ac49fe7c-7fe7-58ed-bcc7-0297961073ae"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K3_D] - R22 ( B.Cu 上)",
+                    "pos": {
+                        "x": 102.25,
+                        "y": 101.54
+                    },
+                    "uuid": "bbb54eaa-2a7f-5d87-ac68-a62ed316c400"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K3_D] - Q3 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.3675,
+                        "y": 115.66
+                    },
+                    "uuid": "cf47f5c8-0c19-5949-a558-e072760838da"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/CP] - R29 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.24,
+                        "y": 107.72
+                    },
+                    "uuid": "adfb149e-a307-5306-9724-bcaf6112de25"
+                },
+                {
+                    "description": "PTHパッド 6 [/WEB100 I/O/CP] (J1)",
+                    "pos": {
+                        "x": 107.46,
+                        "y": 103.73
+                    },
+                    "uuid": "6a7bd1c1-ca15-50c2-841a-0da506362368"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/CP_B] - R29 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.88,
+                        "y": 107.72
+                    },
+                    "uuid": "1b29bd04-3c60-5e4c-90b8-a11cf7415582"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/CP_B] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 113.24,
+                        "y": 116.8475
+                    },
+                    "uuid": "787e068b-d48d-571c-af47-9a982eb9c6c1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q5_G] - R9 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.82,
+                        "y": 116.77
+                    },
+                    "uuid": "d3ecf97c-5370-57cb-aa9d-b36b9f3c48ec"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q5_G] - Q5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.4325,
+                        "y": 114.07
+                    },
+                    "uuid": "3d468857-83e9-53b3-b9d1-abae98c8914b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q5_G] - Q5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.4325,
+                        "y": 114.07
+                    },
+                    "uuid": "3d468857-83e9-53b3-b9d1-abae98c8914b"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q5_G] - R10 ( F.Cu 上)",
+                    "pos": {
+                        "x": 109.4,
+                        "y": 108.71
+                    },
+                    "uuid": "d72b01c6-a647-563f-8442-13c2fc936ec6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q5_D] - R30 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.75,
+                        "y": 104.83
+                    },
+                    "uuid": "14c1351b-a0b9-521c-a94c-2d378bca855e"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/Q5_D] - Q5 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.2075,
+                        "y": 113.42
+                    },
+                    "uuid": "f382d1b2-fc44-5b4a-a97d-c7bdf183c389"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/DAT_B] - R28 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.32,
+                        "y": 107.8
+                    },
+                    "uuid": "2b636109-0ee3-5c8c-881c-cda26a27f6a5"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/DAT_B] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.54,
+                        "y": 116.8475
+                    },
+                    "uuid": "4eddb930-8a07-5f28-9e79-29d0bab986df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 11 [CP_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.98,
+                        "y": 115.7375
+                    },
+                    "uuid": "e39410c0-409c-5cdc-a916-d32b4fb36d5e"
+                },
+                {
+                    "description": "パッド 4 [CP_IN] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 113.24,
+                        "y": 115.1725
+                    },
+                    "uuid": "5ee9e9de-b67c-5463-baa9-bd8ac66c41ad"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 12 [DAT_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 106.38,
+                        "y": 115.7375
+                    },
+                    "uuid": "f7050fbe-d30c-5a05-832f-9e57140a57ac"
+                },
+                {
+                    "description": "パッド 6 [DAT_IN] - U7 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.54,
+                        "y": 115.1725
+                    },
+                    "uuid": "f0957f25-2383-58bd-874c-a9653c0db098"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/K2] - R21 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.99,
+                        "y": 116.77
+                    },
+                    "uuid": "2059da39-258f-5395-a5d6-70d435fd26a3"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K2] - R25 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 105.13
+                    },
+                    "uuid": "ceb81e71-8e6c-505d-b24e-862498546cb3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K2] - R25 ( F.Cu 上)",
+                    "pos": {
+                        "x": 119.23,
+                        "y": 105.13
+                    },
+                    "uuid": "ceb81e71-8e6c-505d-b24e-862498546cb3"
+                },
+                {
+                    "description": "PTHパッド 2 [/WEB100 I/O/K2] (J1)",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 103.73
+                    },
+                    "uuid": "b8cb97a5-0864-5d03-a4bb-a86364dbda3c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q6_D] - R33 ( B.Cu 上)",
+                    "pos": {
+                        "x": 113.81,
+                        "y": 114.17
+                    },
+                    "uuid": "5e76bc58-c2bf-5d4f-b427-4f5d3625b660"
+                },
+                {
+                    "description": "パッド 3 [/WEB100 I/O/Q6_D] - Q6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 115.9575,
+                        "y": 101.52
+                    },
+                    "uuid": "cab1bcb2-f71d-5ac1-ad69-f2530bc9666a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/NYX_PRIZE] - R33 ( B.Cu 上)",
+                    "pos": {
+                        "x": 114.45,
+                        "y": 114.17
+                    },
+                    "uuid": "9c4784b9-e6e7-5da2-b451-7394edda988c"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/NYX_PRIZE] - J4 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.52,
+                        "y": 108.11
+                    },
+                    "uuid": "f4750187-2f24-5ad1-9b3e-072be907e273"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/NYX_INH] - J4 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.22,
+                        "y": 108.11
+                    },
+                    "uuid": "537d66e7-c641-5ec4-80f8-eacda6c8287a"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/NYX_INH] - R30 ( F.Cu 上)",
+                    "pos": {
+                        "x": 115.39,
+                        "y": 104.83
+                    },
+                    "uuid": "38200b67-e14c-55ef-902f-867fdfffb0fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [KDRV4] - R14 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.93,
+                        "y": 105.12
+                    },
+                    "uuid": "76338dcf-9d2a-5b19-b6c9-f100832e55bf"
+                },
+                {
+                    "description": "パッド 9 [KDRV4] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 105.18,
+                        "y": 115.7375
+                    },
+                    "uuid": "6fbb26fe-e20e-5bc0-87f2-dd436eb9d0fc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/USB_DP_C] - R3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.98,
+                        "y": 107.68
+                    },
+                    "uuid": "2bf8cea2-9bf5-52e3-a37d-2ffc665f117d"
+                },
+                {
+                    "description": "パッド 1 [/USB_DP_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.8425,
+                        "y": 110.71
+                    },
+                    "uuid": "9a4bc59a-c7bb-53a3-b8b0-87ab66a284cc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A6 [/USB_DP_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 110.305
+                    },
+                    "uuid": "e14f254e-7eac-512d-9622-67fe850b05a7"
+                },
+                {
+                    "description": "パッド 1 [/USB_DP_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.8425,
+                        "y": 110.71
+                    },
+                    "uuid": "9a4bc59a-c7bb-53a3-b8b0-87ab66a284cc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド B6 [/USB_DP_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 115.0,
+                        "y": 110.305
+                    },
+                    "uuid": "9e50eff9-d331-53ce-a5f1-b86b4a6deb5e"
+                },
+                {
+                    "description": "パッド A6 [/USB_DP_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 110.305
+                    },
+                    "uuid": "e14f254e-7eac-512d-9622-67fe850b05a7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 6 [/USB_DP_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.1175,
+                        "y": 110.71
+                    },
+                    "uuid": "5eb64438-9574-5d07-81af-551574e2cc6e"
+                },
+                {
+                    "description": "パッド B6 [/USB_DP_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 115.0,
+                        "y": 110.305
+                    },
+                    "uuid": "9e50eff9-d331-53ce-a5f1-b86b4a6deb5e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 47 [/USB_DP] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 111.3
+                    },
+                    "uuid": "d78f191b-f075-5a6d-9a9d-03185593ec59"
+                },
+                {
+                    "description": "パッド 2 [/USB_DP] - R3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 107.68
+                    },
+                    "uuid": "37bab0e2-6255-584e-a32f-2e06f3d94624"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 4 [PRIZE] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.18,
+                        "y": 115.7375
+                    },
+                    "uuid": "09fed1ee-f6ea-5aaf-bae0-d5df91b08cf8"
+                },
+                {
+                    "description": "パッド 1 [PRIZE] - R31 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 103.68
+                    },
+                    "uuid": "0b5b10d3-5ca8-545a-bb14-ef5c16cd9e67"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 5 [INHIBIT] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.58,
+                        "y": 115.7375
+                    },
+                    "uuid": "faf0c15f-5f99-5384-9015-8342b6ff6b3a"
+                },
+                {
+                    "description": "パッド 1 [INHIBIT] - R9 ( B.Cu 上)",
+                    "pos": {
+                        "x": 109.18,
+                        "y": 116.77
+                    },
+                    "uuid": "8a783da0-7d22-5e43-987d-52535bd9b342"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 6 [KDRV1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.98,
+                        "y": 115.7375
+                    },
+                    "uuid": "2e00aae0-f9a4-5fe8-b350-91934609df0d"
+                },
+                {
+                    "description": "パッド 1 [KDRV1] - R11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 101.44
+                    },
+                    "uuid": "b49490d6-56f0-50f1-ac98-3270a2836150"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 7 [KDRV2] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.38,
+                        "y": 115.7375
+                    },
+                    "uuid": "1349116b-571c-5240-b66c-0546206bc0f1"
+                },
+                {
+                    "description": "パッド 1 [KDRV2] - R12 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 106.74
+                    },
+                    "uuid": "3ecf07a6-49f9-5a36-a42a-6258808ae159"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 8 [KDRV3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 104.78,
+                        "y": 115.7375
+                    },
+                    "uuid": "2a11d6d6-e15e-5aa9-a8ea-daa0240795c7"
+                },
+                {
+                    "description": "パッド 1 [KDRV3] - R13 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.44,
+                        "y": 104.06
+                    },
+                    "uuid": "d3f78a83-8a57-5f29-b8ab-b71dc609af4f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 15 [K3_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 114.9
+                    },
+                    "uuid": "89bcf0b5-9e1e-56b0-8367-4ebe3c297174"
+                },
+                {
+                    "description": "パッド 6 [K3_IN] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.8475,
+                        "y": 101.23
+                    },
+                    "uuid": "dd323aa0-fceb-5c5b-9ffe-20e1526a2140"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 16 [K4_IN] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 114.5
+                    },
+                    "uuid": "1a4c8e70-0501-5736-a1ac-86f766cdc0f1"
+                },
+                {
+                    "description": "パッド 4 [K4_IN] - U6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.8475,
+                        "y": 102.53
+                    },
+                    "uuid": "e99aaeba-6439-5f92-8f12-e7abc195e8e7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/XOUT] - R5 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.93,
+                        "y": 103.68
+                    },
+                    "uuid": "ccabe2bc-2e38-59ff-9b9e-53d867333f1f"
+                },
+                {
+                    "description": "パッド 21 [/XOUT] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 112.5
+                    },
+                    "uuid": "3de809e8-0ae1-5163-9298-e4e4be939e5c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 24 [/SWCLK] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 111.3
+                    },
+                    "uuid": "2454eaed-c2d0-5d86-a34e-d15b36c60986"
+                },
+                {
+                    "description": "パッド 1 [/SWCLK] - TP3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.46,
+                        "y": 108.06
+                    },
+                    "uuid": "bd778bd7-960c-5557-be64-11c32bccae02"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 25 [/SWDIO] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 110.9
+                    },
+                    "uuid": "f899cc83-bbc5-5d79-a5ba-368d83b529b9"
+                },
+                {
+                    "description": "パッド 1 [/SWDIO] - TP4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 110.89,
+                        "y": 113.32
+                    },
+                    "uuid": "dccb3a14-5862-5519-894e-6c2870b59397"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 27 [/LED_STAT] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.0175,
+                        "y": 110.1
+                    },
+                    "uuid": "03e0bf36-e221-5a50-8f1d-e44029101b2f"
+                },
+                {
+                    "description": "パッド 1 [/LED_STAT] - R19 ( F.Cu 上)",
+                    "pos": {
+                        "x": 112.57,
+                        "y": 104.83
+                    },
+                    "uuid": "43054506-285f-5ce2-b305-8afd90c1f624"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 46 [/USB_DM] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 110.9
+                    },
+                    "uuid": "4f97b804-6a80-544c-b147-172c7649df85"
+                },
+                {
+                    "description": "パッド 2 [/USB_DM] - R4 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 104.95
+                    },
+                    "uuid": "96508169-8bb8-5e66-ae2a-10ee4307d62b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 51 [/QSPI_SD3] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 112.9
+                    },
+                    "uuid": "8af906ed-63d9-51cd-bff2-2722d1f75b28"
+                },
+                {
+                    "description": "パッド 7 [/QSPI_SD3] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 106.595,
+                        "y": 111.395
+                    },
+                    "uuid": "1fe6bc76-c9a7-58f3-a6d2-55b82863dd7b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 52 [/QSPI_SCLK] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 113.3
+                    },
+                    "uuid": "38371b9d-9130-53d3-aa0a-dbf007f204e6"
+                },
+                {
+                    "description": "パッド 6 [/QSPI_SCLK] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 106.595,
+                        "y": 110.125
+                    },
+                    "uuid": "544936b4-f43e-58d2-9285-23c34e127ac4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 53 [/QSPI_SD0] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 113.7
+                    },
+                    "uuid": "f0e22a7a-ac04-5dd9-a67f-b2075b6121f9"
+                },
+                {
+                    "description": "パッド 5 [/QSPI_SD0] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 106.595,
+                        "y": 108.855
+                    },
+                    "uuid": "cf4352b2-0857-5005-9fb9-a0996b1bf94c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 54 [/QSPI_SD2] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 114.1
+                    },
+                    "uuid": "7cc08bf3-d94d-5fdf-8449-a9149fdac31c"
+                },
+                {
+                    "description": "パッド 3 [/QSPI_SD2] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.645,
+                        "y": 110.125
+                    },
+                    "uuid": "7323fbe1-24bc-5bb7-af2b-8ffc62c0dea8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 55 [/QSPI_SD1] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 114.5
+                    },
+                    "uuid": "5e2eb773-eef0-57a5-9190-049dcbc27437"
+                },
+                {
+                    "description": "パッド 2 [/QSPI_SD1] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.645,
+                        "y": 111.395
+                    },
+                    "uuid": "13b411e0-1f52-59b0-ab4b-454fa055de35"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/QSPI_SS] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.645,
+                        "y": 112.665
+                    },
+                    "uuid": "91e1a60f-f036-53d1-8dea-748022ffeb52"
+                },
+                {
+                    "description": "パッド 56 [/QSPI_SS] - U1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 101.1425,
+                        "y": 114.9
+                    },
+                    "uuid": "eea7e32d-f08c-5916-a4be-bfda551a9bc3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/QSPI_SS] - U4 ( B.Cu 上)",
+                    "pos": {
+                        "x": 101.645,
+                        "y": 112.665
+                    },
+                    "uuid": "91e1a60f-f036-53d1-8dea-748022ffeb52"
+                },
+                {
+                    "description": "パッド 2 [/QSPI_SS] - R8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.2,
+                        "y": 112.67
+                    },
+                    "uuid": "534fb846-4f7e-5ea9-a9f4-7c901187d7e2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/QSPI_SS] - R8 ( B.Cu 上)",
+                    "pos": {
+                        "x": 119.2,
+                        "y": 112.67
+                    },
+                    "uuid": "534fb846-4f7e-5ea9-a9f4-7c901187d7e2"
+                },
+                {
+                    "description": "パッド 1 [/QSPI_SS] - R7 ( F.Cu 上)",
+                    "pos": {
+                        "x": 116.94,
+                        "y": 100.78
+                    },
+                    "uuid": "d00f2cc5-e80a-5c44-b02c-545979c2062d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q1_G] - Q1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.9225,
+                        "y": 100.87
+                    },
+                    "uuid": "bf2e3d42-8d12-5bab-b45b-62bc6afa62ef"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q1_G] - R15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.75,
+                        "y": 101.44
+                    },
+                    "uuid": "9cd06395-a111-5791-b1f0-fe0ee17bd863"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q1_G] - R15 ( B.Cu 上)",
+                    "pos": {
+                        "x": 117.75,
+                        "y": 101.44
+                    },
+                    "uuid": "9cd06395-a111-5791-b1f0-fe0ee17bd863"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q1_G] - R11 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.49,
+                        "y": 100.8
+                    },
+                    "uuid": "56a717d4-a8cc-516c-b56e-5f9d9d1fe89d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q2_G] - Q2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 100.9825,
+                        "y": 100.87
+                    },
+                    "uuid": "7e826cba-398f-5f7e-8268-f2ad40144eaa"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q2_G] - R12 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 106.1
+                    },
+                    "uuid": "cf9ee6fd-e379-593f-b1f2-0accd14d04ef"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q2_G] - R12 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 106.1
+                    },
+                    "uuid": "cf9ee6fd-e379-593f-b1f2-0accd14d04ef"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q2_G] - R16 ( F.Cu 上)",
+                    "pos": {
+                        "x": 118.56,
+                        "y": 100.77
+                    },
+                    "uuid": "a26327ce-634b-558a-9993-27a31bc638d5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [/WEB100 I/O/K2_D] - Q2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 102.7575,
+                        "y": 101.52
+                    },
+                    "uuid": "25ed3ec6-969b-5325-963a-33337bf00524"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/K2_D] - R21 ( B.Cu 上)",
+                    "pos": {
+                        "x": 118.35,
+                        "y": 116.77
+                    },
+                    "uuid": "a3bb474f-20a8-5ddb-9988-3130036338ff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/BOOT] - TP6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 101.98
+                    },
+                    "uuid": "6f1a33ae-cbd3-5eb3-a74b-a30f0ec84d63"
+                },
+                {
+                    "description": "パッド 2 [/BOOT] - R7 ( F.Cu 上)",
+                    "pos": {
+                        "x": 117.58,
+                        "y": 100.78
+                    },
+                    "uuid": "cd43f481-2c96-5469-8935-f1efb840e872"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q6_G] - R32 ( F.Cu 上)",
+                    "pos": {
+                        "x": 111.44,
+                        "y": 106.64
+                    },
+                    "uuid": "3bb821e2-03ae-5736-bfd5-eaa08db482b3"
+                },
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q6_G] - R31 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 103.04
+                    },
+                    "uuid": "871613cc-f232-5d47-a16b-d1240aaa9ce9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/WEB100 I/O/Q6_G] - R31 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 103.04
+                    },
+                    "uuid": "871613cc-f232-5d47-a16b-d1240aaa9ce9"
+                },
+                {
+                    "description": "パッド 1 [/WEB100 I/O/Q6_G] - Q6 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.1825,
+                        "y": 100.87
+                    },
+                    "uuid": "eba2bc57-bae0-579a-8499-30d6750b7e93"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/CC2] - R2 ( F.Cu 上)",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 107.72
+                    },
+                    "uuid": "26083fcd-fc8d-5b00-8bb1-e9a330c92878"
+                },
+                {
+                    "description": "パッド B5 [/CC2] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 116.0,
+                        "y": 110.305
+                    },
+                    "uuid": "c9e68163-cca4-54ca-9583-fbc53fce3475"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 2 [/LED_A] - R19 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.21,
+                        "y": 104.83
+                    },
+                    "uuid": "6c29681b-c3ec-558a-8756-0c1e4f5da5ee"
+                },
+                {
+                    "description": "パッド 2 [/LED_A] - D1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 118.8275,
+                        "y": 101.9
+                    },
+                    "uuid": "36e6a18e-eff7-58f9-a942-2d031ecbfc4a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/CC1] - R1 ( F.Cu 上)",
+                    "pos": {
+                        "x": 110.84,
+                        "y": 104.83
+                    },
+                    "uuid": "bed6e45e-abe3-5a89-a0c5-0f8f2c5171ee"
+                },
+                {
+                    "description": "パッド A5 [/CC1] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 110.305
+                    },
+                    "uuid": "ea1d2c0c-d2c3-51d7-ac78-bc11c6fe4183"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/USB_DM_C] - R4 ( F.Cu 上)",
+                    "pos": {
+                        "x": 108.98,
+                        "y": 104.95
+                    },
+                    "uuid": "6958d6d3-23e2-5a77-b99b-d233da38a889"
+                },
+                {
+                    "description": "パッド 3 [/USB_DM_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.8425,
+                        "y": 108.81
+                    },
+                    "uuid": "489ec0ff-7985-5f8b-b1c4-fcd34ec06c31"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 3 [/USB_DM_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 112.8425,
+                        "y": 108.81
+                    },
+                    "uuid": "489ec0ff-7985-5f8b-b1c4-fcd34ec06c31"
+                },
+                {
+                    "description": "パッド B7 [/USB_DM_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 110.305
+                    },
+                    "uuid": "699c3f3f-021a-5771-af8d-6bd7020ce051"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド B7 [/USB_DM_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 110.305
+                    },
+                    "uuid": "699c3f3f-021a-5771-af8d-6bd7020ce051"
+                },
+                {
+                    "description": "パッド A7 [/USB_DM_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 110.305
+                    },
+                    "uuid": "ebd3a721-bd67-50fe-ac86-a77b6a414574"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド A7 [/USB_DM_C] - J3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 110.305
+                    },
+                    "uuid": "ebd3a721-bd67-50fe-ac86-a77b6a414574"
+                },
+                {
+                    "description": "パッド 4 [/USB_DM_C] - U2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 115.1175,
+                        "y": 108.81
+                    },
+                    "uuid": "8c90eb48-9220-59b9-b397-23a24ec29c15"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "パッド 1 [/WEB100 I/O/DAT] - R28 ( F.Cu 上)",
+                    "pos": {
+                        "x": 103.68,
+                        "y": 107.8
+                    },
+                    "uuid": "425e81dc-f926-5a7c-953e-9446042e4bde"
+                },
+                {
+                    "description": "PTHパッド 5 [/WEB100 I/O/DAT] (J1)",
+                    "pos": {
+                        "x": 107.46,
+                        "y": 106.27
+                    },
+                    "uuid": "325a753f-2483-5299-996a-ff9ab6278956"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH3_0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 103.73
+                    },
+                    "uuid": "532398a8-2ff7-5672-8340-3f17d3c10523"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH3_1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 106.27
+                    },
+                    "uuid": "770e7a3c-6cfa-568b-bcde-ca5a3ab2e28e"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH4_0",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 103.73
+                    },
+                    "uuid": "e659d70a-b7fb-5b86-bb44-5d0a338b3169"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH4_1",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 106.27
+                    },
+                    "uuid": "e4b39082-e2c0-5d3e-8291-d61219307211"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH5_0",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 103.73
+                    },
+                    "uuid": "be36a19c-619c-54b8-b70b-e580e7aa59a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "フットプリント NPTH5_1",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 106.27
+                    },
+                    "uuid": "fa3c9be4-68fa-518b-96be-7078440505f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "フットプリント 'C_0603_1608Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C1",
+                    "pos": {
+                        "x": 118.1,
+                        "y": 108.1
+                    },
+                    "uuid": "053f6686-b690-50cd-afde-3ca079acfc94"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C12",
+                    "pos": {
+                        "x": 119.12,
+                        "y": 109.17
+                    },
+                    "uuid": "0d71f8d7-e951-558e-8a1e-042ed4b0e59a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-23-5' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U3",
+                    "pos": {
+                        "x": 106.71,
+                        "y": 115.88
+                    },
+                    "uuid": "18b528b6-ed97-5ca6-aba1-810ca619e95c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP2",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 101.63
+                    },
+                    "uuid": "3d6ef8ff-cf77-5de3-a505-c01fc6de8287"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C16",
+                    "pos": {
+                        "x": 108.32,
+                        "y": 111.37
+                    },
+                    "uuid": "40c42033-10be-5c18-8917-5c8e24697ea3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C15",
+                    "pos": {
+                        "x": 108.43,
+                        "y": 113.23
+                    },
+                    "uuid": "4ff334e4-ae27-5de2-8225-61aefc1da9de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U5",
+                    "pos": {
+                        "x": 113.38,
+                        "y": 112.6
+                    },
+                    "uuid": "55f86cb9-220e-58b8-b693-ed56bc2f52c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q3",
+                    "pos": {
+                        "x": 116.48,
+                        "y": 115.66
+                    },
+                    "uuid": "56ffd553-7c33-50ef-aa81-4cc44923824d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q5",
+                    "pos": {
+                        "x": 116.32,
+                        "y": 113.42
+                    },
+                    "uuid": "5d40e372-58fd-522b-b843-d14381cd0a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U7",
+                    "pos": {
+                        "x": 113.89,
+                        "y": 116.01
+                    },
+                    "uuid": "6c7a37fe-6723-5c37-bb7e-770c35ad1d74"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C11",
+                    "pos": {
+                        "x": 109.39,
+                        "y": 113.23
+                    },
+                    "uuid": "70b947a8-3f17-5fac-85d5-ab103d7a8195"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'Nayax_Service_Solder_Lands_1x03' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J4",
+                    "pos": {
+                        "x": 114.52,
+                        "y": 108.11
+                    },
+                    "uuid": "74810f9d-1d46-5e1c-a86a-35ae1ab874f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R3",
+                    "pos": {
+                        "x": 109.49,
+                        "y": 107.68
+                    },
+                    "uuid": "7acd31f1-5611-560f-a826-051981605a2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm' が、ライブラリ 'Package_DFN_QFN' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U1",
+                    "pos": {
+                        "x": 104.58,
+                        "y": 112.3
+                    },
+                    "uuid": "7d1cc9d7-f3ce-5fc1-9e39-29e3412c17e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q1",
+                    "pos": {
+                        "x": 104.81,
+                        "y": 101.52
+                    },
+                    "uuid": "8043e923-abe7-50b1-978f-fa940bc9e21b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q2",
+                    "pos": {
+                        "x": 101.87,
+                        "y": 101.52
+                    },
+                    "uuid": "87e5e210-8574-538f-aac3-2b93377aa3fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP6",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 101.98
+                    },
+                    "uuid": "88f194ae-0f7a-5713-9c0e-f22613124106"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q6",
+                    "pos": {
+                        "x": 115.07,
+                        "y": 101.52
+                    },
+                    "uuid": "89336b78-134c-5fc5-b291-ed322c644c83"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'LED_0603_1608Metric' が、ライブラリ 'LED_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント D1",
+                    "pos": {
+                        "x": 118.04,
+                        "y": 101.9
+                    },
+                    "uuid": "9bef0a9e-b56d-5512-9078-e54b7b573c5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U6",
+                    "pos": {
+                        "x": 110.01,
+                        "y": 101.88
+                    },
+                    "uuid": "9ea96dcc-51f4-5e2e-a0cd-bb5113c021e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP1",
+                    "pos": {
+                        "x": 108.86,
+                        "y": 109.06
+                    },
+                    "uuid": "9f6b8e4a-5522-5c18-9b57-da59a0425d06"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOIC-8_3.9x4.9mm_P1.27mm' が、ライブラリ 'Package_SO' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U4",
+                    "pos": {
+                        "x": 104.12,
+                        "y": 110.76
+                    },
+                    "uuid": "a7e53690-c856-5be0-a3c5-8514be4b132c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'Crystal_SMD_3225-4Pin_3.2x2.5mm' が、ライブラリ 'Crystal' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Y1",
+                    "pos": {
+                        "x": 102.52,
+                        "y": 115.25
+                    },
+                    "uuid": "a99f87bf-cd83-5b8f-b61d-6b30e9f06adf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP4",
+                    "pos": {
+                        "x": 110.89,
+                        "y": 113.32
+                    },
+                    "uuid": "b1bf8ff5-fbed-589d-8926-227ef25d0630"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'USB_C_HRO_TYPE-C-31-M-12_EdgeSilk' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 114.25,
+                        "y": 114.35
+                    },
+                    "uuid": "b5926409-96e0-5082-9d62-c8665d0d0572"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-23-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U2",
+                    "pos": {
+                        "x": 113.98,
+                        "y": 109.76
+                    },
+                    "uuid": "ba7ff4ee-2ae9-556a-bf08-49bbc89df9c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q4",
+                    "pos": {
+                        "x": 111.65,
+                        "y": 116.01
+                    },
+                    "uuid": "c79ccb7b-d9c3-5dd3-9302-19c7637279db"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0603_1608Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C2",
+                    "pos": {
+                        "x": 117.22,
+                        "y": 109.7
+                    },
+                    "uuid": "c9727866-aed2-5a8b-ab02-9386663d96fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R4",
+                    "pos": {
+                        "x": 109.49,
+                        "y": 104.95
+                    },
+                    "uuid": "e855135d-d805-552e-aabd-a1f99e5137ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP3",
+                    "pos": {
+                        "x": 111.46,
+                        "y": 108.06
+                    },
+                    "uuid": "ee16ba1b-2b62-5790-8c63-b1092933e1fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'J1_WEB100_Directfit' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "536a8d2d-7da9-5f15-8501-705d33843fbd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'J2_WEB100_Directfit' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "8fe3b42e-1f1a-5dd4-83db-58bd110bde0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH3_0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 103.73
+                    },
+                    "uuid": "532398a8-2ff7-5672-8340-3f17d3c10523"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH3_1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 106.27
+                    },
+                    "uuid": "770e7a3c-6cfa-568b-bcde-ca5a3ab2e28e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH4_0",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 103.73
+                    },
+                    "uuid": "e659d70a-b7fb-5b86-bb44-5d0a338b3169"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH4_1",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 106.27
+                    },
+                    "uuid": "e4b39082-e2c0-5d3e-8291-d61219307211"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH5_0",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 103.73
+                    },
+                    "uuid": "be36a19c-619c-54b8-b70b-e580e7aa59a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'A5_REVIEW' が含まれていません",
+            "items": [
+                {
+                    "description": "フットプリント NPTH5_1",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 106.27
+                    },
+                    "uuid": "fa3c9be4-68fa-518b-96be-7078440505f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

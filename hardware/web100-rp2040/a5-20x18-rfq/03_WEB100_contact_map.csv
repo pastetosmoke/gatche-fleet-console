@@ -1,0 +1,15 @@
+pin,net_candidate,x_mm_nominal,y_mm_nominal,constraint
+1,K1,2.38,6.27,Active; verify continuity and physical type on actual unit
+2,K2,2.38,3.73,Active; verify continuity and physical type on actual unit
+3,K3,4.92,6.27,Active; verify continuity and physical type on actual unit
+4,K4,4.92,3.73,Active; verify continuity and physical type on actual unit
+5,DAT,7.46,6.27,Active; verify continuity and physical type on actual unit
+6,CP,7.46,3.73,Active; verify continuity and physical type on actual unit
+7,NO_COPPER,10.0,6.27,NPTH; no copper; no contact
+8,NO_COPPER,10.0,3.73,NPTH; no copper; no contact
+9,NO_COPPER,12.54,6.27,NPTH; no copper; no contact
+10,NO_COPPER,12.54,3.73,NPTH; no copper; no contact
+11,NO_COPPER,15.08,6.27,NPTH; no copper; no contact
+12,NO_COPPER,15.08,3.73,NPTH; no copper; no contact
+13,GND13,17.62,6.27,Active; verify continuity and physical type on actual unit
+14,GND14,17.62,3.73,Active; verify continuity and physical type on actual unit
