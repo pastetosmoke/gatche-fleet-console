@@ -1,0 +1,2211 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T23:36:56",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.99.0",
+    "schematic_parity": [
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C1",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 108.2
+                    },
+                    "uuid": "88114082-b6f9-5c1d-98ce-5b3f9e65a9bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C2",
+                    "pos": {
+                        "x": 116.4,
+                        "y": 108.1
+                    },
+                    "uuid": "1be213a5-b61e-5903-956f-6a72a9c78969"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C3",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 112.4
+                    },
+                    "uuid": "f40a18b1-c8c7-5d6e-b633-ca38c80bcdd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C4",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 105.0
+                    },
+                    "uuid": "9505c7dc-cf23-55ba-bb96-c5d4a4c2d931"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C5",
+                    "pos": {
+                        "x": 99.65,
+                        "y": 108.8
+                    },
+                    "uuid": "7f3ada95-10f3-54b4-97d2-a41a8b45e08f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C6",
+                    "pos": {
+                        "x": 103.7,
+                        "y": 109.8
+                    },
+                    "uuid": "07453a5d-3408-5812-8712-7cdd4d155ffe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント C7",
+                    "pos": {
+                        "x": 110.5,
+                        "y": 108.3
+                    },
+                    "uuid": "fe7650e1-7585-58cc-a69d-976990a4f85b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 103.73
+                    },
+                    "uuid": "c25aa10e-0757-587f-88e4-992be89f29e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 103.73
+                    },
+                    "uuid": "c25aa10e-0757-587f-88e4-992be89f29e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H2",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 106.27
+                    },
+                    "uuid": "130ad610-f728-50a2-b3ca-b310f1f09bd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H2",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 106.27
+                    },
+                    "uuid": "130ad610-f728-50a2-b3ca-b310f1f09bd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H3",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 103.73
+                    },
+                    "uuid": "836ccd33-4c57-5d8b-8231-72762dc1be68"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H3",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 103.73
+                    },
+                    "uuid": "836ccd33-4c57-5d8b-8231-72762dc1be68"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H4",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 106.27
+                    },
+                    "uuid": "b43b1919-b8e2-5491-8cce-ad604f4dc6d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H4",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 106.27
+                    },
+                    "uuid": "b43b1919-b8e2-5491-8cce-ad604f4dc6d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H5",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 103.73
+                    },
+                    "uuid": "6357ce0d-9ad7-5b59-8983-c19d6d9b1330"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H5",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 103.73
+                    },
+                    "uuid": "6357ce0d-9ad7-5b59-8983-c19d6d9b1330"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:Bridge1_NPTH_1mm はシンボルのフットプリント フィルター ( MountingHole* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント H6",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 106.27
+                    },
+                    "uuid": "76cbf16c-b2db-5e82-9891-57eb27d8b9a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント H6",
+                    "pos": {
+                        "x": 115.08,
+                        "y": 106.27
+                    },
+                    "uuid": "76cbf16c-b2db-5e82-9891-57eb27d8b9a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:J1_WEB100_Directfit はシンボルのフットプリント フィルター ( Connector*:*_2x??_* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "22e34058-20ad-5f65-9a36-4d9f35dba3ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フィールド 'MPN' が異なります(プリント基板図: '2x3 pin header 2.54mm', 回路図: '')",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "22e34058-20ad-5f65-9a36-4d9f35dba3ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:J2_WEB100_Directfit はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "293e3af7-4080-5d7d-8534-16b72e2f510f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フィールド 'MPN' が異なります(プリント基板図: '1x2 pin header 2.54mm', 回路図: '')",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "293e3af7-4080-5d7d-8534-16b72e2f510f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "WEB100:USB_C_HRO_TYPE-C-31-M-12_EdgeSilk はシンボルのフットプリント フィルター ( USB*C*Receptacle* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 114.25,
+                        "y": 114.35
+                    },
+                    "uuid": "d33ea484-2465-5a3c-a25f-2df25020ad19"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 114.25,
+                        "y": 114.35
+                    },
+                    "uuid": "d33ea484-2465-5a3c-a25f-2df25020ad19"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q1",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 115.1
+                    },
+                    "uuid": "6aeff6e1-cd48-5a4f-89a2-9ed7e58efb79"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント Q1",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 115.1
+                    },
+                    "uuid": "6aeff6e1-cd48-5a4f-89a2-9ed7e58efb79"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q2",
+                    "pos": {
+                        "x": 104.4,
+                        "y": 112.4
+                    },
+                    "uuid": "efa7d3af-bbc8-58f1-85eb-aa9b26f671e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント Q2",
+                    "pos": {
+                        "x": 104.4,
+                        "y": 112.4
+                    },
+                    "uuid": "efa7d3af-bbc8-58f1-85eb-aa9b26f671e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q3",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 116.1
+                    },
+                    "uuid": "f1a9d58c-f427-5df2-8c2e-9233e24d9d38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント Q3",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 116.1
+                    },
+                    "uuid": "f1a9d58c-f427-5df2-8c2e-9233e24d9d38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Package_TO_SOT_SMD:SOT-323_SC-70 はシンボルのフットプリント フィルター ( SOT?23* ) と一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q4",
+                    "pos": {
+                        "x": 107.4,
+                        "y": 115.4
+                    },
+                    "uuid": "cc53b94b-09d1-5fb6-b774-6cea70de1952"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント Q4",
+                    "pos": {
+                        "x": 107.4,
+                        "y": 115.4
+                    },
+                    "uuid": "cc53b94b-09d1-5fb6-b774-6cea70de1952"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R1",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 107.9
+                    },
+                    "uuid": "b5a69dc6-67f6-5bd6-b73f-81084f488ec7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R2",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 105.0
+                    },
+                    "uuid": "417a69bb-0ace-58a7-b5e4-902d9a716261"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R10",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 101.3
+                    },
+                    "uuid": "66e37da7-4a6c-5d34-9383-8e96463a15a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R11",
+                    "pos": {
+                        "x": 112.6,
+                        "y": 105.0
+                    },
+                    "uuid": "f2f01d72-791d-5da5-a513-93d8a7a264ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R12",
+                    "pos": {
+                        "x": 111.7,
+                        "y": 101.8
+                    },
+                    "uuid": "c7d66ac8-f644-5e8f-9fe2-ef9e43d38667"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R13",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 101.2
+                    },
+                    "uuid": "cdf07456-9318-5bb6-b106-08dfcbb53450"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R14",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 101.2
+                    },
+                    "uuid": "4f39aae6-9422-5506-a3eb-2b59da01c37b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R15",
+                    "pos": {
+                        "x": 107.1,
+                        "y": 109.3
+                    },
+                    "uuid": "e02d0805-a4a7-54bb-9799-85d6bb263da4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R21",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 110.6
+                    },
+                    "uuid": "f824406f-e065-5d43-b137-6956c185babd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R22",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 108.65
+                    },
+                    "uuid": "0664c255-8ecd-50e7-a317-62fa0e31caee"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R23",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 111.3
+                    },
+                    "uuid": "2efbdb4a-fdf3-54a7-823c-5eb20e4ed456"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R24",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 112.4
+                    },
+                    "uuid": "16b44699-7693-5f35-9ca2-314d6d362c24"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R31",
+                    "pos": {
+                        "x": 99.5,
+                        "y": 111.4
+                    },
+                    "uuid": "3e0762be-2e64-513d-b8df-e68fa1a44455"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R32",
+                    "pos": {
+                        "x": 112.2,
+                        "y": 114.7
+                    },
+                    "uuid": "d86957ab-1288-52d5-a281-24d461852df4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R33",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 116.9
+                    },
+                    "uuid": "ff8eb466-4f54-5775-be5f-e1def7579736"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R34",
+                    "pos": {
+                        "x": 112.7,
+                        "y": 116.3
+                    },
+                    "uuid": "96439568-72c5-5eb8-b32b-70e9a88fc220"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R41",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 112.6
+                    },
+                    "uuid": "9a79b144-a0ea-5566-9d86-5cb8bfe735fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R42",
+                    "pos": {
+                        "x": 114.8,
+                        "y": 116.5
+                    },
+                    "uuid": "e487d490-c477-5c70-831e-a7893cededa4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R43",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 117.1
+                    },
+                    "uuid": "d4381dff-4f57-5d17-b5de-d222d3730efe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント R44",
+                    "pos": {
+                        "x": 109.6,
+                        "y": 113.8
+                    },
+                    "uuid": "47d2a50a-8a4d-5157-9684-32ced9ee2e08"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント TP1",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 102.0
+                    },
+                    "uuid": "38ee3ae0-995c-591d-b600-ca11e1815855"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント TP2",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 101.4
+                    },
+                    "uuid": "aef2c761-4e7d-55d3-bfa0-a6898920b913"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント TP3",
+                    "pos": {
+                        "x": 116.4,
+                        "y": 101.4
+                    },
+                    "uuid": "ccdb6a35-0d8c-5d6f-8e09-10d2dbc9b1fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント TP4",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 101.5
+                    },
+                    "uuid": "06d8c488-bad5-546f-a629-77c01ace9192"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'MPN' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント TP5",
+                    "pos": {
+                        "x": 118.6,
+                        "y": 101.4
+                    },
+                    "uuid": "7bf88e22-ced6-5bfe-b74e-a04d0a686759"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フィールド 'Datasheet' が異なります(プリント基板図: '', 回路図: 'https://www.st.com/resource/en/datasheet/stm32c071gb.pdf')",
+            "items": [
+                {
+                    "description": "フットプリント U1",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 110.5
+                    },
+                    "uuid": "98599b87-82b8-5bd0-88b9-4e21f4da4a0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント U2",
+                    "pos": {
+                        "x": 106.4,
+                        "y": 115.0
+                    },
+                    "uuid": "0f64c8fa-60c9-5048-ac6d-edaa2a4fe105"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント U3",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 115.5
+                    },
+                    "uuid": "4bf88141-6e89-5d8b-b6a9-33cef16f1f49"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント U4",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 101.5
+                    },
+                    "uuid": "a749df77-3b62-5c59-86c7-4cd4f96623dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント U5",
+                    "pos": {
+                        "x": 111.3,
+                        "y": 101.7
+                    },
+                    "uuid": "6c5e585c-da69-5a12-8b75-52d9a56dda43"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "フットプリントにシンボル フィールド 'LCSC' が有りません",
+            "items": [
+                {
+                    "description": "フットプリント U6",
+                    "pos": {
+                        "x": 100.1,
+                        "y": 109.8
+                    },
+                    "uuid": "e45b8f58-718a-5f45-8f6b-f204ca3e310a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        }
+    ],
+    "source": "Bridge1.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/GND] ( F.Cu 上、長さ: 0.4625 mm )",
+                    "pos": {
+                        "x": 103.9625,
+                        "y": 110.5
+                    },
+                    "uuid": "2374a1d5-16cd-4e0a-9dab-68dec21f2346"
+                },
+                {
+                    "description": "ビア [/GND] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.55
+                    },
+                    "uuid": "3c4f4860-1a7c-43c1-a4e0-5adca15cc3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/GND] ( F.Cu 上、長さ: 0.2828 mm )",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 110.5
+                    },
+                    "uuid": "8296a561-cadc-469b-abde-037053849544"
+                },
+                {
+                    "description": "ビア [/GND] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.55
+                    },
+                    "uuid": "3c4f4860-1a7c-43c1-a4e0-5adca15cc3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/GND] ( F.Cu 上、長さ: 0.3536 mm )",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.75
+                    },
+                    "uuid": "9c3276ad-9633-455d-b886-f53943aad51e"
+                },
+                {
+                    "description": "ビア [/GND] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.55
+                    },
+                    "uuid": "3c4f4860-1a7c-43c1-a4e0-5adca15cc3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/GND] ( F.Cu 上、長さ: 0.0500 mm )",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.7
+                    },
+                    "uuid": "d418417e-a023-43ed-94a0-7f093e28a16e"
+                },
+                {
+                    "description": "ビア [/GND] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 110.55
+                    },
+                    "uuid": "3c4f4860-1a7c-43c1-a4e0-5adca15cc3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/+3V3] ( In2.Cu 上、長さ: 2.0500 mm )",
+                    "pos": {
+                        "x": 103.05,
+                        "y": 109.8
+                    },
+                    "uuid": "3b2a1508-c69a-4e58-add1-9957609660ef"
+                },
+                {
+                    "description": "ビア [/+3V3] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 109.85
+                    },
+                    "uuid": "9aa686bc-8f30-4a10-883b-f5658c895681"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "配線 [/+3V3] ( In2.Cu 上、長さ: 0.4243 mm )",
+                    "pos": {
+                        "x": 102.75,
+                        "y": 110.1
+                    },
+                    "uuid": "a2aef81b-4b2a-4ae8-9833-48f8a58d1e08"
+                },
+                {
+                    "description": "ビア [/+3V3] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 109.85
+                    },
+                    "uuid": "9aa686bc-8f30-4a10-883b-f5658c895681"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "ドリル穴と他の穴が近過ぎる (基板の設定の制約 最小 0.2495 mm; 現状 0.1539 mm)",
+            "items": [
+                {
+                    "description": "ビア [/USB_DP] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 109.975
+                    },
+                    "uuid": "1472f59a-9bb9-4c7c-a181-6266c2b0bae6"
+                },
+                {
+                    "description": "ビア [/USB_DP] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 108.625,
+                        "y": 110.125
+                    },
+                    "uuid": "bbc8cd45-697b-4543-adc9-ae32db65d38f"
+                }
+            ],
+            "severity": "warning",
+            "type": "hole_to_hole"
+        },
+        {
+            "description": "ドリル穴と他の穴が近過ぎる (基板の設定の制約 最小 0.2495 mm; 現状 0.0500 mm)",
+            "items": [
+                {
+                    "description": "ビア [/VBUS] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 111.775,
+                        "y": 110.725
+                    },
+                    "uuid": "158636b8-78ce-44e2-bbe9-d4107d09cff2"
+                },
+                {
+                    "description": "ビア [/VBUS] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 111.775,
+                        "y": 110.425
+                    },
+                    "uuid": "24552e39-3440-44e7-9caa-133e707d06aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "hole_to_hole"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP4",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 101.5
+                    },
+                    "uuid": "06d8c488-bad5-546f-a629-77c01ace9192"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-23-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U2",
+                    "pos": {
+                        "x": 106.4,
+                        "y": 115.0
+                    },
+                    "uuid": "0f64c8fa-60c9-5048-ac6d-edaa2a4fe105"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0603_1608Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C2",
+                    "pos": {
+                        "x": 116.4,
+                        "y": 108.1
+                    },
+                    "uuid": "1be213a5-b61e-5903-956f-6a72a9c78969"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP1",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 102.0
+                    },
+                    "uuid": "38ee3ae0-995c-591d-b600-ca11e1815855"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R2",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 105.0
+                    },
+                    "uuid": "417a69bb-0ace-58a7-b5e4-902d9a716261"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-23-5' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U3",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 115.5
+                    },
+                    "uuid": "4bf88141-6e89-5d8b-b6a9-33cef16f1f49"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U5",
+                    "pos": {
+                        "x": 111.3,
+                        "y": 101.7
+                    },
+                    "uuid": "6c5e585c-da69-5a12-8b75-52d9a56dda43"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP5",
+                    "pos": {
+                        "x": 118.6,
+                        "y": 101.4
+                    },
+                    "uuid": "7bf88e22-ced6-5bfe-b74e-a04d0a686759"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0603_1608Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C1",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 108.2
+                    },
+                    "uuid": "88114082-b6f9-5c1d-98ce-5b3f9e65a9bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C4",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 105.0
+                    },
+                    "uuid": "9505c7dc-cf23-55ba-bb96-c5d4a4c2d931"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'QFN-28_4x4mm_P0.5mm' が、ライブラリ 'Package_DFN_QFN' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U1",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 110.5
+                    },
+                    "uuid": "98599b87-82b8-5bd0-88b9-4e21f4da4a0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U4",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 101.5
+                    },
+                    "uuid": "a749df77-3b62-5c59-86c7-4cd4f96623dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP2",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 101.4
+                    },
+                    "uuid": "aef2c761-4e7d-55d3-bfa0-a6898920b913"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R1",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 107.9
+                    },
+                    "uuid": "b5a69dc6-67f6-5bd6-b73f-81084f488ec7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'TestPoint_Pad_D1.0mm' が、ライブラリ 'TestPoint' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント TP3",
+                    "pos": {
+                        "x": 116.4,
+                        "y": 101.4
+                    },
+                    "uuid": "ccdb6a35-0d8c-5d6f-8e09-10d2dbc9b1fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'USB_C_HRO_TYPE-C-31-M-12_EdgeSilk' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 114.25,
+                        "y": 114.35
+                    },
+                    "uuid": "d33ea484-2465-5a3c-a25f-2df25020ad19"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-363_SC-70-6' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント U6",
+                    "pos": {
+                        "x": 100.1,
+                        "y": 109.8
+                    },
+                    "uuid": "e45b8f58-718a-5f45-8f6b-f204ca3e310a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C3",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 112.4
+                    },
+                    "uuid": "f40a18b1-c8c7-5d6e-b633-ca38c80bcdd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R22",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 108.65
+                    },
+                    "uuid": "0664c255-8ecd-50e7-a317-62fa0e31caee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C6",
+                    "pos": {
+                        "x": 103.7,
+                        "y": 109.8
+                    },
+                    "uuid": "07453a5d-3408-5812-8712-7cdd4d155ffe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R24",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 112.4
+                    },
+                    "uuid": "16b44699-7693-5f35-9ca2-314d6d362c24"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'J1_WEB100_Directfit' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 102.38,
+                        "y": 106.27
+                    },
+                    "uuid": "22e34058-20ad-5f65-9a36-4d9f35dba3ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'J2_WEB100_Directfit' が、ライブラリ 'WEB100' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 117.62,
+                        "y": 106.27
+                    },
+                    "uuid": "293e3af7-4080-5d7d-8534-16b72e2f510f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R23",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 111.3
+                    },
+                    "uuid": "2efbdb4a-fdf3-54a7-823c-5eb20e4ed456"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R31",
+                    "pos": {
+                        "x": 99.5,
+                        "y": 111.4
+                    },
+                    "uuid": "3e0762be-2e64-513d-b8df-e68fa1a44455"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R44",
+                    "pos": {
+                        "x": 109.6,
+                        "y": 113.8
+                    },
+                    "uuid": "47d2a50a-8a4d-5157-9684-32ced9ee2e08"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R14",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 101.2
+                    },
+                    "uuid": "4f39aae6-9422-5506-a3eb-2b59da01c37b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R10",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 101.3
+                    },
+                    "uuid": "66e37da7-4a6c-5d34-9383-8e96463a15a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q1",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 115.1
+                    },
+                    "uuid": "6aeff6e1-cd48-5a4f-89a2-9ed7e58efb79"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C5",
+                    "pos": {
+                        "x": 99.65,
+                        "y": 108.8
+                    },
+                    "uuid": "7f3ada95-10f3-54b4-97d2-a41a8b45e08f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R34",
+                    "pos": {
+                        "x": 112.7,
+                        "y": 116.3
+                    },
+                    "uuid": "96439568-72c5-5eb8-b32b-70e9a88fc220"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R41",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 112.6
+                    },
+                    "uuid": "9a79b144-a0ea-5566-9d86-5cb8bfe735fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R12",
+                    "pos": {
+                        "x": 111.7,
+                        "y": 101.8
+                    },
+                    "uuid": "c7d66ac8-f644-5e8f-9fe2-ef9e43d38667"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q4",
+                    "pos": {
+                        "x": 107.4,
+                        "y": 115.4
+                    },
+                    "uuid": "cc53b94b-09d1-5fb6-b774-6cea70de1952"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R13",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 101.2
+                    },
+                    "uuid": "cdf07456-9318-5bb6-b106-08dfcbb53450"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R43",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 117.1
+                    },
+                    "uuid": "d4381dff-4f57-5d17-b5de-d222d3730efe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R32",
+                    "pos": {
+                        "x": 112.2,
+                        "y": 114.7
+                    },
+                    "uuid": "d86957ab-1288-52d5-a281-24d461852df4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R15",
+                    "pos": {
+                        "x": 107.1,
+                        "y": 109.3
+                    },
+                    "uuid": "e02d0805-a4a7-54bb-9799-85d6bb263da4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R42",
+                    "pos": {
+                        "x": 114.8,
+                        "y": 116.5
+                    },
+                    "uuid": "e487d490-c477-5c70-831e-a7893cededa4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q2",
+                    "pos": {
+                        "x": 104.4,
+                        "y": 112.4
+                    },
+                    "uuid": "efa7d3af-bbc8-58f1-85eb-aa9b26f671e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'SOT-323_SC-70' が、ライブラリ 'Package_TO_SOT_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント Q3",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 116.1
+                    },
+                    "uuid": "f1a9d58c-f427-5df2-8c2e-9233e24d9d38"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R11",
+                    "pos": {
+                        "x": 112.6,
+                        "y": 105.0
+                    },
+                    "uuid": "f2f01d72-791d-5da5-a513-93d8a7a264ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R21",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 110.6
+                    },
+                    "uuid": "f824406f-e065-5d43-b137-6956c185babd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'C_0402_1005Metric' が、ライブラリ 'Capacitor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント C7",
+                    "pos": {
+                        "x": 110.5,
+                        "y": 108.3
+                    },
+                    "uuid": "fe7650e1-7585-58cc-a69d-976990a4f85b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "フットプリント 'R_0402_1005Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません",
+            "items": [
+                {
+                    "description": "フットプリント R33",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 116.9
+                    },
+                    "uuid": "ff8eb466-4f54-5775-be5f-e1def7579736"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R22 のフットプリント テキスト ( R22 )",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 108.65
+                    },
+                    "uuid": "edaf36ee-ec03-4df1-9985-b2df0304af0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "C6 のフットプリント テキスト ( C6 )",
+                    "pos": {
+                        "x": 103.7,
+                        "y": 109.8
+                    },
+                    "uuid": "b1c92901-b68a-46b9-a069-ab6e76045eb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R24 のフットプリント テキスト ( R24 )",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 112.4
+                    },
+                    "uuid": "f75b2ddb-5229-446d-a81d-80ab5a5ea494"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R23 のフットプリント テキスト ( R23 )",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 111.3
+                    },
+                    "uuid": "998e3b4f-2c3c-41e0-a739-23443cb8ba82"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R31 のフットプリント テキスト ( R31 )",
+                    "pos": {
+                        "x": 99.5,
+                        "y": 111.4
+                    },
+                    "uuid": "9607e766-1a14-489b-81a7-2714657807c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R44 のフットプリント テキスト ( R44 )",
+                    "pos": {
+                        "x": 109.6,
+                        "y": 113.8
+                    },
+                    "uuid": "4c82eaae-c2b2-45c5-9bba-6a2b5c2450e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R14 のフットプリント テキスト ( R14 )",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 101.2
+                    },
+                    "uuid": "a1913476-0ea0-4099-a341-461188fefc83"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R10 のフットプリント テキスト ( R10 )",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 101.3
+                    },
+                    "uuid": "98211321-7cb9-4faa-b3c3-3164f82ed780"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Q1 のフットプリント テキスト ( Q1 )",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 115.1
+                    },
+                    "uuid": "be4d25b4-cc1e-4f1c-b2de-faca092ab242"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "C5 のフットプリント テキスト ( C5 )",
+                    "pos": {
+                        "x": 99.65,
+                        "y": 108.8
+                    },
+                    "uuid": "333f8774-8e6a-47f0-b780-c8d447bd1869"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R34 のフットプリント テキスト ( R34 )",
+                    "pos": {
+                        "x": 112.7,
+                        "y": 116.3
+                    },
+                    "uuid": "757a4fdc-0303-4a32-8078-93254360603a"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R41 のフットプリント テキスト ( R41 )",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 112.6
+                    },
+                    "uuid": "904b199a-d7c1-495e-b795-9c1b6b6858bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R12 のフットプリント テキスト ( R12 )",
+                    "pos": {
+                        "x": 111.7,
+                        "y": 101.8
+                    },
+                    "uuid": "270bc69a-09bb-47d1-a0ec-8651d9d02804"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Q4 のフットプリント テキスト ( Q4 )",
+                    "pos": {
+                        "x": 107.4,
+                        "y": 115.4
+                    },
+                    "uuid": "269890e0-9850-4266-b039-14726bff0656"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R13 のフットプリント テキスト ( R13 )",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 101.2
+                    },
+                    "uuid": "bb2f267d-3a2d-43fa-9472-25920ee0de7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R43 のフットプリント テキスト ( R43 )",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 117.1
+                    },
+                    "uuid": "3b307a76-bcc0-4bea-8ef5-1b1c7635ce32"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R32 のフットプリント テキスト ( R32 )",
+                    "pos": {
+                        "x": 112.2,
+                        "y": 114.7
+                    },
+                    "uuid": "44645c15-6a60-4921-964b-1a288d988a67"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R15 のフットプリント テキスト ( R15 )",
+                    "pos": {
+                        "x": 107.1,
+                        "y": 109.3
+                    },
+                    "uuid": "e3157107-052b-4142-9f8d-f626ef0eab99"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R42 のフットプリント テキスト ( R42 )",
+                    "pos": {
+                        "x": 114.8,
+                        "y": 116.5
+                    },
+                    "uuid": "1a3804e7-0800-4d12-b7d0-be97ad4fc855"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Q2 のフットプリント テキスト ( Q2 )",
+                    "pos": {
+                        "x": 104.4,
+                        "y": 112.4
+                    },
+                    "uuid": "014c1010-6b8f-4e33-a23b-0e6d27d399be"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Q3 のフットプリント テキスト ( Q3 )",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 116.1
+                    },
+                    "uuid": "d0225524-4a13-47c8-9e47-3d261504eeb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R11 のフットプリント テキスト ( R11 )",
+                    "pos": {
+                        "x": 112.6,
+                        "y": 105.0
+                    },
+                    "uuid": "5ad82656-6a8b-45c2-98b4-f6c0d5ddea6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R21 のフットプリント テキスト ( R21 )",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 110.6
+                    },
+                    "uuid": "e12da2d4-f755-44ca-90b4-f70413d558fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "C7 のフットプリント テキスト ( C7 )",
+                    "pos": {
+                        "x": 110.5,
+                        "y": 108.3
+                    },
+                    "uuid": "25c8faba-204b-472d-b47e-fd624fbac348"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "R33 のフットプリント テキスト ( R33 )",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 116.9
+                    },
+                    "uuid": "9dae14e8-5e84-4600-8f46-557adab2f655"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        }
+    ]
+}

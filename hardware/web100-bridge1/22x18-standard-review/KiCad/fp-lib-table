@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "WEB100") (type "KiCad") (uri "${KIPRJMOD}/WEB100.pretty") (options "") (descr "Bridge1 WEB100 mating and USB")))

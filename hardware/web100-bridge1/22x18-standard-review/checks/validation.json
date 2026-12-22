@@ -1,0 +1,23 @@
+{
+  "moving_footprints": [
+    "R22"
+  ],
+  "KDRV2_pin": {
+    "before": "PA7, pin 13",
+    "after": "PB3, pin 23"
+  },
+  "usb_and_cp_dat_copper_unchanged_from_22V45_2": true,
+  "drc_unconnected": 0,
+  "drc_error": 0,
+  "erc_error": 0,
+  "drc_warning_count": 78,
+  "warning_types": {
+    "track_not_centered_on_via": 6,
+    "hole_to_hole": 2,
+    "lib_footprint_mismatch": 45,
+    "nonmirrored_text_on_back_layer": 25
+  },
+  "mechanical_through_vias": 107,
+  "board_sha256": "a0e29a51241a066c77476e3d4c35a655051e996add1245cc19bd3fd47c21f09b",
+  "physical_fit_or_operation_verified": false
+}

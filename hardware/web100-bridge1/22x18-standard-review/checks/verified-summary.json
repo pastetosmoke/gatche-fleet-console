@@ -1,0 +1,22 @@
+{
+  "fitted_and_dnp_footprints": 51,
+  "tracks": 1552,
+  "vias": 107,
+  "unconnected": 0,
+  "drc_errors": {},
+  "drc_warnings": {
+    "track_not_centered_on_via": 6,
+    "hole_to_hole": 2,
+    "lib_footprint_mismatch": 45,
+    "nonmirrored_text_on_back_layer": 25
+  },
+  "schematic_parity": {
+    "footprint_symbol_field_mismatch": 51,
+    "footprint_filters_mismatch": 13
+  },
+  "erc": {},
+  "outline_mm": [
+    22,
+    18
+  ]
+}
