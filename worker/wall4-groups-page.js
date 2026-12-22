@@ -35,7 +35,7 @@ label{display:grid;gap:.29rem;font-weight:800;min-width:0}#names{display:grid;ga
 </main><!--FLEET_NAV--><script>
 (() => {
   const $=id=>document.getElementById(id);
-  const keys=['g1','g2','g3','g4'], title=id=>'グループ'+(keys.indexOf(id)+1);
+  let keys=['g1','g2','g3','g4']; const title=id=>'グループ'+id.slice(1);
   const video=$('inputVideo'), canvas=$('preview');
   let db=null, picks={}, names={}, configs={}, waiting=false, chosen=null, loadId=0, videoURL=null, playURL=null, raf=0;
   function tag(t,text){const el=document.createElement(t);if(text!==undefined)el.textContent=text;return el;}
@@ -84,7 +84,7 @@ label{display:grid;gap:.29rem;font-weight:800;min-width:0}#names{display:grid;ga
     if(!g?.members.length)return null;
     if(g.mode==='mirror')return {mode:'mirror',cols:1,rows:1,tiles:g.members.map(id=>({id,col:0,row:0}))};
     const s=g.mode==='tiles'?g:physical(g.members);
-    if(!s||!Number.isInteger(s.cols)||!Number.isInteger(s.rows)||s.cols<1||s.rows<1||s.cols>4||s.rows>4||
+    if(!s||!Number.isInteger(s.cols)||!Number.isInteger(s.rows)||s.cols<1||s.rows<1||s.cols>8||s.rows>8||s.cols*s.rows>32||
       !Array.isArray(s.tiles)||!sameIDs(s.tiles.map(x=>x.id),g.members)||
       s.tiles.some(x=>!Number.isInteger(x.col)||!Number.isInteger(x.row)||x.col<0||x.row<0||x.col>=s.cols||x.row>=s.rows)||
       new Set(s.tiles.map(x=>x.col+':'+x.row)).size!==s.tiles.length)return null;
@@ -162,7 +162,7 @@ label{display:grid;gap:.29rem;font-weight:800;min-width:0}#names{display:grid;ga
       const dimension=(what,key)=>{
         const l=tag('label',what), pick=tag('select');pick.dataset.edit='1';
         pick.id=key+'-'+g.id;pick.setAttribute('aria-label',title(g.id)+'の'+what);
-        for(let n=1;n<=4;n++)pick.add(new Option(n,n,false,n===cfg[key]));
+        for(let n=1;n<=8;n++)pick.add(new Option(n,n,false,n===cfg[key]));
         pick.onchange=()=>{
           const cols=key==='cols'?Number(pick.value):cfg.cols, rows=key==='rows'?Number(pick.value):cfg.rows;
           if(cols*rows<g.members.length){
@@ -207,6 +207,7 @@ label{display:grid;gap:.29rem;font-weight:800;min-width:0}#names{display:grid;ga
   }
   function render(){
     const target=$('target'),prev=target.value;
+    keys=db.cabinets.map((_,i)=>'g'+(i+1));
     picks={};names={};configs={};
     for(const g of db.layout.groups){
       names[g.id]=g.name;g.members.forEach(id=>picks[id]=g.id);
@@ -252,7 +253,10 @@ label{display:grid;gap:.29rem;font-weight:800;min-width:0}#names{display:grid;ga
       reset.dataset.reset='1';reset.onclick=()=>revert(a);play.onclick=()=>watch(a,card,play);
       line.append(play,reset);card.append(h,desc);if(positions)card.append(positions);card.append(line);root.append(card);
     }
-    const common=db.cabinets.map(c=>c.id).filter(id=>!active.some(g=>g.members.includes(id)));
+    const inactive=id=>!active.some(g=>g.members.includes(id));
+    const common=(db.commonMembers||db.cabinets.map(c=>c.id)).filter(inactive);
+    const spare=db.cabinets.filter(c=>c.additional&&inactive(c.id)).map(c=>c.id);
+    if(spare.length)root.append(tag('p','配信未割り当ての追加枠：'+spare.join('・')));
     if(common.length)root.append(tag('p','共通映像：'+common.join('・')));
   }
   async function watch(a,card,button){

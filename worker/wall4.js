@@ -6,7 +6,7 @@ import PAGES from "./wall4-pages.js";
 import ASSETS from "./wall4-assets.json";
 import { slots, panel, assets as liveAssets } from "./wall4-live-media.js";
 import { UNITS } from "./wall4-ops.js";
-import { groupsPath } from "./wall4-group-store.js";
+import { groupsPath, wallCabinets } from "./wall4-group-store.js";
 import { groupsPage } from "./wall4-groups-page.js";
 import { fleetDock, nativeGroupsDock } from "./wall4-fleet-dock.js";
 import { garageEnrollment } from "./wall4-garage-enrollment.js";
@@ -34,7 +34,7 @@ const armed = env => secretRE.test(env.VIEW_SECRET || "") && secretRE.test(env.R
   env.VIEW_SECRET !== env.REG_CODE && Date.parse(env.PILOT_EXPIRES || "") > Date.now();
 const reply = (status, body) => new Response(JSON.stringify(body), {status,
   headers: {"Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8"}});
-const allowed = /^\/(?:login|signage|api\/v2\/signage(?:\/provision)?|home|restock|ledger|settle|garage|upload|groups|api\/groups(?:\/g[1-4]\/(?:reset|media(?:\/[0-9a-f]{64})?))?|assets\/[0-9a-f-]{36}|api\/live-media(?:\/(?:standby|payment|dispense)\/[0-9a-f]{64})?|api\/ops(?:\/act)?|api\/start|api\/media(?:\/reset)?|api\/effect\/(?:payment|dispense)(?:\/reset)?|device\/v2\/M-3[1-4]\/(?:claim|messages|media\/[a-f0-9]{64}))$/;
+const allowed = /^\/(?:login|signage|api\/v2\/signage(?:\/provision)?|home|restock|ledger|settle|garage|upload|groups|api\/groups(?:\/g(?:[1-9]|1[0-2])\/(?:reset|media(?:\/[0-9a-f]{64})?))?|assets\/[0-9a-f-]{36}|api\/live-media(?:\/(?:standby|payment|dispense)\/[0-9a-f]{64})?|api\/ops(?:\/act)?|api\/start|api\/media(?:\/reset)?|api\/effect\/(?:payment|dispense)(?:\/reset)?|device\/v2\/M-3[1-4]\/(?:claim|messages|media\/[a-f0-9]{64}))$/;
 
 const uploadHeaders = (request, ms) => {
   const h = new Headers({"X-Duration-Ms": String(ms)});
@@ -75,10 +75,12 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname;
     const enroll = env.WALL4_NEW_CABINET_QR === "1";
+    const displayIds=wallCabinets(env).map(x=>x.id);
+    const extDevice=/^\/device\/v2\/(M-\d{2})\/(?:claim|messages|media\/[a-f0-9]{64})$/.exec(path);
     const extraRoute = path === "/signage/qr-reader.js" || path === "/api/garage/enrollment" ||
       (enroll && (/^\/api\/v2\/signage\/pair(?:-check)?$/.test(path) ||
         /^\/device\/v2\/M-35\/(?:claim|messages)$/.test(path)));
-    if ((!allowed.test(path) && !extraRoute) || url.search) return reply(404, {ok: false, error: "not_available"});
+    if ((!allowed.test(path) && !extraRoute && !displayIds.includes(extDevice?.[1])) || url.search) return reply(404, {ok: false, error: "not_available"});
     // Fonts and UI runtime shared by the screens; nothing private.
     if (path.startsWith("/assets/")) {
       const asset = ASSETS[path.slice(8)];
@@ -88,7 +90,7 @@ export default {
     }
     if (!armed(env)) return reply(503, {ok: false, error: "not_armed"});
     const sha256 = await builtinSha();
-    const inner = {...env, FLEET_CABINETS:roster(enroll ? [...IDS,spare] : IDS), DEVICE_PAIRING:enroll ? "1" : "0",
+    const inner = {...env, FLEET_CABINETS:roster(enroll && !displayIds.includes(spare) ? [...displayIds,spare] : displayIds), DEVICE_PAIRING:enroll ? "1" : "0",
       PAIR_CABINET:spare, WALL_MEDIA:bucket(env,sha256)};
     const plan = url.origin + "/api/v2/signage";
     // Admin session check, reusing the wall service.
@@ -110,7 +112,7 @@ export default {
     }
     if(enroll && path === "/api/v2/signage/provision"){
       // The existing operator-issued code stays scoped to the original roster.
-      return service.fetch(request,{...inner,DEVICE_PAIRING:"0",FLEET_CABINETS:roster(IDS)});
+      return service.fetch(request,{...inner,DEVICE_PAIRING:"0",FLEET_CABINETS:roster(displayIds)});
     }
     const ops = (p, init) => env.OPS.getByName("wall4").fetch(new Request("https://store" + p, init));
     const page = path === "/groups" ? groupsPage.replace("<!--WALL_KIT-->", () => "<script>" + packedKit + "</script>")
@@ -120,7 +122,7 @@ export default {
       if (!session.ok) return session;
       const suffix = path.slice("/api/groups".length);
       if (request.method === "GET" && !suffix) return groupAsk(env);
-      const get = /^\/(g[1-4])\/media\/([0-9a-f]{64})$/.exec(suffix);
+      const get = /^\/(g(?:[1-9]|1[0-2]))\/media\/([0-9a-f]{64})$/.exec(suffix);
       if (request.method === "GET" && get) {
         const state = await (await groupAsk(env)).json();
         if (!state.active?.some(a => a.id === get[1] && a.sha256 === get[2]))

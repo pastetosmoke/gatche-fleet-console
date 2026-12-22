@@ -2,31 +2,36 @@
 export const groupsPath="/internal/wall/groups", groupKey="wall-groups-v1", PLAN="wall-plan-v1";
 export const cabinets=[{id:"M-33",col:0,row:0},{id:"M-34",col:1,row:0},{id:"M-32",col:0,row:1},{id:"M-31",col:1,row:1}];
 export const blankGroups=()=>({layout:{revision:0,groups:[]},active:{},fallback:{},seq:0});
-const idRE=/^g[1-4]$/, hashRE=/^[0-9a-f]{64}$/, CHUNK=1024*1024, MAX=25*CHUNK, KEEP=20000;
+const idRE=/^g(?:[1-9]|1[0-2])$/, hashRE=/^[0-9a-f]{64}$/, CHUNK=1024*1024, MAX=25*CHUNK, KEEP=20000;
 const sizeKey=sha=>"wall-group-meta:"+sha, chunkKey=(sha,i)=>"wall-group-blob:"+sha+":"+i;
 const out=(status,body)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const fail=(status,error)=>out(status,{ok:false,error});
 const revisionOf=x=>Number.isSafeInteger(x)&&x>=0;
-export function makeTiles(ids){
- if(!Array.isArray(ids)||!ids.length||ids.length>4||new Set(ids).size!==ids.length)return null;
- const found=cabinets.filter(c=>ids.includes(c.id));
+// Extra positions are initial suggestions only; explicit positions can be rearranged.
+export function wallCabinets(env){
+ const n=/^(?:[4-9]|1[0-2])$/.test(env?.WALL4_CAPACITY||"")?Number(env.WALL4_CAPACITY):4;
+ return [...cabinets,...Array.from({length:n-4},(_,i)=>({id:"M-"+(35+i),col:Math.floor(i/2),row:2+i%2,additional:true}))];
+}
+export function makeTiles(ids,catalog=cabinets){
+ if(!Array.isArray(ids)||!ids.length||ids.length>catalog.length||new Set(ids).size!==ids.length)return null;
+ const found=catalog.filter(c=>ids.includes(c.id));
  if(found.length!==ids.length)return null;
  const left=Math.min(...found.map(c=>c.col)), top=Math.min(...found.map(c=>c.row));
  const cols=Math.max(...found.map(c=>c.col))-left+1, rows=Math.max(...found.map(c=>c.row))-top+1;
  if(cols*rows!==found.length)return null;
  return found.map(({id,col,row})=>({id,cols,rows,col:col-left,row:row-top}));
 }
-export function groupTiles(group){
+export function groupTiles(group,catalog=cabinets){
  const ids=group?.members;
- if(!Array.isArray(ids)||!ids.length||ids.length>cabinets.length||new Set(ids).size!==ids.length||
-    ids.some(id=>!cabinets.some(c=>c.id===id)))return null;
- if(group.mode===undefined)return makeTiles(ids);
+ if(!Array.isArray(ids)||!ids.length||ids.length>catalog.length||new Set(ids).size!==ids.length||
+    ids.some(id=>!catalog.some(c=>c.id===id)))return null;
+ if(group.mode===undefined)return makeTiles(ids,catalog);
  if(group.mode==="mirror"){
   if(group.tiles!==undefined||group.cols!==undefined||group.rows!==undefined)return null;
   return ids.map(id=>({id,cols:1,rows:1,col:0,row:0}));
  }
  const {cols,rows,tiles}=group;
- if(group.mode!=="tiles"||!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||rows<1||cols>4||rows>4||
+ if(group.mode!=="tiles"||!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||rows<1||cols>8||rows>8||cols*rows>32||
     !Array.isArray(tiles)||tiles.length!==ids.length)return null;
  const usedIds=new Set(), usedCells=new Set(), result=[];
  for(const t of tiles){
@@ -39,14 +44,14 @@ export function groupTiles(group){
  }
  return result.sort((a,b)=>a.row-b.row||a.col-b.col);
 }
-function cleanGroups(list){
- if(!Array.isArray(list)||list.length>4)return null;
+function cleanGroups(list,catalog){
+ if(!Array.isArray(list)||list.length>catalog.length)return null;
  const used=new Set(), keys=new Set(), result=[];
  for(const row of list){
-  if(!row||typeof row.id!=="string"||!idRE.test(row.id)||keys.has(row.id)||typeof row.name!=="string")return null;
+  if(!row||typeof row.id!=="string"||!idRE.test(row.id)||Number(row.id.slice(1))>catalog.length||keys.has(row.id)||typeof row.name!=="string")return null;
   const name=row.name.trim();
   if(!name||name.length>36||/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(name))return null;
-  const tiles=groupTiles(row);
+  const tiles=groupTiles(row,catalog);
   if(!tiles||tiles.some(x=>used.has(x.id)))return null;
   const members=tiles.map(x=>x.id);
   members.forEach(x=>used.add(x));
@@ -63,8 +68,8 @@ export function chooseStandby(plan,state,id){
  const tile=plan?.members?.find(m=>m.id===id);
  return tile?{entry:plan,tile,revision:state?.fallback?.[id]||plan.revision}:null;
 }
-function summary(state){
- return {ok:true,layout:state.layout,cabinets,active:Object.values(state.active).map(({members,...r})=>({...r,members:members.map(x=>x.id)}))};
+function summary(state,catalog){
+ return {ok:true,layout:state.layout,cabinets:catalog,commonMembers:cabinets.map(c=>c.id),active:Object.values(state.active).map(({members,...r})=>({...r,members:members.map(x=>x.id)}))};
 }
 const nextRevision=(state,plan)=>Math.max(state.seq,plan?.revision||0)+1;
 const nameOf=request=>{
@@ -92,15 +97,16 @@ async function readGroupFile(storage,hash,withBody){
  }
  return new Response(bytes,{headers:{"Content-Type":"video/mp4","X-Size":String(entry.size)}});
 }
-export async function handleGroupStorage(storage,req){
+export async function handleGroupStorage(storage,req,env){
+ const catalog=wallCabinets(env);
  const path=new URL(req.url).pathname, tail=path.slice(groupsPath.length);
- if(req.method==="GET"&&!tail)return out(200,summary(await storage.get(groupKey)||blankGroups()));
+ if(req.method==="GET"&&!tail)return out(200,summary(await storage.get(groupKey)||blankGroups(),catalog));
  const file=/^\/(meta|blob)\/([0-9a-f]{64})$/.exec(tail);
  if(file&&req.method==="GET")return storage.transaction(t=>readGroupFile(t,file[2],file[1]==="blob"));
  if(req.method!=="POST")return fail(405,"method_not_allowed");
  if(!tail){
   const body=await req.json().catch(()=>null);
-  const next=cleanGroups(body?.groups);
+  const next=cleanGroups(body?.groups,catalog);
   if(!next||!revisionOf(body?.expectedRevision))return fail(400,"invalid_groups");
   return storage.transaction(async t=>{
    const state=await t.get(groupKey)||blankGroups();
@@ -111,10 +117,10 @@ export async function handleGroupStorage(storage,req){
    }
    state.layout={revision:state.layout.revision+1,groups:next};
    await t.put(groupKey,state);
-   return out(200,summary(state));
+   return out(200,summary(state,catalog));
   });
  }
- const change=/^\/(g[1-4])\/(media|reset)$/.exec(tail);
+ const change=/^\/(g(?:[1-9]|1[0-2]))\/(media|reset)$/.exec(tail);
  if(!change)return fail(404,"not_available");
  const [,id,action]=change, upload=action==="media";
  let bytes,sha,duration,filename,expectedLayout,expectedActive,expectedPlan;
@@ -141,11 +147,11 @@ export async function handleGroupStorage(storage,req){
   if((prior?.revision||0)!==expectedActive||(upload&&(plan?.revision||0)!==expectedPlan))return fail(409,"assignment_changed");
   const group=state.layout.groups.find(g=>g.id===id);
   if(!group)return fail(404,"group_not_found");
-  if(!upload&&!prior)return out(200,summary(state));
+  if(!upload&&!prior)return out(200,summary(state,catalog));
   const revision=nextRevision(state,plan);
   state.seq=revision;
   if(upload){
-   const members=groupTiles(group);
+   const members=groupTiles(group,catalog);
    if(!members)return fail(400,"invalid_groups");
    const config=group.mode==="tiles"?{mode:group.mode,cols:group.cols,rows:group.rows,tiles:group.tiles}:
      group.mode==="mirror"?{mode:group.mode}:{};
@@ -162,7 +168,7 @@ export async function handleGroupStorage(storage,req){
   }
   await t.put(groupKey,state);
   await prune(t,state);
-  return out(upload?201:200,summary(state));
+  return out(upload?201:200,summary(state,catalog));
  });
 }
 

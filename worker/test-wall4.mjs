@@ -297,7 +297,7 @@ const arrange={id:'g1',name:'3 with missing panel',mode:'tiles',members:mirror.m
 const layoutRev=(await groupState()).layout.revision;
 const flexibleBefore=await readAll();
 const unordered=[...arrange.tiles];
-const bad=[{...arrange,tiles:[unordered[0],{...unordered[1],col:0},unordered[2]]},{...arrange,cols:1},{...arrange,tiles:unordered.slice(1)},{...arrange,cols:5},{...mirror,tiles:unordered}];
+const bad=[{...arrange,tiles:[unordered[0],{...unordered[1],col:0},unordered[2]]},{...arrange,cols:1},{...arrange,tiles:unordered.slice(1)},{...arrange,cols:9},{...mirror,tiles:unordered}];
 for(const x of bad)assert.equal((await saveGroups([x],layoutRev)).status,400);
 const diagonal={...mirror,id:'g2',members:['M-33','M-31']};
 assert.equal((await saveGroups([diagonal],layoutRev)).status,200);
@@ -326,3 +326,42 @@ assert.deepEqual(tiled['M-34'],flexibleBefore['M-34']);
 assert.deepEqual((await groupState()).active[0].tiles,arrange.tiles);
 assert.deepEqual((await from('M-31')).effects,effectsBefore);
 console.log("PASS: diagonal membership, three mirrored cabinets, blank tiles and manual positions, save is not republish");
+
+const capacity=(await groupState()).cabinets;
+if(capacity.length===12){
+ const state12=await groupState();
+ const prior=state12.active.find(g=>g.id==='g1');
+ const layout0=state12.layout.revision;
+ assert.equal((await groupApi('/g1/reset',{method:'POST',headers:admin,body:JSON.stringify({expectedRevision:layout0,expectedActiveRevision:prior.revision})})).status,200);
+ const extras=capacity.filter(c=>c.additional);
+ assert.deepEqual(extras.map(c=>c.id),Array.from({length:8},(_,i)=>'M-'+(35+i)));
+ assert.deepEqual(state12.commonMembers,['M-33','M-34','M-32','M-31']);
+ for(const {id} of extras){
+  const issued=await call('/api/v2/signage/provision',{method:'POST',headers:admin,body:JSON.stringify({cabinet:id})});
+  assert.equal(issued.status,201);
+  const {code}=await issued.json(), {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'});
+  const pub=publicKey.export({format:'der',type:'spki'}).toString('base64');
+  assert.equal((await send(privateKey,'/device/v2/'+id+'/claim',{pub},{'X-Fleet-Registration':code})).status,200);
+  units.push({id,privateKey});
+  assert.equal((await from(id)).signage,null);
+ }
+ const matrix=async(cols,rows,rev,active)=>{
+  const m={id:'g12',name:'12 screens',members:capacity.map(c=>c.id),mode:'tiles',cols,rows,
+     tiles:capacity.map((c,i)=>({id:c.id,col:i%cols,row:Math.floor(i/cols)}))};
+  assert.equal((await saveGroups([m],rev)).status,200);
+  const blob=clip(9200+cols);
+  assert.equal((await groupPut('g12',blob,rev+1,active)).status,201);
+  const all=await readAll();
+  for(const {id,col,row} of m.tiles)assert.deepEqual([all[id].cols,all[id].rows,all[id].col,all[id].row,all[id].sha256],[cols,rows,col,row,sha(blob)]);
+  assert.equal(new Set(Object.values(all).map(v=>v.epochMs)).size,1);
+  const extra=units.at(-1), path=all[extra.id].downloadPath;
+  const got=await call(path,{headers:signed(extra.privateKey,path,'')});
+  assert.equal(got.status,200);
+  assert.equal(sha(Buffer.from(await got.arrayBuffer())),sha(blob));
+  return all[m.members[0]].revision;
+ };
+ const active=await matrix(4,3,layout0,0);
+ await matrix(6,2,layout0+1,active);
+ assert.deepEqual((await from('M-31')).effects,effectsBefore);
+ console.log("PASS: 12 provisioned cabinets, 4x3 and 6x2 layouts, one shared epoch, extra cabinet signed download");
+}

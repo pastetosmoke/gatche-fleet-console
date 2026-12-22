@@ -655,7 +655,7 @@ export class PilotCabinet extends DurableObject {
  })}
  async fetch(req){
   const p=new URL(req.url).pathname, n=Date.now();
-  if(p===groupsPath||p.startsWith(groupsPath+'/'))return handleGroupStorage(this.ctx.storage,req);
+  if(p===groupsPath||p.startsWith(groupsPath+'/'))return handleGroupStorage(this.ctx.storage,req,this.env);
   if(p===wallPlanPath){
    if(req.method==='GET')return this.ctx.storage.transaction(async tx=>{
     const plan=await tx.get(wallPlanKey)||null,effects=await tx.get(wallEffectsKey)||{},groups=await tx.get(groupKey);
