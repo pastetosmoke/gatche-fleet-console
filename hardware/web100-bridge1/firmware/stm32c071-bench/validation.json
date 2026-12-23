@@ -1,0 +1,15 @@
+{
+  "target": "STM32C071G8U6",
+  "arm_gcc": "14.2.1",
+  "tinyusb_commit": "3af1bec1a9161ee8dec29487831f7ac7ade9e189",
+  "flash_image_bytes": 14740,
+  "ram_bytes_including_reserved_heap_stack": 2776,
+  "flash_base": "0x08000000",
+  "initial_stack": "0x20006000",
+  "reset_vector": "0x8003765",
+  "host_unit_tests": "pass",
+  "intel_hex_matches_binary": true,
+  "hardware_tested": false,
+  "sha256_bin": "8070c7fd1dddbbdc61b552f670e6f0a9cda5d3eeb3bf9bd3f48e25873291caca",
+  "sha256_hex": "3924dbeac62c8f9e36450033a57ec3663157dd6699543026a20134a1144418b4"
+}

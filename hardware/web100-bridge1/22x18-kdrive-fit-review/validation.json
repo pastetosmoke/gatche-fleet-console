@@ -1,0 +1,64 @@
+{
+  "pcb_changes_only_q1_q4_population": true,
+  "schematic_changes_only_q1_q4_population_and_labels": true,
+  "tracks": 1552,
+  "through_vias": 107,
+  "drive_channels": [
+    {
+      "channel": "K1",
+      "mcu_pad": 12,
+      "gate_series": "R21",
+      "gate_pulldown": "R31",
+      "drain_series": "R41",
+      "mosfet": "Q1",
+      "web100_pad": "J1.1",
+      "side": "B.Cu"
+    },
+    {
+      "channel": "K2",
+      "mcu_pad": 23,
+      "gate_series": "R22",
+      "gate_pulldown": "R32",
+      "drain_series": "R42",
+      "mosfet": "Q2",
+      "web100_pad": "J1.2",
+      "side": "B.Cu"
+    },
+    {
+      "channel": "K3",
+      "mcu_pad": 14,
+      "gate_series": "R23",
+      "gate_pulldown": "R33",
+      "drain_series": "R43",
+      "mosfet": "Q3",
+      "web100_pad": "J1.3",
+      "side": "B.Cu"
+    },
+    {
+      "channel": "K4",
+      "mcu_pad": 15,
+      "gate_series": "R24",
+      "gate_pulldown": "R34",
+      "drain_series": "R44",
+      "mosfet": "Q4",
+      "web100_pad": "J1.4",
+      "side": "B.Cu"
+    }
+  ],
+  "netlist_confirmed": true,
+  "route-drc.json": {
+    "unconnected": 0,
+    "errors": 0,
+    "warnings": 78,
+    "parity_errors": 0
+  },
+  "physical-drc.json": {
+    "unconnected": 0,
+    "errors": 0,
+    "warnings": 78,
+    "parity_errors": 0
+  },
+  "erc_errors": 0,
+  "bom_contains_q1_to_q4_group": true,
+  "placement_contains_all_four": true
+}

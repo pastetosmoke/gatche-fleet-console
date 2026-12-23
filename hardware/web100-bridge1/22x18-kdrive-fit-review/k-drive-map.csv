@@ -1,0 +1,5 @@
+﻿channel,mcu_pad,gate_series,gate_pulldown,drain_series,mosfet,web100_pad,side
+K1,12,R21,R31,R41,Q1,J1.1,B.Cu
+K2,23,R22,R32,R42,Q2,J1.2,B.Cu
+K3,14,R23,R33,R43,Q3,J1.3,B.Cu
+K4,15,R24,R34,R44,Q4,J1.4,B.Cu
